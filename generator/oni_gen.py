@@ -228,6 +228,7 @@ class MimeClass:
     attributes: list = field(default_factory=list)
     config: dict = None
     overlay: bool = False   # a type of the system or of another program: only its attribute info is written (the description, the icon... stay as they are)
+    relabel: bool = False   # an overlay that also gives the type its own short and long description (a label that tells it from a type of SEN)
 
 
 def read_classes(sv, schema_dir):
@@ -251,7 +252,7 @@ def read_classes(sv, schema_dir):
         mc = MimeClass(cls_name, mime, supertype, one_line(cls.title), one_line(cls.description),
                        app=annotation(cls, 'app'), extensions=annotation(cls, 'extensions'),
                        icon=annotation(cls, 'icon'), folder_icon=annotation(cls, 'folder_icon'), plural=plural,
-                       overlay=bool(annotation(cls, 'overlay', False)))
+                       overlay=bool(annotation(cls, 'overlay', False)), relabel=bool(annotation(cls, 'relabel', False)))
         for icon in (mc.icon, mc.folder_icon):
             if icon and not os.path.exists(os.path.join(schema_dir, 'icons', icon + '.hex')):
                 raise SchemaError(f'class {cls_name}: icon file icons/{icon}.hex does not exist')
@@ -295,7 +296,7 @@ def render_rdef(mc, schema_file, schema_dir):
     if mc.supertype:
         resource('"BEOS:TYPE") #\'MIMS\' "application/x-vnd.Be-meta-mime";')
     resource(f'"META:TYPE") {rdef_string(mc.mime)};')
-    if not mc.overlay:
+    if not mc.overlay or mc.relabel:
         resource(f'"META:L:DESC") #\'MLDC\' {rdef_string(mc.description)};')
         resource(f'"META:S:DESC") #\'MSDC\' {rdef_string(mc.title)};')
     if mc.app and not mc.overlay:

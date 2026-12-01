@@ -264,13 +264,15 @@ classes:
     annotations: {mime: entity/x-vnd.sen-labs.entity.person, icon: x-vnd.sen-labs.entity.person}
 
   # The type of the People application of Haiku. It is not ours: only its attribute info is written (an overlay: the user's MIME database adds to
-  # the type of the system), the same attributes as Haiku has them, and the group of a person is a list ("Family, Friends").
+  # the type of the system), the same attributes as Haiku has them, and the group of a person is a list ("Family, Friends"). It is the one thing that
+  # is changed besides: its label. Haiku calls it "Person", as the type of SEN is called: it is a Contact (an entry of an address book), so that the two can
+  # be told apart in every list (relabel).
   PeoplePerson:
-    description: a person of the People application of Haiku
-    title: Person
+    description: a contact of the People application of Haiku
+    title: Contact
     class_uri: foaf:Person
     slots: [be_name, be_company, be_address, be_city, be_state, be_zip, be_country, be_email, be_hphone, be_mphone, be_wphone, be_fax, be_url, be_group, be_nickname]
-    annotations: {mime: application/x-person, overlay: true}
+    annotations: {mime: application/x-person, overlay: true, relabel: true}
 
   Organization:
     description: a company, club or any other group of people with a name (a university or an institute is an Institution)

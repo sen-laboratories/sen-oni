@@ -54,6 +54,13 @@ class GeneratorTest(unittest.TestCase):
     def test_schemas_exist(self):
         self.assertGreaterEqual(len(SCHEMAS), 6)
 
+    def test_the_type_of_the_people_application_is_a_contact_and_ours_a_person(self):
+        # (an overlay writes only its attribute info, unless it is relabelled: Haiku and SEN would both call a type "Person")
+        legacy = read(os.path.join(ROOT, 'ontologies', 'people', 'application', 'x-person.rdef'))
+        self.assertIn('"META:S:DESC") #\'MSDC\' "Contact";', legacy)
+        ours = read(os.path.join(ROOT, 'ontologies', 'people', 'entity', 'x-vnd.sen-labs.entity.person.rdef'))
+        self.assertIn('"META:S:DESC") #\'MSDC\' "Person";', ours)
+
     def test_committed_files_are_up_to_date(self):
         files = generate_all(os.path.join(ROOT, 'ontologies'), os.path.join(ROOT, 'include'))
         for path, text in files.items():

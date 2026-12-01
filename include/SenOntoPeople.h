@@ -132,7 +132,7 @@ inline constexpr unsigned kInstitutionTypeCount = sizeof(kInstitutionType) / siz
 namespace mime {
 /** Person: a person */
 inline constexpr char kPerson[] = "entity/x-vnd.sen-labs.entity.person";
-/** Person: a person of the People application of Haiku */
+/** Contact: a contact of the People application of Haiku */
 inline constexpr char kPeoplePerson[] = "application/x-person";
 /** Organization: a company, club or any other group of people with a name (a university or an institute is an Institution) */
 inline constexpr char kOrganization[] = "entity/x-vnd.sen-labs.entity.organization";
