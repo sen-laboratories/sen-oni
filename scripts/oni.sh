@@ -139,6 +139,29 @@ function add_templates()
     done < "$types"
 }
 
+# Haiku makes a template of its own for some types it knows (People: "Person" for application/x-person). When an ontology relabels such a type (the
+# Contact), the template follows the new name, so that the New menu does not offer two Persons. Only a template that has the stock name and the type is
+# renamed (not ours, not one that people named themselves, and not when a template of the new name exists). Entries: <MIME type>|<name Haiku gave it>.
+LEGACY_TEMPLATES=("application/x-person|Person")
+
+function rename_legacy_templates()
+{
+    local entry mime_type old_name new_name file
+    [ -d "$TEMPLATES" ] || return 0
+    for entry in "${LEGACY_TEMPLATES[@]}"; do
+        mime_type=${entry%%|*}
+        old_name=${entry#*|}
+        file=$TEMPLATES/$old_name
+        [ -f "$file" ] || continue
+        new_name=$(get_attr META:S:DESC "$SETTINGS/mime_db/$mime_type")
+        { [ -n "$new_name" ] && [ "$new_name" != "$old_name" ] && [ ! -e "$TEMPLATES/$new_name" ]; } || continue
+        [ "$(get_attr BEOS:TYPE "$file")" = "$mime_type" ] || continue
+        [ -z "$(get_attr $ATTR_TEMPLATE "$file")" ] || continue
+        mv "$file" "$TEMPLATES/$new_name" && echo "  template renamed: $old_name -> $new_name"
+    done
+    return 0
+}
+
 function remove_templates()
 {
     local ontology_name=$1
@@ -255,6 +278,7 @@ function install_ontology()
     # the ontology provides its MIME types: navigate from the ontology to a type (and open it in FileTypes). This needs the SEN
     # server (it stores the relations): without it run this again later, relating twice does no harm.
     echo adding the entities to the templates...
+    rename_legacy_templates
     if add_templates "$ontology_name" "$types_file"; then
         set_attr $ATTR_TEMPLATES_DONE "$sen_onto_path" 1
     else
@@ -470,6 +494,7 @@ function _update_ontologies()
             if [ -e "$SEN_CONFIG_ONTO/$name" ] && [ "$(get_attr $ATTR_SUM "$SEN_CONFIG_ONTO/$name")" = "$(folder_sum "$folder")" ] \
                     && { [ -f "$folder/ontology.rdef" ] || types_present "$folder"; }; then
                 ensure_templates "$name" || true
+                rename_legacy_templates
                 continue
             fi
             todo+=("$folder")
