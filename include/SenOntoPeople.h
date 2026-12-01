@@ -20,8 +20,6 @@ namespace attr {
 inline constexpr char kName[] = "foaf:name";
 inline constexpr char kGivenName[] = "foaf:givenName";
 inline constexpr char kFamilyName[] = "foaf:familyName";
-/** The nickname of the person, the short name it uses on the net and for a login (FOAF says that a nickname covers those, so does a handle); with or without the `@`. A Fediverse handle is `user@server`, one of Bluesky a domain (`alice.bsky.social`, `sen-labs.org`), one of GitHub the login. */
-inline constexpr char kNickname[] = "foaf:nick";
 /** The e-mail address. */
 inline constexpr char kMbox[] = "foaf:mbox";
 inline constexpr char kPhone[] = "foaf:phone";
@@ -37,6 +35,12 @@ inline constexpr char kWorksFor[] = "schema:worksFor";
 inline constexpr char kOrcid[] = "vivo:orcidId";
 /** Where else the person is known (ORCID, Wikidata, OpenAlex...), as a list of IRIs. */
 inline constexpr char kSameAs[] = "schema:sameAs";
+/** The name of the account on its service, the handle, with or without the `@` (alice.bsky.social, alice@mastodon.social, a login of GitHub). */
+inline constexpr char kAccountName[] = "foaf:accountName";
+/** The home page of the service that the account is on, as an IRI (https://bsky.app for Bluesky, the address of the Mastodon server, https://github.com). */
+inline constexpr char kAccountService[] = "foaf:accountServiceHomepage";
+/** The page of the account on its service (https://bsky.app/profile/alice.bsky.social). */
+inline constexpr char kAccountProfile[] = "foaf:accountProfilePage";
 /** The ROR id of the institution (Research Organization Registry, ror.org), bare (04d836q62). It is indexed, so that the institution that a paper names is found on the computer; OpenAlex and the other identifiers (Wikidata, ISNI, GRID) are Same As. */
 inline constexpr char kRor[] = "dc:identifier";
 /** The other names of the institution (the acronym, names in other languages, older names), as a list. */
@@ -81,7 +85,8 @@ inline constexpr char kBeWphone[] = "META:wphone";
 inline constexpr char kBeFax[] = "META:fax";
 inline constexpr char kBeUrl[] = "META:url";
 inline constexpr char kBeGroup[] = "META:group";
-inline constexpr char kBeNickname[] = "META:nickname";
+/** A short name that people call the person by ("Bob" for Robert); not the name of an account on the net (that is an Account). It is the attribute of the People application of Haiku, which the Person and the Contact share. */
+inline constexpr char kNickname[] = "META:nickname";
 /** When the relationship began. */
 inline constexpr char kRelSince[] = "SEN:REL:since";
 /** What there is to say about the relationship. */
@@ -102,6 +107,7 @@ struct Index {
 };
 /** The indices of this ontology: created by the ontology installer and by the SEN server on every mounted volume. */
 inline constexpr Index kIndices[] = {
+	{attr::kAccountName, 'CSTR'},
 	{attr::kRor, 'CSTR'},
 };
 inline constexpr unsigned kIndexCount = sizeof(kIndices) / sizeof(kIndices[0]);
@@ -134,6 +140,8 @@ namespace mime {
 inline constexpr char kPerson[] = "entity/x-vnd.sen-labs.entity.person";
 /** Contact: a contact of the People application of Haiku */
 inline constexpr char kPeoplePerson[] = "application/x-person";
+/** Account: an account of a person on a service on the net (a social network, a code host, a forum): the name of the account (the handle) and the service. A person holds it (Account relation). */
+inline constexpr char kAccount[] = "entity/x-vnd.sen-labs.entity.account";
 /** Organization: a company, club or any other group of people with a name (a university or an institute is an Institution) */
 inline constexpr char kOrganization[] = "entity/x-vnd.sen-labs.entity.organization";
 /** Institution: a university, research institute, laboratory, library, museum or any other institution of research, education and culture: an organization, kept apart for the research use (the affiliation of an author, the publisher of a work, the home of a collection). It is what the Research Organization Registry (ROR) and OpenAlex call an institution. */
@@ -166,6 +174,8 @@ inline constexpr char kCollaborator[] = "relation/x-vnd.sen-labs.relation.person
 inline constexpr char kClient[] = "relation/x-vnd.sen-labs.relation.person.client";
 /** Employment: a person works for an organization */
 inline constexpr char kEmployment[] = "relation/x-vnd.sen-labs.relation.person.employment";
+/** Account: a person holds an account on a service on the net (FOAF holdsAccount); the account has the name (the handle) and the service */
+inline constexpr char kHoldsAccount[] = "relation/x-vnd.sen-labs.relation.person.account";
 /** Membership: a person is a member of an organization or group */
 inline constexpr char kMembership[] = "relation/x-vnd.sen-labs.relation.person.membership";
 /** Affiliation: a person is affiliated with an institution for a time (the institution that a researcher names on a paper, a position, a visit): since when and until when (empty while it goes on), and in which role (Postdoctoral Researcher, Professor, Visiting Scholar). Employment is the job, Membership the belonging; this is what a paper says */

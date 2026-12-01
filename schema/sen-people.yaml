@@ -55,11 +55,6 @@ slots:
     title: Family Name
     slot_uri: foaf:familyName
     annotations: {attribute: "foaf:familyName", width: 100}
-  nickname:
-    description: The nickname of the person, the short name it uses on the net and for a login (FOAF says that a nickname covers those, so does a handle); with or without the `@`. A Fediverse handle is `user@server`, one of Bluesky a domain (`alice.bsky.social`, `sen-labs.org`), one of GitHub the login.
-    title: Nickname
-    slot_uri: foaf:nick
-    annotations: {attribute: "foaf:nick", width: 110}
   mbox:
     description: The e-mail address.
     title: E-mail
@@ -106,6 +101,22 @@ slots:
     title: Same As
     slot_uri: schema:sameAs
     annotations: {attribute: "schema:sameAs", is_list: true, viewable: false, width: 150}
+  # ---- what an online account has (FOAF: OnlineAccount, accountName, accountServiceHomepage, accountProfilePage)
+  account_name:
+    description: The name of the account on its service, the handle, with or without the `@` (alice.bsky.social, alice@mastodon.social, a login of GitHub).
+    title: Account Name
+    slot_uri: foaf:accountName
+    annotations: {attribute: "foaf:accountName", searchable: true, width: 160}
+  account_service:
+    description: The home page of the service that the account is on, as an IRI (https://bsky.app for Bluesky, the address of the Mastodon server, https://github.com).
+    title: Service
+    slot_uri: foaf:accountServiceHomepage
+    annotations: {attribute: "foaf:accountServiceHomepage", width: 160}
+  account_profile:
+    description: The page of the account on its service (https://bsky.app/profile/alice.bsky.social).
+    title: Profile
+    slot_uri: foaf:accountProfilePage
+    annotations: {attribute: "foaf:accountProfilePage", width: 200}
   # ---- what an institution has (besides what every organization has)
   ror:
     description: >-
@@ -230,8 +241,10 @@ slots:
   be_group:
     title: Group
     annotations: {attribute: "META:group", width: 120, is_list: true}
-  be_nickname:
+  nickname:
+    description: A short name that people call the person by ("Bob" for Robert); not the name of an account on the net (that is an Account). It is the attribute of the People application of Haiku, which the Person and the Contact share.
     title: Nickname
+    slot_uri: foaf:nick
     annotations: {attribute: "META:nickname", width: 120}
   rel_since:
     description: When the relationship began.
@@ -271,8 +284,18 @@ classes:
     description: a contact of the People application of Haiku
     title: Contact
     class_uri: foaf:Person
-    slots: [be_name, be_company, be_address, be_city, be_state, be_zip, be_country, be_email, be_hphone, be_mphone, be_wphone, be_fax, be_url, be_group, be_nickname]
+    slots: [be_name, be_company, be_address, be_city, be_state, be_zip, be_country, be_email, be_hphone, be_mphone, be_wphone, be_fax, be_url, be_group, nickname]
     annotations: {mime: application/x-person, overlay: true, relabel: true}
+
+  Account:
+    description: >-
+      an account of a person on a service on the net (a social network, a code host, a forum): the name of the account (the handle) and the service. A person holds it (Account relation).
+    title: Account
+    is_a: Entity
+    class_uri: foaf:OnlineAccount
+    slots: [account_name, account_service, account_profile, description]
+    slot_usage: {plural: {ifabsent: "string(Accounts)"}}
+    annotations: {mime: entity/x-vnd.sen-labs.entity.account, icon: x-vnd.sen-labs.entity.account}
 
   Organization:
     description: a company, club or any other group of people with a name (a university or an institute is an Institution)
@@ -507,6 +530,24 @@ classes:
       target_types: entity/x-vnd.sen-labs.entity.organization,entity/x-vnd.sen-labs.entity.institution
       label: works for
       inverse_label: employs
+      source_types: entity/x-vnd.sen-labs.entity.person,application/x-person
+
+  HoldsAccount:
+    description: a person holds an account on a service on the net (FOAF holdsAccount); the account has the name (the handle) and the service
+    title: Account
+    is_a: Relation
+    class_uri: foaf:holdsAccount
+    slots: [rel_since, rel_note]
+    annotations:
+      mime: relation/x-vnd.sen-labs.relation.person.account
+      app: application/x-vnd.sen-plugin.sen-labs.personal-relation-navigator
+      icon: x-vnd.sen-labs.entity.account
+      group: Online
+      # stored at the person only (what the account belongs to is found by query)
+      bidir: false
+      target_types: entity/x-vnd.sen-labs.entity.account
+      label: has account
+      inverse_label: account of
       source_types: entity/x-vnd.sen-labs.entity.person,application/x-person
 
   Membership:
