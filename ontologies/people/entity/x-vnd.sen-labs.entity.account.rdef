@@ -51,6 +51,10 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
+	"SEN:description" = "The name of the account on its service, the handle, with or without the `@` (alice.bsky.social, alice@mastodon.social, a login of GitHub).",
+	"SEN:description" = "The home page of the service that the account is on, as an IRI (https://bsky.app for Bluesky, the address of the Mastodon server, https://github.com).",
+	"SEN:description" = "The page of the account on its service (https://bsky.app/profile/alice.bsky.social).",
+	"SEN:description" = "What there is to say about it, in a few sentences.",
 	"type" = "entity/x-vnd.sen-labs.entity.account"
 };
 resource(5, "META:ICON") #'VICN' array {

@@ -86,7 +86,7 @@ class GeneratorTest(unittest.TestCase):
                 self.assertEqual(len(set(counts.values())), 1, f'{path}: {counts}')
                 self.assertEqual(set(counts), {'attr:name', 'attr:public_name', 'attr:type', 'attr:viewable', 'attr:editable',
                                                'SEN:searchable', 'SEN:is_list', 'SEN:list_separator', 'attr:width', 'attr:alignment',
-                                               'attr:display_as'}, path)
+                                               'attr:display_as', 'SEN:description'}, path)
 
     def test_mime_types_are_unique_and_well_formed(self):
         seen = {}

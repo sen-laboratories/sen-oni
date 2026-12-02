@@ -51,6 +51,10 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
+	"SEN:description" = "The name of the event (the property is called Title so that it is not taken for the name of the file, which a file manager shows as Name).",
+	"SEN:description" = "When the event starts (time:hasBeginning), as a time. For a fuzzy start (Start Date EDTF) it is the earliest moment of the value, so that the events sort and are found with a query.",
+	"SEN:description" = "When the event ends (time:hasEnd), as a time. For a fuzzy end (End Date EDTF) it is the latest moment of the value. An event with a start and a duration has no end of its own.",
+	"SEN:description" = "Which instance of a series the relation is about, as the RECURRENCE-ID of the calendar file (20261123T090000).",
 	"type" = "relation/x-vnd.sen-labs.relation.event.series"
 };
 resource(5, "SEN:REL:CONFIG") message(233) {

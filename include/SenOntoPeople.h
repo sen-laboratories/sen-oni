@@ -16,16 +16,23 @@ namespace onto {
 namespace people {
 
 namespace attr {
-/** The full name (of a person or an organization; the property is called Full Name so that it is not taken for the name of the file, which a file manager shows as Name). */
+/** The name as it is written in full, with a title or a suffix if there is one (Dr. Ada Lovelace). */
 inline constexpr char kName[] = "foaf:name";
+/** The first name of the person (Ada). */
 inline constexpr char kGivenName[] = "foaf:givenName";
+/** The last name of the person (Lovelace), the family name. */
 inline constexpr char kFamilyName[] = "foaf:familyName";
 /** The e-mail address. */
 inline constexpr char kMbox[] = "foaf:mbox";
+/** The telephone number, with the country code if it is abroad (+43 1 234 5678). */
 inline constexpr char kPhone[] = "foaf:phone";
+/** The address of the own web page (https://example.org). */
 inline constexpr char kHomepage[] = "foaf:homepage";
+/** The day the person was born. */
 inline constexpr char kBirthDate[] = "schema:birthDate";
+/** What the person does at work (Researcher, Designer). */
 inline constexpr char kJobTitle[] = "schema:jobTitle";
+/** What there is to say about it, in a few sentences. */
 inline constexpr char kDescription[] = "dc:description";
 /** Where the person lives or says to be (the place as the person writes it). */
 inline constexpr char kLocation[] = "schema:homeLocation";
@@ -33,7 +40,7 @@ inline constexpr char kLocation[] = "schema:homeLocation";
 inline constexpr char kWorksFor[] = "schema:worksFor";
 /** The ORCID iD of a researcher (0000-0002-1825-0097). */
 inline constexpr char kOrcid[] = "vivo:orcidId";
-/** Where else the person is known (ORCID, Wikidata, OpenAlex...), as a list of IRIs. */
+/** Where else it is known (ORCID, Wikidata, OpenAlex...), as the addresses of its pages there. */
 inline constexpr char kSameAs[] = "schema:sameAs";
 /** The name of the account on its service, the handle, with or without the `@` (alice.bsky.social, alice@mastodon.social, a login of GitHub). */
 inline constexpr char kAccountName[] = "foaf:accountName";
@@ -69,7 +76,7 @@ inline constexpr char kGroups[] = "vcard:category";
 inline constexpr char kStatus[] = "foaf:status";
 /** When the latest status message was posted. */
 inline constexpr char kStatusDate[] = "SEN:statusDate";
-/** The feed of the person's posts (RSS, Atom, the outbox of an ActivityPub actor or the RSS feed of a Bluesky profile). foaf:weblog is "a weblog of some thing". */
+/** The feed of the person's posts (RSS, Atom, the outbox of an ActivityPub actor or the RSS feed of a Bluesky profile). */
 inline constexpr char kFeed[] = "foaf:weblog";
 inline constexpr char kBeName[] = "META:name";
 inline constexpr char kBeCompany[] = "META:company";
@@ -85,7 +92,7 @@ inline constexpr char kBeWphone[] = "META:wphone";
 inline constexpr char kBeFax[] = "META:fax";
 inline constexpr char kBeUrl[] = "META:url";
 inline constexpr char kBeGroup[] = "META:group";
-/** A short name that people call the person by ("Bob" for Robert); not the name of an account on the net (that is an Account). It is the attribute of the People application of Haiku, which the Person and the Contact share. */
+/** A short name that people call the person by ("Bob" for Robert). A name on the net (a handle) is an Account. */
 inline constexpr char kNickname[] = "META:nickname";
 /** When the relationship began. */
 inline constexpr char kRelSince[] = "SEN:REL:since";

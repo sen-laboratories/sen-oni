@@ -29,6 +29,8 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:alignment" = 0,
 	"attr:display_as" = "",
 	"attr:display_as" = "",
+	"SEN:description" = "",
+	"SEN:description" = "The relation in Allen's interval algebra as the comparison of the two intervals gave it: before, after, meets, met by, overlaps, overlapped by, during, contains, equals, starts, started by, finishes, finished by. The name in words is the property Kind.",
 	"type" = "relation/x-vnd.sen-labs.relation.temporal.overlaps"
 };
 resource(5, "SEN:REL:CONFIG") message(233) {

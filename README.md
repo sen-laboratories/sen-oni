@@ -77,7 +77,7 @@ when it is higher than the general one), so that `pkgman` updates that package w
 
 ## The people ontology
 
-`people` (`schema/sen-people.yaml`) has the entities **Person**, **Account**, **Organization** and **Institution** (attributes of FOAF and schema.org: name, given and family name, nickname (`META:nickname`, shared with the Contact of People: a short name), e-mail,
+`people` (`schema/sen-people.yaml`) has the entities **Person**, **Account**, **Organization** and **Institution** (attributes of FOAF and schema.org: name, first and last name, nickname (`META:nickname`, shared with the Contact of People: a short name), e-mail,
 phone, homepage, birthday, job title; an Institution (`schema:ResearchOrganization`) is an organization of research, education or culture, a university or a library: kept apart for the research use, the affiliation of an author, the publisher of a work; it has the ROR id, the types of ROR and OpenAlex (a list), city, country and the counts of its works) an Account (`foaf:OnlineAccount`) is an account of a person on a service on the net (`foaf:accountName`: the handle, `foaf:accountServiceHomepage`: the service, `foaf:accountProfilePage`), held by the person through the relation *Account* (`foaf:holdsAccount`), so that several accounts, their service and their pages are data of their own) and the relationships between them, one relation type for each kind, after the Relationship vocabulary (REL, an extension of FOAF):
 
 | | Relation | Labels (and the opposite direction) |

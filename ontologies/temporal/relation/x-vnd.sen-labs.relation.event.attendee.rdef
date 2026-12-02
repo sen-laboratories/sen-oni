@@ -29,6 +29,8 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:alignment" = 0,
 	"attr:display_as" = "",
 	"attr:display_as" = "",
+	"SEN:description" = "",
+	"SEN:description" = "The answer of the person to the invitation, as the calendar file says it (accepted, declined, tentative, needs action, delegated). It belongs to the Attendee relation between the event and the person, not to the person.",
 	"type" = "relation/x-vnd.sen-labs.relation.event.attendee"
 };
 resource(5, "SEN:ATTR:VALUES") message(233) {

@@ -150,6 +150,19 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
+	"SEN:description" = "",
+	"SEN:description" = "The title in the original language, if it is another one.",
+	"SEN:description" = "The date of the first release.",
+	"SEN:description" = "The length of the movie, as an ISO 8601 duration (PT2H28M).",
+	"SEN:description" = "The names of the directors, when the people are not entities of their own (otherwise they are the people with a Contribution to the movie).",
+	"SEN:description" = "The names of the main actors, when the people are not entities of their own.",
+	"SEN:description" = "What the movie is about.",
+	"SEN:description" = "",
+	"SEN:description" = "The languages of the movie (the original one first), as language codes.",
+	"SEN:description" = "",
+	"SEN:description" = "The page of the poster (the thumbnail is the poster itself).",
+	"SEN:description" = "The license of the poster, or where it is from.",
+	"SEN:description" = "Where else the movie is known (Wikidata, IMDb, TMDB, Letterboxd), as a list of IRIs.",
 	"type" = "entity/x-vnd.sen-labs.entity.movie"
 };
 resource(5, "META:ICON") #'VICN' array {

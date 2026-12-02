@@ -51,6 +51,10 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "date",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
+	"SEN:description" = "When the relationship began.",
+	"SEN:description" = "When the relationship ended; empty while it goes on.",
+	"SEN:description" = "",
+	"SEN:description" = "What there is to say about the relationship.",
 	"type" = "relation/x-vnd.sen-labs.relation.person.affiliation"
 };
 resource(5, "SEN:REL:CONFIG") message(233) {

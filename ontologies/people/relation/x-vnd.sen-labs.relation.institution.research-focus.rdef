@@ -17,6 +17,7 @@ resource(3, "META:ATTR_INFO") message(233) {
 	"attr:width" = 60,
 	"attr:alignment" = 1,
 	"attr:display_as" = "",
+	"SEN:description" = "How many works of the institution are about the topic (OpenAlex), which says how much it is a focus of the institution.",
 	"type" = "relation/x-vnd.sen-labs.relation.institution.research-focus"
 };
 resource(4, "SEN:REL:CONFIG") message(233) {

@@ -62,6 +62,11 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
+	"SEN:description" = "The name as it is written in full, with a title or a suffix if there is one (Dr. Ada Lovelace).",
+	"SEN:description" = "The e-mail address.",
+	"SEN:description" = "The telephone number, with the country code if it is abroad (+43 1 234 5678).",
+	"SEN:description" = "The address of the own web page (https://example.org).",
+	"SEN:description" = "What there is to say about it, in a few sentences.",
 	"type" = "entity/x-vnd.sen-labs.entity.organization"
 };
 resource(5, "META:ICON") #'VICN' array {

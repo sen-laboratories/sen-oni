@@ -160,6 +160,20 @@ resource(3, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
+	"SEN:description" = "The DOI of the paper, bare and lower case (10.1038/nature14539). It is indexed, so that the papers that a paper cites can be found on the computer.",
+	"SEN:description" = "",
+	"SEN:description" = "The names of the authors, separated by semicolons.",
+	"SEN:description" = "Day of publication.",
+	"SEN:description" = "The journal, conference or repository that the paper was published in.",
+	"SEN:description" = "How often the paper is cited.",
+	"SEN:description" = "How freely the paper can be read (gold, green, hybrid, bronze, diamond or closed).",
+	"SEN:description" = "Keywords, separated by semicolons.",
+	"SEN:description" = "The abstract.",
+	"SEN:description" = "",
+	"SEN:description" = "",
+	"SEN:description" = "The kind of work (article, preprint, book-chapter, ...).",
+	"SEN:description" = "Landing page of the best open access copy, else the page of the DOI.",
+	"SEN:description" = "Direct link to the PDF of the best open access copy.",
 	"type" = "document/scientific-paper"
 };
 resource(4, "META:ICON") #'VICN' array {

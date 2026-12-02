@@ -151,7 +151,7 @@ def read_attribute(sv, slot_name):
 
 LIST_SEPARATOR_DEFAULT = ','   # (Haiku's People keeps the groups of a person in META:group like this)
 # the fields of the attribute info that are SEN's own and not Haiku's ("attr:" is the namespace of Haiku)
-SEN_FIELDS = ('searchable', 'is_list', 'list_separator')
+SEN_FIELDS = ('searchable', 'is_list', 'list_separator', 'description')
 
 
 def read_list(slot, slot_name, type_code):
@@ -317,7 +317,9 @@ def render_rdef(mc, schema_file, schema_dir):
                          ('editable', lambda a: boolean(a.editable)), ('searchable', lambda a: boolean(a.searchable)),
                          ('is_list', lambda a: boolean(a.is_list)), ('list_separator', lambda a: rdef_string(a.list_separator)),
                          ('width', lambda a: str(a.width)), ('alignment', lambda a: str(a.alignment)),
-                         ('display_as', lambda a: rdef_string(a.display_as))):
+                         ('display_as', lambda a: rdef_string(a.display_as)),
+                         # what the attribute is, in a sentence (the description of the slot): programs show it as the help of a field (Shoji's tooltips)
+                         ('description', lambda a: rdef_string(a.description))):
             # "attr:" is the namespace of Haiku; what SEN adds to the attribute info has the prefix of SEN (Haiku may define
             # an attribute:searchable itself one day, with what meaning ever)
             field = f'SEN:{key}' if key in SEN_FIELDS else f'attr:{key}'

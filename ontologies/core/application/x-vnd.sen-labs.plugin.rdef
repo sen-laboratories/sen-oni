@@ -94,6 +94,14 @@ resource(3, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
+	"SEN:description" = "The version of the plugin (that of its application resource).",
+	"SEN:description" = "What the plugin does (extract, enrich, identify, navigate, search), as one list that people read; the flags are the attributes of the features.",
+	"SEN:description" = "",
+	"SEN:description" = "",
+	"SEN:description" = "",
+	"SEN:description" = "",
+	"SEN:description" = "",
+	"SEN:description" = "Whether the plugin has settings that the settings window can show. A plugin without the attribute (an older one) is asked; one that says false is not listed there.",
 	"type" = "application/x-vnd.sen-labs.plugin"
 };
 resource(4, "META:ICON") #'VICN' array {

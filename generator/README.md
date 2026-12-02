@@ -40,7 +40,7 @@ A **class** is a MIME type, a **slot** is a file attribute. Standard LinkML elem
 | slot | `bfs_type` | overrides the type of the `range` (`CSTR`, `LONG`, `SHRT`, `LLNG`, `BOOL`, `TIME`, `FLOT`, `DBLE`, `RREF`) |
 | slot | `viewable`, `editable`, `searchable`, `width`, `alignment`, `display_as` | the attribute info that Tracker shows; `searchable` (written to the attribute info as `SEN:searchable`, the namespace `attr:` is Haiku's) creates an index on every mounted volume |
 
-The `title` of a slot is its public name (the column title), the `title` of a class its short description.
+The `title` of a slot is its public name (the column title), the `title` of a class its short description. The `description` of a slot goes into the attribute info as `SEN:description` (empty if there is none): programs show it as the help of the field (the tooltips of Shoji), so it is written for the user, in one or two sentences; what only a developer needs goes into a comment of the schema.
 
 ## What the generator checks
 

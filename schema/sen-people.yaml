@@ -42,17 +42,21 @@ annotations:
   oni_schema_url: https://github.com/sen-laboratories/sen-oni/tree/main/schema/sen-people.yaml
 
 slots:
+  # (the property is called Full Name so that it is not taken for the name of the file, which a file manager shows as Name)
   name:
-    description: The full name (of a person or an organization; the property is called Full Name so that it is not taken for the name of the file, which a file manager shows as Name).
+    description: The name as it is written in full, with a title or a suffix if there is one (Dr. Ada Lovelace).
     title: Full Name
     slot_uri: foaf:name
     annotations: {attribute: "foaf:name", width: 150}
+  # (First Name and Last Name are what people understand everywhere; the properties stay those of FOAF, givenName and familyName)
   given_name:
-    title: Given Name
+    description: The first name of the person (Ada).
+    title: First Name
     slot_uri: foaf:givenName
     annotations: {attribute: "foaf:givenName", width: 90}
   family_name:
-    title: Family Name
+    description: The last name of the person (Lovelace), the family name.
+    title: Last Name
     slot_uri: foaf:familyName
     annotations: {attribute: "foaf:familyName", width: 100}
   mbox:
@@ -61,23 +65,28 @@ slots:
     slot_uri: foaf:mbox
     annotations: {attribute: "foaf:mbox", width: 150}
   phone:
+    description: The telephone number, with the country code if it is abroad (+43 1 234 5678).
     title: Phone
     slot_uri: foaf:phone
     annotations: {attribute: "foaf:phone", width: 100}
   homepage:
+    description: The address of the own web page (https://example.org).
     title: Homepage
     slot_uri: foaf:homepage
     annotations: {attribute: "foaf:homepage", viewable: false, width: 150}
   birth_date:
+    description: The day the person was born.
     title: Birthday
     slot_uri: schema:birthDate
     range: date
     annotations: {attribute: "schema:birthDate", width: 90}
   job_title:
+    description: What the person does at work (Researcher, Designer).
     title: Job Title
     slot_uri: schema:jobTitle
     annotations: {attribute: "schema:jobTitle", width: 110}
   description:
+    description: What there is to say about it, in a few sentences.
     title: Description
     slot_uri: dc:description
     annotations: {attribute: "dc:description", width: 200}
@@ -97,7 +106,7 @@ slots:
     slot_uri: vivo:orcidId
     annotations: {attribute: "vivo:orcidId", viewable: false, width: 140}
   same_as:
-    description: Where else the person is known (ORCID, Wikidata, OpenAlex...), as a list of IRIs.
+    description: Where else it is known (ORCID, Wikidata, OpenAlex...), as the addresses of its pages there.
     title: Same As
     slot_uri: schema:sameAs
     annotations: {attribute: "schema:sameAs", is_list: true, viewable: false, width: 150}
@@ -194,7 +203,8 @@ slots:
     range: datetime
     annotations: {attribute: "SEN:statusDate", width: 90}
   feed:
-    description: The feed of the person's posts (RSS, Atom, the outbox of an ActivityPub actor or the RSS feed of a Bluesky profile). foaf:weblog is "a weblog of some thing".
+    # (foaf:weblog is "a weblog of some thing")
+    description: The feed of the person's posts (RSS, Atom, the outbox of an ActivityPub actor or the RSS feed of a Bluesky profile).
     title: Feed
     slot_uri: foaf:weblog
     annotations: {attribute: "foaf:weblog", viewable: false, width: 150}
@@ -242,7 +252,8 @@ slots:
     title: Group
     annotations: {attribute: "META:group", width: 120, is_list: true}
   nickname:
-    description: A short name that people call the person by ("Bob" for Robert); not the name of an account on the net (that is an Account). It is the attribute of the People application of Haiku, which the Person and the Contact share.
+    # (the attribute of the People application of Haiku, which the Person and the Contact share)
+    description: A short name that people call the person by ("Bob" for Robert). A name on the net (a handle) is an Account.
     title: Nickname
     slot_uri: foaf:nick
     annotations: {attribute: "META:nickname", width: 120}

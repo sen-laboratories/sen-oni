@@ -40,6 +40,9 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
+	"SEN:description" = "The path of the include as written in the source.",
+	"SEN:description" = "A global (system) include (angle brackets), not a local one.",
+	"SEN:description" = "Line of the place (the attribute that Haiku's editors understand).",
 	"type" = "relation/x-vnd.sen-labs.relation.sourcecode.include"
 };
 resource(5, "SEN:REL:CONFIG") message(233) {

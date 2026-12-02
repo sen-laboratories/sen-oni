@@ -61,6 +61,11 @@ resource(3, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
+	"SEN:description" = "",
+	"SEN:description" = "",
+	"SEN:description" = "",
+	"SEN:description" = "Start of the place in the movie, in seconds.",
+	"SEN:description" = "End of the place in the movie, in seconds.",
 	"type" = "relation/x-vnd.sen-labs.relation.movie.reference"
 };
 resource(4, "SEN:REL:CONFIG") message(233) {
