@@ -18,6 +18,10 @@
 
 set -e
 
+# (the SEN server starts this script with system() from a process without PATH: bash then has a default of its own, but does not export it, and the programs
+# that it starts look in no folder: xargs did not find md5sum, every sum of a folder was the sum of nothing, and an update could not tell a changed ontology)
+export PATH="${PATH:+$PATH:}/boot/home/config/non-packaged/bin:/boot/home/config/bin:/boot/system/non-packaged/bin:/boot/system/bin"
+
 # the MIME type installer: built into bin/ of the repository, or the command of the package
 ONI_ROOT=$(cd "$(dirname "$0")/.." && pwd)
 if [ -x "$ONI_ROOT/bin/mime" ] && [ -d "$ONI_ROOT/schema" ]; then
