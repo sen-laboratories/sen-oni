@@ -66,9 +66,11 @@ slots:
     title: SEN Meta IDs
     annotations: {attribute: "SEN:META", viewable: false, editable: false, searchable: true, chunks: 8}
   semantic_type:
-    description: >-
-      Semantic type of a file, e.g. document/scientific-paper, set by identify plugins (Haiku itself only knows the
-      technical MIME type). Plugins carry the plugin type here.
+    description: The semantic type of the file (document/scientific-paper), set by identify plugins.
+    comments:
+      - >-
+        Semantic type of a file, e.g. document/scientific-paper, set by identify plugins (Haiku itself only knows the technical MIME type). Plugins carry the
+        plugin type here.
     title: Semantic Type
     annotations: {attribute: "META:TYPE", editable: false, searchable: true}
   fictional:
@@ -78,9 +80,11 @@ slots:
     annotations: {attribute: "SEN:fictional"}
 
   sticky:
-    description: >-
-      New objects (and the relations that are made for them) are put into this classification automatically: the label, topic, project... is
-      sticky. Of the contexts only the current one counts.
+    description: New objects are put into this classification automatically (sticky).
+    comments:
+      - >-
+        New objects (and the relations that are made for them) are put into this classification automatically: the label, topic, project... is sticky. Of the
+        contexts only the current one counts.
     title: Sticky
     range: boolean
     annotations: {attribute: "SEN:sticky"}
@@ -103,7 +107,10 @@ slots:
     title: Target Ref
     annotations: {attribute: "SEN:REL:TRG", bfs_type: RREF, viewable: false, editable: false}
   rel_id:
-    description: Identifier of the relation, only present where several relations of one type exist between two files.
+    description: Identifies one of several relations of the same type between two files.
+    comments:
+      - >-
+        Identifier of the relation, only present where several relations of one type exist between two files.
     title: Relation ID
     annotations: {attribute: "SEN:REL:relationId", viewable: false, editable: false}
   rel_missing:
@@ -112,11 +119,17 @@ slots:
     range: boolean
     annotations: {attribute: "SEN:REL:missing", viewable: false, editable: false}
   rel_type:
-    description: The type of the relation where it is not the one of the folder (e.g. the type of what a type contains).
+    description: The type of the relation where it differs from the one of its folder.
+    comments:
+      - >-
+        The type of the relation where it is not the one of the folder (e.g. the type of what a type contains).
     title: Relation Type
     annotations: {attribute: "SEN:relationType", viewable: false, editable: false}
   rel_readonly:
-    description: The relation cannot be changed or removed by users (e.g. the relations of an ontology to its types).
+    description: The relation cannot be changed or removed by users.
+    comments:
+      - >-
+        The relation cannot be changed or removed by users (e.g. the relations of an ontology to its types).
     title: Read-only
     range: boolean
     annotations: {attribute: "SEN:REL:readonly", editable: false, width: 30}
@@ -134,14 +147,22 @@ slots:
     title: Role
     annotations: {attribute: "SEN:REL:Role", width: 110}
   rel_confidence:
-    description: >-
-      How sure the program that made the relation is that it is right, from 0 to 1 (an estimate that can be read as a percentage or a probability, not a measured one).
-      A relation without a value was made or confirmed by a person, or by a source that states it: it counts as 1. An enrichment never lowers a value or changes a confirmed one.
+    description: How sure the maker of the relation is that it is right, from 0 to 1.
+    comments:
+      - >-
+        How sure the program that made the relation is that it is right, from 0 to 1 (an estimate that can be read as a percentage or a probability, not a
+        measured one). A relation without a value was made or confirmed by a person, or by a source that states it: it counts as 1. An enrichment never lowers
+        a value or changes a confirmed one.
     title: Confidence
     range: float
     annotations: {attribute: "SEN:REL:Confidence", width: 70}
   rel_provenance:
-    description: Who or what made the relation, as the signature of the application or plugin (application/x-vnd.sen-plugin.sen-labs.movie-enricher), or as the IRI of the source that it was taken from (https://www.wikidata.org/wiki/Property:P131 for the places that Wikidata says contain a place); the server sets it from the sender of the request, so every relation has it. A relation that is made again by another program keeps the one that made it first.
+    description: 'Who made the relation: a program''s signature or the IRI of its source.'
+    comments:
+      - >-
+        Who or what made the relation, as the signature of the application or plugin (application/x-vnd.sen-plugin.sen-labs.movie-enricher), or as the IRI of
+        the source that it was taken from (https://www.wikidata.org/wiki/Property:P131 for the places that Wikidata says contain a place); the server sets it
+        from the sender of the request, so every relation has it. A relation that is made again by another program keeps the one that made it first.
     title: Provenance
     slot_uri: prov:wasAttributedTo
     annotations: {attribute: "prov:wasAttributedTo", editable: false, width: 160}
@@ -159,7 +180,11 @@ slots:
 
   # ---- the attributes of a MIME type (the attribute info of the MIME database, as the contents of a type)
   attr_name:
-    description: Name of the attribute, e.g. dc:title (the property is called Attribute Name so that it is not taken for the name of the file, which a file manager shows as Name).
+    description: The name of the attribute (dc:title).
+    comments:
+      - >-
+        Name of the attribute, e.g. dc:title (the property is called Attribute Name so that it is not taken for the name of the file, which a file manager
+        shows as Name).
     title: Attribute Name
     annotations: {attribute: "SEN:attr:name", editable: false, width: 120}
   attr_type:
@@ -177,7 +202,10 @@ slots:
     range: boolean
     annotations: {attribute: "SEN:attr:editable", editable: false, width: 30}
   attr_searchable:
-    description: The attribute is indexed (on every volume) so that it can be queried. A SEN extension of the attribute info.
+    description: The attribute is indexed on every volume, so it can be queried.
+    comments:
+      - >-
+        The attribute is indexed (on every volume) so that it can be queried. A SEN extension of the attribute info.
     title: Searchable?
     range: boolean
     annotations: {attribute: "SEN:attr:searchable", editable: false, width: 30}
@@ -249,7 +277,10 @@ slots:
     title: Version
     annotations: {attribute: "SEN:plugin:version", editable: false, width: 60}
   plugin_features:
-    description: What the plugin does (extract, enrich, identify, navigate, search), as one list that people read; the flags are the attributes of the features.
+    description: What the plugin does (extract, enrich, identify, navigate, search).
+    comments:
+      - >-
+        What the plugin does (extract, enrich, identify, navigate, search), as one list that people read; the flags are the attributes of the features.
     title: Features
     annotations: {attribute: "SEN:plugin:features", editable: false, width: 160}
   plugin_extract:
@@ -273,7 +304,11 @@ slots:
     range: integer
     annotations: {attribute: "SEN:plugin:search", editable: false, width: 30, viewable: false}
   plugin_has_settings:
-    description: Whether the plugin has settings that the settings window can show. A plugin without the attribute (an older one) is asked; one that says false is not listed there.
+    description: Whether the plugin has settings for the settings window.
+    comments:
+      - >-
+        Whether the plugin has settings that the settings window can show. A plugin without the attribute (an older one) is asked; one that says false is not
+        listed there.
     title: has settings
     range: boolean
     annotations: {attribute: "SEN:plugin:hasSettings", editable: false, width: 30, viewable: false}
@@ -298,9 +333,11 @@ slots:
 
   # ---- a property of a type, not an attribute of its files (annotation type_property: the generator writes it to the type, not to the attribute info)
   plural:
-    description: >-
-      The plural of the name of the type (People for Person). It names the folder of the type in the Library of a context and is the text to translate for lists of the things
-      of the type. Every entity type sets it with slot_usage (ifabsent: string(People)).
+    description: The plural of the name of the type (People for Person).
+    comments:
+      - >-
+        The plural of the name of the type (People for Person). It names the folder of the type in the Library of a context and is the text to translate for
+        lists of the things of the type. Every entity type sets it with slot_usage (ifabsent: string(People)).
     title: Plural
     required: true
     annotations: {type_property: true}

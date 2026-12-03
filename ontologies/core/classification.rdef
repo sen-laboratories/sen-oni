@@ -19,7 +19,7 @@ resource(5, "META:ATTR_INFO") message(233) {
 	"attr:width" = 66,
 	"attr:alignment" = 0,
 	"attr:display_as" = "",
-	"SEN:description" = "New objects (and the relations that are made for them) are put into this classification automatically: the label, topic, project... is sticky. Of the contexts only the current one counts.",
+	"SEN:description" = "New objects are put into this classification automatically (sticky).",
 	"type" = "classification"
 };
 resource(6, "META:ICON") #'VICN' array {

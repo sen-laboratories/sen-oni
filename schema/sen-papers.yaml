@@ -111,7 +111,11 @@ classes:
     annotations: {mime: document, supertype: true}
 
   ScientificPaper:
-    description: A scientific paper (an article, a preprint, a chapter) that has a DOI. It is the semantic type of the file (META:TYPE), the file keeps its own type (PDF, EPUB).
+    description: A scientific paper (article, preprint, chapter) that has a DOI.
+    comments:
+      - >-
+        A scientific paper (an article, a preprint, a chapter) that has a DOI. It is the semantic type of the file (META:TYPE), the file keeps its own type
+        (PDF, EPUB).
     title: Scientific Paper
     is_a: Document
     slots: [identifier, title, creator, date, venue, citation_count, oa_status, subject, abstract_text, publisher, language, kind, url, content_url]

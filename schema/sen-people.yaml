@@ -117,9 +117,11 @@ slots:
     slot_uri: foaf:accountName
     annotations: {attribute: "foaf:accountName", searchable: true, width: 160}
   account_service:
-    description: >-
-      The service that the account is on, chosen from the list (Bluesky, GitHub, Matrix, X) or written as the address of its home page (the server of the Fediverse that the account is
-      on, mastodon.social). It is stored as the address of the home page (https://bsky.app).
+    description: The service of the account (Bluesky, GitHub, Matrix, X) or its home page.
+    comments:
+      - >-
+        The service that the account is on, chosen from the list (Bluesky, GitHub, Matrix, X) or written as the address of its home page (the server of the
+        Fediverse that the account is on, mastodon.social). It is stored as the address of the home page (https://bsky.app).
     title: Service
     range: AccountService
     slot_uri: foaf:accountServiceHomepage
@@ -131,9 +133,11 @@ slots:
     annotations: {attribute: "foaf:accountProfilePage", width: 200}
   # ---- what an institution has (besides what every organization has)
   ror:
-    description: >-
-      The ROR id of the institution (Research Organization Registry, ror.org), bare (04d836q62). It is indexed, so that the institution that a paper names is found on the computer; OpenAlex and
-      the other identifiers (Wikidata, ISNI, GRID) are Same As.
+    description: The ROR id of the institution, bare (04d836q62).
+    comments:
+      - >-
+        The ROR id of the institution (Research Organization Registry, ror.org), bare (04d836q62). It is indexed, so that the institution that a paper names
+        is found on the computer; OpenAlex and the other identifiers (Wikidata, ISNI, GRID) are Same As.
     title: ROR
     slot_uri: dc:identifier
     annotations: {attribute: "dc:identifier", searchable: true, width: 90}
@@ -143,9 +147,11 @@ slots:
     slot_uri: schema:alternateName
     annotations: {attribute: "schema:alternateName", is_list: true, viewable: false, width: 150}
   institution_type:
-    description: >-
-      What kind of institution it is, as the Research Organization Registry and OpenAlex say (the registry can name several: a university that funds research is Education and Funder),
-      as a list.
+    description: What kind of institution it is (ROR, OpenAlex), as a list.
+    comments:
+      - >-
+        What kind of institution it is, as the Research Organization Registry and OpenAlex say (the registry can name several: a university that funds
+        research is Education and Funder), as a list.
     title: Institution Type
     range: InstitutionType
     annotations: {attribute: "SEN:institutionType", is_list: true, list_separator: ",", allow_custom: false, allow_multiple: true, width: 120}

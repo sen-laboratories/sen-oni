@@ -44,15 +44,15 @@ inline constexpr char kOrcid[] = "vivo:orcidId";
 inline constexpr char kSameAs[] = "schema:sameAs";
 /** The name on the service (alice.bsky.social, alice@mastodon.social, a GitHub login). */
 inline constexpr char kAccountName[] = "foaf:accountName";
-/** The service that the account is on, chosen from the list (Bluesky, GitHub, Matrix, X) or written as the address of its home page (the server of the Fediverse that the account is on, mastodon.social). It is stored as the address of the home page (https://bsky.app). */
+/** The service of the account (Bluesky, GitHub, Matrix, X) or its home page. */
 inline constexpr char kAccountService[] = "foaf:accountServiceHomepage";
 /** The page of the account, made from the handle and the service. */
 inline constexpr char kAccountProfile[] = "foaf:accountProfilePage";
-/** The ROR id of the institution (Research Organization Registry, ror.org), bare (04d836q62). It is indexed, so that the institution that a paper names is found on the computer; OpenAlex and the other identifiers (Wikidata, ISNI, GRID) are Same As. */
+/** The ROR id of the institution, bare (04d836q62). */
 inline constexpr char kRor[] = "dc:identifier";
 /** Other names of the institution: acronym, translations, older names. */
 inline constexpr char kAlternateName[] = "schema:alternateName";
-/** What kind of institution it is, as the Research Organization Registry and OpenAlex say (the registry can name several: a university that funds research is Education and Funder), as a list. */
+/** What kind of institution it is (ROR, OpenAlex), as a list. */
 inline constexpr char kInstitutionType[] = "SEN:institutionType";
 /** The city, town or village that the institution is in. */
 inline constexpr char kLocality[] = "schema:addressLocality";

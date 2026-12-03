@@ -195,10 +195,11 @@ function types_present()
 {
     local folder=${1%/} file rel
     while read -r file; do
+        [ -n "$file" ] || continue
         rel=${file#$folder/}
         [ "$rel" = ontology.rsrc ] && continue
         [ -e "$SETTINGS/mime_db/${rel%.rsrc}" ] || return 1
-    done < <(find "$folder" -type f -name '*.rsrc')
+    done <<< "$(find "$folder" -type f -name '*.rsrc')"
     return 0
 }
 
@@ -233,12 +234,15 @@ function install_ontology()
     local file
     # (the lists are read first: nothing in the loops may take from them, and a list that is empty is noticed below)
     local top_files sub_files
-    mapfile -t top_files < <(type_files "$folder" top)
-    mapfile -t sub_files < <(type_files "$folder" sub)
+    # (no process substitution: Haiku has no /dev/fd, bash uses named pipes for it, and the lists of two ontologies ran into each other: one lost its ontology.rsrc and
+    # could not be registered; a here-string of the output is read through an ordinary pipe)
+    mapfile -t top_files <<< "$(type_files "$folder" top)"
+    mapfile -t sub_files <<< "$(type_files "$folder" sub)"
     local expected=0 processed=0
 
     # First, process the files in the top-level directory to create any super types first
     for file in "${top_files[@]}"; do
+        [ -n "$file" ] || continue
         case "$(basename "$file")" in
             ontology.rdef|ontology.rsrc) descriptor=$file; continue;;
         esac
@@ -447,8 +451,13 @@ function update_signature()
 function update_ontologies()
 {
     local finished=/tmp/sen_oni.$$.finished shown=/tmp/sen_oni.$$.shown stamp=/tmp/sen_oni.check-notice
+    # (taken BEFORE the folders are read, and kept after the update: a package that is activated while the update runs changes the folders after they were read, and a
+    # signature taken at the end would say that the new folders were done; the update after the activation of a package found the old folders and then kept the new
+    # signature, so the new types were never installed)
+    local signature
+    signature=$(update_signature)
     # (nothing has changed since the last complete update: there is nothing to do)
-    if [ "$FORCE_UPDATE" != 1 ] && [ -f "$SIGNATURE_FILE" ] && [ "$(cat "$SIGNATURE_FILE")" = "$(update_signature)" ]; then
+    if [ "$FORCE_UPDATE" != 1 ] && [ -f "$SIGNATURE_FILE" ] && [ "$(cat "$SIGNATURE_FILE")" = "$signature" ]; then
         return 0
     fi
     rm -f "$finished" "$shown"
@@ -471,7 +480,7 @@ function update_ontologies()
     rm -f "$finished" "$shown" "$finished.installed"
     # (only a complete update is kept: one that could not install an ontology is tried again by the next)
     if [ "$UPDATE_FAILED" = 0 ]; then
-        update_signature > "$SIGNATURE_FILE"
+        echo "$signature" > "$SIGNATURE_FILE"
     else
         rm -f "$SIGNATURE_FILE"
     fi
@@ -499,7 +508,7 @@ function _update_ontologies()
             fi
             todo+=("$folder")
         done
-    done < <(provided_folders)
+    done <<< "$(provided_folders)"
 
     local total=${#todo[@]} index=0
     if [ $total -gt 0 ]; then
@@ -543,7 +552,7 @@ function ontology_provided()
     local dir
     while read -r dir; do
         { [ -f "$dir/$1/ontology.rsrc" ] || [ -f "$dir/$1/ontology.rdef" ]; } && return 0
-    done < <(provided_folders)
+    done <<< "$(provided_folders)"
     return 1
 }
 

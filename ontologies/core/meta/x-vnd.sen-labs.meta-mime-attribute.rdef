@@ -73,11 +73,11 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
-	"SEN:description" = "Name of the attribute, e.g. dc:title (the property is called Attribute Name so that it is not taken for the name of the file, which a file manager shows as Name).",
+	"SEN:description" = "The name of the attribute (dc:title).",
 	"SEN:description" = "Type of the value of the attribute (string, int32, bool, time, ...).",
 	"SEN:description" = "The attribute is displayed by default, e.g. as a column in views.",
 	"SEN:description" = "The value of the attribute can be edited in views.",
-	"SEN:description" = "The attribute is indexed (on every volume) so that it can be queried. A SEN extension of the attribute info.",
+	"SEN:description" = "The attribute is indexed on every volume, so it can be queried.",
 	"SEN:description" = "Default width of the column of the attribute.",
 	"type" = "meta/x-vnd.sen-labs.meta-mime-attribute"
 };

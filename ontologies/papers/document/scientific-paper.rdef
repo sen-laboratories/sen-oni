@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "document/scientific-paper";
-resource(1, "META:L:DESC") #'MLDC' "A scientific paper (an article, a preprint, a chapter) that has a DOI. It is the semantic type of the file (META:TYPE), the file keeps its own type (PDF, EPUB).";
+resource(1, "META:L:DESC") #'MLDC' "A scientific paper (article, preprint, chapter) that has a DOI.";
 resource(2, "META:S:DESC") #'MSDC' "Scientific Paper";
 resource(3, "META:ATTR_INFO") message(233) {
 	"attr:name" = "dc:identifier",

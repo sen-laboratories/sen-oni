@@ -77,8 +77,8 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"SEN:description" = "What there is to say about the event.",
 	"SEN:description" = "The web page of the event (URL of the calendar file).",
 	"SEN:description" = "How many events a calendar holds.",
-	"SEN:description" = "When the event starts (time:hasBeginning), as a time. For a fuzzy start (Start Date EDTF) it is the earliest moment of the value, so that the events sort and are found with a query.",
-	"SEN:description" = "When the event ends (time:hasEnd), as a time. For a fuzzy end (End Date EDTF) it is the latest moment of the value. An event with a start and a duration has no end of its own.",
+	"SEN:description" = "When the event starts.",
+	"SEN:description" = "When the event ends.",
 	"type" = "entity/x-vnd.sen-labs.entity.calendar"
 };
 resource(5, "META:ICON") #'VICN' array {

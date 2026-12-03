@@ -30,7 +30,7 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"SEN:description" = "",
-	"SEN:description" = "The code of the relation in the Region Connection Calculus (RCC-8), as the comparison of the shapes of the two places gave it: NTPP (within, not touching the border), NTPPi (contains), TPP (covered by, touching the border), TPPi (covers), EC (touch), PO (overlap), EQ (equal), DC (disconnected). The name in words is the property Kind.",
+	"SEN:description" = "The RCC-8 code of the relation (NTPP, TPP, EC, PO, EQ, DC...).",
 	"type" = "relation/x-vnd.sen-labs.relation.spatial.equal"
 };
 resource(5, "SEN:REL:CONFIG") message(233) {

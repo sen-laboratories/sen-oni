@@ -234,7 +234,7 @@ resource(5, "META:ATTR_INFO") message(233) {
 	"SEN:description" = "IDs of the targets of the meta relations (classification and context) of the object.",
 	"SEN:description" = "IDs of the targets of the meta relations (classification and context) of the object.",
 	"SEN:description" = "IDs of the targets of the meta relations (classification and context) of the object.",
-	"SEN:description" = "Semantic type of a file, e.g. document/scientific-paper, set by identify plugins (Haiku itself only knows the technical MIME type). Plugins carry the plugin type here.",
+	"SEN:description" = "The semantic type of the file (document/scientific-paper), set by identify plugins.",
 	"SEN:description" = "The entity is fictional.",
 	"type" = "entity"
 };

@@ -22,9 +22,9 @@ inline constexpr char kTitle[] = "dc:title";
 inline constexpr char kAlternateName[] = "schema:alternateName";
 /** What there is to say about the place. */
 inline constexpr char kDescription[] = "dc:description";
-/** What kind of place it is, in a word (the name of its type): place of worship, city, country, district. It is what is shown; the IRI of the type is in Place Type IRI. */
+/** What kind of place it is, in a word (city, place of worship). */
 inline constexpr char kPlaceType[] = "SEN:placeType";
-/** What kind of place it is, as an IRI: the tag of OpenStreetMap that the place was found with (https://wiki.openstreetmap.org/wiki/Tag:amenity=place_of_worship; for an administrative boundary the tag place with the kind of the area, Tag:place=city, which says more than boundary=administrative), or the class of Wikidata (http://www.wikidata.org/entity/Q515) for a place that Wikidata told. */
+/** The kind of place as an IRI (an OpenStreetMap tag or a Wikidata class). */
 inline constexpr char kPlaceTypeUri[] = "schema:additionalType";
 /** The web site of the place. */
 inline constexpr char kUrl[] = "schema:url";
@@ -50,7 +50,7 @@ inline constexpr char kBoxNorth[] = "SEN:boxNorth";
 inline constexpr char kBoxWest[] = "SEN:boxWest";
 /** The east edge of the bounding box in degrees of longitude. */
 inline constexpr char kBoxEast[] = "SEN:boxEast";
-/** The boundary of the place as Well-Known Text (POLYGON or MULTIPOLYGON, WGS 84, longitude first), simplified: it is meant to tell where places are in relation to each other, not to draw a map. */
+/** The simplified boundary of the place as Well-Known Text. */
 inline constexpr char kGeometry[] = "geo:asWKT";
 /** The postal address in one line. */
 inline constexpr char kAddress[] = "schema:address";
@@ -63,7 +63,7 @@ inline constexpr char kRegion[] = "schema:addressRegion";
 inline constexpr char kCountry[] = "schema:addressCountry";
 /** What there is to say about the relation (where in the place, how it is located). */
 inline constexpr char kRelNote[] = "SEN:REL:note";
-/** The code of the relation in the Region Connection Calculus (RCC-8), as the comparison of the shapes of the two places gave it: NTPP (within, not touching the border), NTPPi (contains), TPP (covered by, touching the border), TPPi (covers), EC (touch), PO (overlap), EQ (equal), DC (disconnected). The name in words is the property Kind. */
+/** The RCC-8 code of the relation (NTPP, TPP, EC, PO, EQ, DC...). */
 inline constexpr char kRcc8[] = "SEN:REL:Rcc8";
 /** The distance to the place the relation is opened at, in metres. */
 inline constexpr char kDistance[] = "SEN:REL:Distance";

@@ -52,7 +52,7 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"SEN:description" = "The name on the service (alice.bsky.social, alice@mastodon.social, a GitHub login).",
-	"SEN:description" = "The service that the account is on, chosen from the list (Bluesky, GitHub, Matrix, X) or written as the address of its home page (the server of the Fediverse that the account is on, mastodon.social). It is stored as the address of the home page (https://bsky.app).",
+	"SEN:description" = "The service of the account (Bluesky, GitHub, Matrix, X) or its home page.",
 	"SEN:description" = "The page of the account, made from the handle and the service.",
 	"SEN:description" = "What there is to say about it, in a few sentences.",
 	"type" = "entity/x-vnd.sen-labs.entity.account"

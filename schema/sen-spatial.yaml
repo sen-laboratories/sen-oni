@@ -58,15 +58,21 @@ slots:
     slot_uri: dc:description
     annotations: {attribute: "dc:description", width: 200}
   place_type:
-    description: >-
-      What kind of place it is, in a word (the name of its type): place of worship, city, country, district. It is what is shown; the IRI of the type is in Place Type IRI.
+    description: What kind of place it is, in a word (city, place of worship).
+    comments:
+      - >-
+        What kind of place it is, in a word (the name of its type): place of worship, city, country, district. It is what is shown; the IRI of the type is in
+        Place Type IRI.
     title: Place Type
     annotations: {attribute: "SEN:placeType", width: 110}
   place_type_uri:
-    description: >-
-      What kind of place it is, as an IRI: the tag of OpenStreetMap that the place was found with (https://wiki.openstreetmap.org/wiki/Tag:amenity=place_of_worship; for an
-      administrative boundary the tag place with the kind of the area, Tag:place=city, which says more than boundary=administrative), or the class of Wikidata
-      (http://www.wikidata.org/entity/Q515) for a place that Wikidata told.
+    description: The kind of place as an IRI (an OpenStreetMap tag or a Wikidata class).
+    comments:
+      - >-
+        What kind of place it is, as an IRI: the tag of OpenStreetMap that the place was found with
+        (https://wiki.openstreetmap.org/wiki/Tag:amenity=place_of_worship; for an administrative boundary the tag place with the kind of the area,
+        Tag:place=city, which says more than boundary=administrative), or the class of Wikidata (http://www.wikidata.org/entity/Q515) for a place that
+        Wikidata told.
     title: Place Type IRI
     slot_uri: schema:additionalType
     annotations: {attribute: "schema:additionalType", viewable: false, width: 150}
@@ -136,9 +142,11 @@ slots:
     range: double
     annotations: {attribute: "SEN:boxEast", viewable: false, width: 70}
   geometry:
-    description: >-
-      The boundary of the place as Well-Known Text (POLYGON or MULTIPOLYGON, WGS 84, longitude first), simplified: it is meant to tell where places are in relation to each other,
-      not to draw a map.
+    description: The simplified boundary of the place as Well-Known Text.
+    comments:
+      - >-
+        The boundary of the place as Well-Known Text (POLYGON or MULTIPOLYGON, WGS 84, longitude first), simplified: it is meant to tell where places are in
+        relation to each other, not to draw a map.
     title: Boundary
     slot_uri: geo:asWKT
     annotations: {attribute: "geo:asWKT", viewable: false, editable: false, width: 100}
@@ -173,9 +181,12 @@ slots:
     title: Note
     annotations: {attribute: "SEN:REL:note", width: 160}
   rcc8:
-    description: >-
-      The code of the relation in the Region Connection Calculus (RCC-8), as the comparison of the shapes of the two places gave it: NTPP (within, not touching the border),
-      NTPPi (contains), TPP (covered by, touching the border), TPPi (covers), EC (touch), PO (overlap), EQ (equal), DC (disconnected). The name in words is the property Kind.
+    description: The RCC-8 code of the relation (NTPP, TPP, EC, PO, EQ, DC...).
+    comments:
+      - >-
+        The code of the relation in the Region Connection Calculus (RCC-8), as the comparison of the shapes of the two places gave it: NTPP (within, not
+        touching the border), NTPPi (contains), TPP (covered by, touching the border), TPPi (covers), EC (touch), PO (overlap), EQ (equal), DC (disconnected).
+        The name in words is the property Kind.
     title: RCC-8
     annotations: {attribute: "SEN:REL:Rcc8", viewable: false, width: 70}
   distance:
