@@ -112,17 +112,20 @@ slots:
     annotations: {attribute: "schema:sameAs", is_list: true, viewable: false, width: 150}
   # ---- what an online account has (FOAF: OnlineAccount, accountName, accountServiceHomepage, accountProfilePage)
   account_name:
-    description: The name of the account on its service, the handle, with or without the `@` (alice.bsky.social, alice@mastodon.social, a login of GitHub).
-    title: Account Name
+    description: The name of the account on its service, with or without the `@` (alice.bsky.social, alice@mastodon.social, a login of GitHub).
+    title: Handle
     slot_uri: foaf:accountName
     annotations: {attribute: "foaf:accountName", searchable: true, width: 160}
   account_service:
-    description: The home page of the service that the account is on, as an IRI (https://bsky.app for Bluesky, the address of the Mastodon server, https://github.com).
+    description: >-
+      The service that the account is on, chosen from the list (Bluesky, GitHub, Matrix, X) or written as the address of its home page (the server of the Fediverse that the account is
+      on, mastodon.social). It is stored as the address of the home page (https://bsky.app).
     title: Service
+    range: AccountService
     slot_uri: foaf:accountServiceHomepage
-    annotations: {attribute: "foaf:accountServiceHomepage", width: 160}
+    annotations: {attribute: "foaf:accountServiceHomepage", width: 160, allow_custom: true}
   account_profile:
-    description: The page of the account on its service (https://bsky.app/profile/alice.bsky.social).
+    description: The page of the account on its service (https://bsky.app/profile/alice.bsky.social), made from the handle and the service.
     title: Profile
     slot_uri: foaf:accountProfilePage
     annotations: {attribute: "foaf:accountProfilePage", width: 200}
@@ -646,6 +649,20 @@ classes:
       source_types: entity/x-vnd.sen-labs.entity.person,application/x-person
 
 enums:
+  AccountService:
+    description: >-
+      The services whose accounts SEN knows (the page of an account is made from its handle): shown by their names, stored as the addresses of their home pages, which
+      foaf:accountServiceHomepage asks for. Any other service is written as its address (the server of the Fediverse that an account is on).
+    permissible_values:
+      Bluesky:
+        annotations: {value: "https://bsky.app"}
+      GitHub:
+        title: GitHub
+        annotations: {value: "https://github.com"}
+      Matrix:
+        annotations: {value: "https://matrix.org"}
+      X:
+        annotations: {value: "https://x.com"}
   InstitutionType:
     description: The kinds of institutions of the Research Organization Registry (ROR), which OpenAlex uses, too.
     permissible_values:

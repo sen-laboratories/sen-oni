@@ -77,7 +77,7 @@ class Attribute:
     alignment: int = 0
     display_as: str = ''
     description: str = ''
-    values: tuple = ()   # the common values of an attribute whose range is an enum of the schema: ((text, meaning), ...), see enum_values()
+    values: tuple = ()   # the common values of an attribute whose range is an enum of the schema: ((text, meaning, stored), ...), see enum_values()
     allow_multiple: bool = False   # several of the values at once (annotation allow_multiple: true); no attribute uses it yet, the control offers it for later
     allow_custom: bool = True   # other text than the common values is allowed too (annotation allow_custom: false makes the list the only choice)
     chunks: int = 1    # a list that continues in <name>:1, <name>:2, ... (all with the same definition)
@@ -91,12 +91,14 @@ def humanize(name):
 
 
 def enum_values(enum):
-    """The values of an enum as ((text, meaning), ...): the text that is stored (the title of the value, else its key with the words apart) and what it means (the Wikidata item `Q47223` of its `meaning`, else empty)"""
+    """The values of an enum as ((text, meaning, stored), ...): the text that is shown and stored (the title of the value, else its key with the words apart), what it means (the Wikidata
+    item `Q47223` of its `meaning`, else empty) and what is stored in its place (the annotation `value`: the address of the home page of a service, which the attribute asks for, while
+    its name is shown; empty: the text is stored)"""
     values = []
     for key, pv in enum.permissible_values.items():
         text = getattr(pv, 'title', None) or humanize(str(key))
         meaning = str(pv.meaning).split(':', 1)[-1] if getattr(pv, 'meaning', None) else ''
-        values.append((text, meaning))
+        values.append((text, meaning, str(annotation(pv, 'value', '') or '')))
     return tuple(values)
 
 
@@ -335,7 +337,9 @@ def render_rdef(mc, schema_file, schema_dir):
             resource('"SEN:ATTR:VALUES") message(233) {')
             entries = []
             for a in valued:
-                inner = ([f'\t\t"text" = {rdef_string(t)}' for t, m in a.values] + [f'\t\t"meaning" = {rdef_string(m)}' for t, m in a.values]
+                inner = ([f'\t\t"text" = {rdef_string(t)}' for t, m, v in a.values] + [f'\t\t"meaning" = {rdef_string(m)}' for t, m, v in a.values]
+                         # (what is stored in place of the text, for all values or none: see sento SenAttrValues.h)
+                         + ([f'\t\t"value" = {rdef_string(v or t)}' for t, m, v in a.values] if any(v for t, m, v in a.values) else [])
                          + [f'\t\t"allow_custom" = {boolean(a.allow_custom)}', f'\t\t"allow_multiple" = {boolean(a.allow_multiple)}'])
                 entries.append(f"\t{rdef_string(a.name)} = message('SAvl') {{\n" + ',\n'.join(inner) + '\n\t}')
             out.append(',\n'.join(entries))
@@ -436,7 +440,7 @@ def render_header(sv, classes, schema_file):
         for enum_name, enum in enums.items():
             if enum.description:
                 out.append(f'/** {one_line(enum.description)} */')
-            entries = [f'\t{{"{text}", "{meaning}"}},' for text, meaning in enum_values(enum)]
+            entries = [f'\t{{"{text}", "{meaning}"}},' for text, meaning, stored in enum_values(enum)]
             out += [f'inline constexpr Value k{camel(enum_name)}[] = {{'] + entries + ['};',
                     f'inline constexpr unsigned k{camel(enum_name)}Count = sizeof(k{camel(enum_name)}) / sizeof(k{camel(enum_name)}[0]);']
         out += ['}\t// namespace values', '']

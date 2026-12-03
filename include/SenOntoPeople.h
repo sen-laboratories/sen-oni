@@ -42,11 +42,11 @@ inline constexpr char kWorksFor[] = "schema:worksFor";
 inline constexpr char kOrcid[] = "vivo:orcidId";
 /** Where else it is known (ORCID, Wikidata, OpenAlex...), as the addresses of its pages there. */
 inline constexpr char kSameAs[] = "schema:sameAs";
-/** The name of the account on its service, the handle, with or without the `@` (alice.bsky.social, alice@mastodon.social, a login of GitHub). */
+/** The name of the account on its service, with or without the `@` (alice.bsky.social, alice@mastodon.social, a login of GitHub). */
 inline constexpr char kAccountName[] = "foaf:accountName";
-/** The home page of the service that the account is on, as an IRI (https://bsky.app for Bluesky, the address of the Mastodon server, https://github.com). */
+/** The service that the account is on, chosen from the list (Bluesky, GitHub, Matrix, X) or written as the address of its home page (the server of the Fediverse that the account is on, mastodon.social). It is stored as the address of the home page (https://bsky.app). */
 inline constexpr char kAccountService[] = "foaf:accountServiceHomepage";
-/** The page of the account on its service (https://bsky.app/profile/alice.bsky.social). */
+/** The page of the account on its service (https://bsky.app/profile/alice.bsky.social), made from the handle and the service. */
 inline constexpr char kAccountProfile[] = "foaf:accountProfilePage";
 /** The ROR id of the institution (Research Organization Registry, ror.org), bare (04d836q62). It is indexed, so that the institution that a paper names is found on the computer; OpenAlex and the other identifiers (Wikidata, ISNI, GRID) are Same As. */
 inline constexpr char kRor[] = "dc:identifier";
@@ -127,6 +127,14 @@ struct Value {
 	const char* text;
 	const char* wikidata;
 };
+/** The services whose accounts SEN knows (the page of an account is made from its handle): shown by their names, stored as the addresses of their home pages, which foaf:accountServiceHomepage asks for. Any other service is written as its address (the server of the Fediverse that an account is on). */
+inline constexpr Value kAccountService[] = {
+	{"Bluesky", ""},
+	{"GitHub", ""},
+	{"Matrix", ""},
+	{"X", ""},
+};
+inline constexpr unsigned kAccountServiceCount = sizeof(kAccountService) / sizeof(kAccountService[0]);
 /** The kinds of institutions of the Research Organization Registry (ROR), which OpenAlex uses, too. */
 inline constexpr Value kInstitutionType[] = {
 	{"Education", ""},
