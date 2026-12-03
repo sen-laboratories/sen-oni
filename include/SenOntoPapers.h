@@ -16,7 +16,7 @@ namespace onto {
 namespace papers {
 
 namespace attr {
-/** The DOI of the paper, bare and lower case (10.1038/nature14539). It is indexed, so that the papers that a paper cites can be found on the computer. */
+/** The DOI of the paper, bare and lower case (10.1038/nature14539). */
 inline constexpr char kIdentifier[] = "dc:identifier";
 inline constexpr char kTitle[] = "dc:title";
 /** The names of the authors, separated by semicolons. */

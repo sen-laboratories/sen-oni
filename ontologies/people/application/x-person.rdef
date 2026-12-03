@@ -185,6 +185,6 @@ resource(3, "META:ATTR_INFO") message(233) {
 	"SEN:description" = "",
 	"SEN:description" = "",
 	"SEN:description" = "",
-	"SEN:description" = "A short name that people call the person by (\"Bob\" for Robert). A name on the net (a handle) is an Account.",
+	"SEN:description" = "A short name people use (\"Bob\" for Robert); a handle is an Account.",
 	"type" = "application/x-person"
 };

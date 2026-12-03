@@ -161,8 +161,8 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
-	"SEN:description" = "The name as it is written in full, with a title or a suffix if there is one (Dr. Ada Lovelace).",
-	"SEN:description" = "The other names of the institution (the acronym, names in other languages, older names), as a list.",
+	"SEN:description" = "The name written in full, with a title or suffix (Dr. Ada Lovelace).",
+	"SEN:description" = "Other names of the institution: acronym, translations, older names.",
 	"SEN:description" = "The ROR id of the institution (Research Organization Registry, ror.org), bare (04d836q62). It is indexed, so that the institution that a paper names is found on the computer; OpenAlex and the other identifiers (Wikidata, ISNI, GRID) are Same As.",
 	"SEN:description" = "What kind of institution it is, as the Research Organization Registry and OpenAlex say (the registry can name several: a university that funds research is Education and Funder), as a list.",
 	"SEN:description" = "The address of the own web page (https://example.org).",
@@ -171,10 +171,10 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"SEN:description" = "The city, town or village that the institution is in.",
 	"SEN:description" = "The country, as its two-letter code (ISO 3166-1).",
 	"SEN:description" = "What there is to say about it, in a few sentences.",
-	"SEN:description" = "The topics that the institution works on most (OpenAlex), the most frequent first, as a list.",
+	"SEN:description" = "The topics the institution works on most (OpenAlex), most frequent first.",
 	"SEN:description" = "How many works OpenAlex has of the institution, when it was enriched.",
 	"SEN:description" = "How often the works of the institution are cited, when it was enriched.",
-	"SEN:description" = "Where else it is known (ORCID, Wikidata, OpenAlex...), as the addresses of its pages there.",
+	"SEN:description" = "Its pages elsewhere (ORCID, Wikidata, OpenAlex...), as addresses.",
 	"type" = "entity/x-vnd.sen-labs.entity.institution"
 };
 resource(5, "SEN:ATTR:VALUES") message(233) {

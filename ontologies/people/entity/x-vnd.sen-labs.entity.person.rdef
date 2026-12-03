@@ -238,10 +238,10 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
-	"SEN:description" = "The name as it is written in full, with a title or a suffix if there is one (Dr. Ada Lovelace).",
+	"SEN:description" = "The name written in full, with a title or suffix (Dr. Ada Lovelace).",
 	"SEN:description" = "The first name of the person (Ada).",
 	"SEN:description" = "The last name of the person (Lovelace), the family name.",
-	"SEN:description" = "A short name that people call the person by (\"Bob\" for Robert). A name on the net (a handle) is an Account.",
+	"SEN:description" = "A short name people use (\"Bob\" for Robert); a handle is an Account.",
 	"SEN:description" = "The e-mail address.",
 	"SEN:description" = "The telephone number, with the country code if it is abroad (+43 1 234 5678).",
 	"SEN:description" = "The address of the own web page (https://example.org).",
@@ -252,13 +252,13 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"SEN:description" = "The groups that a person is in (Family, Friends, ...), as a list.",
 	"SEN:description" = "What there is to say about it, in a few sentences.",
 	"SEN:description" = "The ORCID iD of a researcher (0000-0002-1825-0097).",
-	"SEN:description" = "Where else it is known (ORCID, Wikidata, OpenAlex...), as the addresses of its pages there.",
+	"SEN:description" = "Its pages elsewhere (ORCID, Wikidata, OpenAlex...), as addresses.",
 	"SEN:description" = "The page of the photo of the person (the thumbnail is the photo itself).",
 	"SEN:description" = "The license of the photo.",
 	"SEN:description" = "Who made the photo, as its license asks to say.",
 	"SEN:description" = "The latest status message or microfeed note of the person.",
 	"SEN:description" = "When the latest status message was posted.",
-	"SEN:description" = "The feed of the person's posts (RSS, Atom, the outbox of an ActivityPub actor or the RSS feed of a Bluesky profile).",
+	"SEN:description" = "The feed of the person's posts (RSS, Atom, ActivityPub outbox).",
 	"type" = "entity/x-vnd.sen-labs.entity.person"
 };
 resource(5, "META:ICON") #'VICN' array {

@@ -44,7 +44,7 @@ annotations:
 slots:
   # (the property is called Full Name so that it is not taken for the name of the file, which a file manager shows as Name)
   name:
-    description: The name as it is written in full, with a title or a suffix if there is one (Dr. Ada Lovelace).
+    description: The name written in full, with a title or suffix (Dr. Ada Lovelace).
     title: Full Name
     slot_uri: foaf:name
     annotations: {attribute: "foaf:name", width: 150}
@@ -106,13 +106,13 @@ slots:
     slot_uri: vivo:orcidId
     annotations: {attribute: "vivo:orcidId", viewable: false, width: 140}
   same_as:
-    description: Where else it is known (ORCID, Wikidata, OpenAlex...), as the addresses of its pages there.
+    description: Its pages elsewhere (ORCID, Wikidata, OpenAlex...), as addresses.
     title: Same As
     slot_uri: schema:sameAs
     annotations: {attribute: "schema:sameAs", is_list: true, viewable: false, width: 150}
   # ---- what an online account has (FOAF: OnlineAccount, accountName, accountServiceHomepage, accountProfilePage)
   account_name:
-    description: The name of the account on its service, with or without the `@` (alice.bsky.social, alice@mastodon.social, a login of GitHub).
+    description: The name on the service (alice.bsky.social, alice@mastodon.social, a GitHub login).
     title: Handle
     slot_uri: foaf:accountName
     annotations: {attribute: "foaf:accountName", searchable: true, width: 160}
@@ -125,7 +125,7 @@ slots:
     slot_uri: foaf:accountServiceHomepage
     annotations: {attribute: "foaf:accountServiceHomepage", width: 160, allow_custom: true}
   account_profile:
-    description: The page of the account on its service (https://bsky.app/profile/alice.bsky.social), made from the handle and the service.
+    description: The page of the account, made from the handle and the service.
     title: Profile
     slot_uri: foaf:accountProfilePage
     annotations: {attribute: "foaf:accountProfilePage", width: 200}
@@ -138,7 +138,7 @@ slots:
     slot_uri: dc:identifier
     annotations: {attribute: "dc:identifier", searchable: true, width: 90}
   alternate_name:
-    description: The other names of the institution (the acronym, names in other languages, older names), as a list.
+    description: 'Other names of the institution: acronym, translations, older names.'
     title: Other Names
     slot_uri: schema:alternateName
     annotations: {attribute: "schema:alternateName", is_list: true, viewable: false, width: 150}
@@ -160,7 +160,7 @@ slots:
     slot_uri: schema:addressCountry
     annotations: {attribute: "schema:addressCountry", width: 60}
   subject:
-    description: The topics that the institution works on most (OpenAlex), the most frequent first, as a list.
+    description: The topics the institution works on most (OpenAlex), most frequent first.
     title: Topics
     slot_uri: dc:subject
     annotations: {attribute: "dc:subject", is_list: true, viewable: false, width: 200}
@@ -207,7 +207,7 @@ slots:
     annotations: {attribute: "SEN:statusDate", width: 90}
   feed:
     # (foaf:weblog is "a weblog of some thing")
-    description: The feed of the person's posts (RSS, Atom, the outbox of an ActivityPub actor or the RSS feed of a Bluesky profile).
+    description: The feed of the person's posts (RSS, Atom, ActivityPub outbox).
     title: Feed
     slot_uri: foaf:weblog
     annotations: {attribute: "foaf:weblog", viewable: false, width: 150}
@@ -256,7 +256,7 @@ slots:
     annotations: {attribute: "META:group", width: 120, is_list: true}
   nickname:
     # (the attribute of the People application of Haiku, which the Person and the Contact share)
-    description: A short name that people call the person by ("Bob" for Robert). A name on the net (a handle) is an Account.
+    description: 'A short name people use ("Bob" for Robert); a handle is an Account.'
     title: Nickname
     slot_uri: foaf:nick
     annotations: {attribute: "META:nickname", width: 120}
@@ -275,7 +275,7 @@ slots:
     range: date
     annotations: {attribute: "SEN:REL:until", width: 90}
   rel_works_count:
-    description: How many works of the institution are about the topic (OpenAlex), which says how much it is a focus of the institution.
+    description: How many works of the institution are about the topic (OpenAlex).
     title: Works
     range: integer
     annotations: {attribute: "SEN:REL:worksCount", editable: false, width: 60, alignment: 1}
@@ -312,7 +312,7 @@ classes:
     annotations: {mime: entity/x-vnd.sen-labs.entity.account, icon: x-vnd.sen-labs.entity.account}
 
   Organization:
-    description: a company, club or any other group of people with a name (a university or an institute is an Institution)
+    description: a company, club or other named group of people (a university is an Institution)
     title: Organization
     is_a: Entity
     class_uri: foaf:Organization

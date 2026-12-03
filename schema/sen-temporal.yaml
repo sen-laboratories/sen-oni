@@ -42,7 +42,7 @@ annotations:
 
 slots:
   title:
-    description: The name of the event (the property is called Title so that it is not taken for the name of the file, which a file manager shows as Name).
+    description: The name of the event.
     title: Title
     slot_uri: dc:title
     annotations: {attribute: "dc:title", width: 150}
@@ -82,23 +82,23 @@ slots:
     title: End (EDTF)
     annotations: {attribute: "SEN:endDateEdtf", viewable: false, width: 110}
   duration:
-    description: The length of the event, as an ISO 8601 duration (PT2H, PT1H55M, P3D); for an event that has a start and no end.
+    description: The length of the event as an ISO 8601 duration (PT2H, P3D).
     title: Duration
     slot_uri: schema:duration
     annotations: {attribute: "schema:duration", width: 30}
 
   uid:
-    description: The identifier that the calendar file gives the event (UID), the same in every copy of an invitation and every instance of a series.
+    description: The UID of the event in its calendar file, the same in every copy.
     title: Identifier
     slot_uri: dc:identifier
     annotations: {attribute: "dc:identifier", searchable: true, viewable: false, width: 110}
   location:
-    description: Where the event takes place, as the calendar file says it (an address, a room, a name). The place itself is the relation Location.
+    description: Where the event takes place, as the calendar file says it.
     title: Location
     slot_uri: schema:location
     annotations: {attribute: "schema:location", width: 160}
   organizer:
-    description: Who organizes the event, as Name <address>. The people of an event are the relation Attendee.
+    description: Who organizes the event, as Name <address>.
     title: Organizer
     slot_uri: schema:organizer
     annotations: {attribute: "schema:organizer", width: 140}
@@ -120,20 +120,20 @@ slots:
     slot_uri: schema:url
     annotations: {attribute: "schema:url", viewable: false, width: 160}
   meeting_url:
-    description: The link to join an online meeting that the event has, found in the conference properties, the location or the description of the calendar file.
+    description: The link to join the online meeting.
     title: Meeting URL
     annotations: {attribute: "SEN:meetingUrl", viewable: false, width: 160}
   meeting_type:
-    description: The service of the online meeting (Zoom, Google Meet, Microsoft Teams...), worked out from its link, so that events can be shown, sorted and searched by it.
+    description: The service of the online meeting (Zoom, Google Meet, Teams...).
     title: Meeting Type
     range: MeetingType
     annotations: {attribute: "SEN:meetingType", searchable: true, width: 100, allow_custom: true}
   recurrence:
-    description: How the event repeats, as the recurrence rule of the calendar file (FREQ=WEEKLY;BYDAY=MO), for programs; it is not shown. It is kept in step with the words of Repeats (Shoji and Akita write both). An empty one says that the event does not repeat, also when the calendar file says it does.
+    description: The recurrence rule (FREQ=WEEKLY;BYDAY=MO), kept in step with Repeats.
     title: Recurrence
     annotations: {attribute: "SEN:recurrence", viewable: false, width: 140}
   repeats:
-    description: How the event repeats, in words (every week on Monday, every year until 2030-12-31), for people. Choose a usual value or type simple words (every 2 weeks), and the recurrence rule follows. An event that does not repeat has none.
+    description: How the event repeats, in words (every week on Monday, every 2 weeks).
     title: Repeats
     slot_uri: schema:repeatFrequency
     range: RepeatStyle
@@ -146,12 +146,12 @@ slots:
     slot_uri: schema:attendee
     annotations: {attribute: "schema:attendee", is_list: true, list_separator: ";", editable: false, width: 220}
   response:
-    description: The answer of the person to the invitation, as the calendar file says it (accepted, declined, tentative, needs action, delegated). It belongs to the Attendee relation between the event and the person, not to the person.
+    description: The answer to the invitation (accepted, declined, tentative...).
     title: Response
     range: ResponseStatus
     annotations: {attribute: "SEN:REL:Response", width: 90, allow_custom: false}
   recurrence_id:
-    description: Which instance of a series the relation is about, as the RECURRENCE-ID of the calendar file (20261123T090000).
+    description: The instance of a series the relation is about (RECURRENCE-ID).
     title: Instance
     annotations: {attribute: "SEN:REL:RecurrenceId", viewable: false, width: 120}
 

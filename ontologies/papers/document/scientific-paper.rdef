@@ -160,7 +160,7 @@ resource(3, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
-	"SEN:description" = "The DOI of the paper, bare and lower case (10.1038/nature14539). It is indexed, so that the papers that a paper cites can be found on the computer.",
+	"SEN:description" = "The DOI of the paper, bare and lower case (10.1038/nature14539).",
 	"SEN:description" = "",
 	"SEN:description" = "The names of the authors, separated by semicolons.",
 	"SEN:description" = "Day of publication.",

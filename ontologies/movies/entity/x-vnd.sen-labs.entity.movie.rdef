@@ -154,7 +154,7 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"SEN:description" = "The title in the original language, if it is another one.",
 	"SEN:description" = "The date of the first release.",
 	"SEN:description" = "The length of the movie, as an ISO 8601 duration (PT2H28M).",
-	"SEN:description" = "The names of the directors, when the people are not entities of their own (otherwise they are the people with a Contribution to the movie).",
+	"SEN:description" = "The names of the directors when they are not entities of their own.",
 	"SEN:description" = "The names of the main actors, when the people are not entities of their own.",
 	"SEN:description" = "What the movie is about.",
 	"SEN:description" = "",

@@ -16,7 +16,7 @@ namespace onto {
 namespace spatial {
 
 namespace attr {
-/** The name of the place or location (the property is called Title so that it is not taken for the name of the file, which a file manager shows as Name). */
+/** The name of the place or location. */
 inline constexpr char kTitle[] = "dc:title";
 /** The other names of the place (in other languages, older names), as a list. */
 inline constexpr char kAlternateName[] = "schema:alternateName";
@@ -28,9 +28,9 @@ inline constexpr char kPlaceType[] = "SEN:placeType";
 inline constexpr char kPlaceTypeUri[] = "schema:additionalType";
 /** The web site of the place. */
 inline constexpr char kUrl[] = "schema:url";
-/** Where else the place is known (Wikidata, OpenStreetMap, Wikipedia, GeoNames), as a list of IRIs. */
+/** Where else the place is known (Wikidata, OpenStreetMap, GeoNames...). */
 inline constexpr char kSameAs[] = "schema:sameAs";
-/** The page of the picture of the place (the thumbnail is the picture itself; a photo, the coat of arms or the flag, or a map). */
+/** The page of the picture of the place (photo, coat of arms, flag or map). */
 inline constexpr char kImage[] = "schema:image";
 /** The license of the picture. */
 inline constexpr char kImageLicense[] = "schema:license";
@@ -42,7 +42,7 @@ inline constexpr char kLatitude[] = "schema:latitude";
 inline constexpr char kLongitude[] = "schema:longitude";
 /** The height above sea level in metres. */
 inline constexpr char kElevation[] = "schema:elevation";
-/** The south edge of the bounding box in degrees of latitude. The four edges are separate numbers so that the places in a region are found with a query. */
+/** The south edge of the bounding box, in degrees of latitude. */
 inline constexpr char kBoxSouth[] = "SEN:boxSouth";
 /** The north edge of the bounding box in degrees of latitude. */
 inline constexpr char kBoxNorth[] = "SEN:boxNorth";
@@ -65,7 +65,7 @@ inline constexpr char kCountry[] = "schema:addressCountry";
 inline constexpr char kRelNote[] = "SEN:REL:note";
 /** The code of the relation in the Region Connection Calculus (RCC-8), as the comparison of the shapes of the two places gave it: NTPP (within, not touching the border), NTPPi (contains), TPP (covered by, touching the border), TPPi (covers), EC (touch), PO (overlap), EQ (equal), DC (disconnected). The name in words is the property Kind. */
 inline constexpr char kRcc8[] = "SEN:REL:Rcc8";
-/** How far the place is from the place or location that the relation is opened at, in metres (from its centre to the position of the other one). Sorts as a number. */
+/** The distance to the place the relation is opened at, in metres. */
 inline constexpr char kDistance[] = "SEN:REL:Distance";
 }	// namespace attr
 

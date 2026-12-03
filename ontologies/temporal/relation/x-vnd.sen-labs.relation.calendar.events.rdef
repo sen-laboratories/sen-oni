@@ -51,10 +51,10 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
-	"SEN:description" = "The name of the event (the property is called Title so that it is not taken for the name of the file, which a file manager shows as Name).",
+	"SEN:description" = "The name of the event.",
 	"SEN:description" = "When the event starts (time:hasBeginning), as a time. For a fuzzy start (Start Date EDTF) it is the earliest moment of the value, so that the events sort and are found with a query.",
 	"SEN:description" = "When the event ends (time:hasEnd), as a time. For a fuzzy end (End Date EDTF) it is the latest moment of the value. An event with a start and a duration has no end of its own.",
-	"SEN:description" = "The identifier that the calendar file gives the event (UID), the same in every copy of an invitation and every instance of a series.",
+	"SEN:description" = "The UID of the event in its calendar file, the same in every copy.",
 	"type" = "relation/x-vnd.sen-labs.relation.calendar.events"
 };
 resource(5, "SEN:REL:CONFIG") message(233) {

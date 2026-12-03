@@ -72,7 +72,7 @@ slots:
     slot_uri: schema:duration
     annotations: {attribute: "schema:duration", width: 30}
   director:
-    description: The names of the directors, when the people are not entities of their own (otherwise they are the people with a Contribution to the movie).
+    description: The names of the directors when they are not entities of their own.
     title: Directors
     slot_uri: schema:director
     annotations: {attribute: "schema:director", is_list: true, viewable: false}

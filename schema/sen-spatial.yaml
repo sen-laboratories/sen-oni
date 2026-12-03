@@ -43,7 +43,7 @@ annotations:
 slots:
   # ---- what a place is (schema.org Place)
   title:
-    description: The name of the place or location (the property is called Title so that it is not taken for the name of the file, which a file manager shows as Name).
+    description: The name of the place or location.
     title: Title
     slot_uri: dc:title
     annotations: {attribute: "dc:title", width: 150}
@@ -76,12 +76,12 @@ slots:
     slot_uri: schema:url
     annotations: {attribute: "schema:url", viewable: false, width: 150}
   same_as:
-    description: Where else the place is known (Wikidata, OpenStreetMap, Wikipedia, GeoNames), as a list of IRIs.
+    description: Where else the place is known (Wikidata, OpenStreetMap, GeoNames...).
     title: Same As
     slot_uri: schema:sameAs
     annotations: {attribute: "schema:sameAs", is_list: true, viewable: false, width: 150}
   image:
-    description: The page of the picture of the place (the thumbnail is the picture itself; a photo, the coat of arms or the flag, or a map).
+    description: The page of the picture of the place (photo, coat of arms, flag or map).
     title: Picture
     slot_uri: schema:image
     annotations: {attribute: "schema:image", viewable: false, width: 150}
@@ -116,7 +116,7 @@ slots:
     slot_uri: schema:elevation
     annotations: {attribute: "schema:elevation", viewable: false, width: 70}
   box_south:
-    description: The south edge of the bounding box in degrees of latitude. The four edges are separate numbers so that the places in a region are found with a query.
+    description: The south edge of the bounding box, in degrees of latitude.
     title: Box South
     range: double
     annotations: {attribute: "SEN:boxSouth", searchable: true, viewable: false, width: 70}
@@ -179,7 +179,7 @@ slots:
     title: RCC-8
     annotations: {attribute: "SEN:REL:Rcc8", viewable: false, width: 70}
   distance:
-    description: How far the place is from the place or location that the relation is opened at, in metres (from its centre to the position of the other one). Sorts as a number.
+    description: The distance to the place the relation is opened at, in metres.
     title: Distance (m)
     range: integer
     annotations: {attribute: "SEN:REL:Distance", editable: false, width: 80}

@@ -16,7 +16,7 @@ namespace onto {
 namespace people {
 
 namespace attr {
-/** The name as it is written in full, with a title or a suffix if there is one (Dr. Ada Lovelace). */
+/** The name written in full, with a title or suffix (Dr. Ada Lovelace). */
 inline constexpr char kName[] = "foaf:name";
 /** The first name of the person (Ada). */
 inline constexpr char kGivenName[] = "foaf:givenName";
@@ -40,17 +40,17 @@ inline constexpr char kLocation[] = "schema:homeLocation";
 inline constexpr char kWorksFor[] = "schema:worksFor";
 /** The ORCID iD of a researcher (0000-0002-1825-0097). */
 inline constexpr char kOrcid[] = "vivo:orcidId";
-/** Where else it is known (ORCID, Wikidata, OpenAlex...), as the addresses of its pages there. */
+/** Its pages elsewhere (ORCID, Wikidata, OpenAlex...), as addresses. */
 inline constexpr char kSameAs[] = "schema:sameAs";
-/** The name of the account on its service, with or without the `@` (alice.bsky.social, alice@mastodon.social, a login of GitHub). */
+/** The name on the service (alice.bsky.social, alice@mastodon.social, a GitHub login). */
 inline constexpr char kAccountName[] = "foaf:accountName";
 /** The service that the account is on, chosen from the list (Bluesky, GitHub, Matrix, X) or written as the address of its home page (the server of the Fediverse that the account is on, mastodon.social). It is stored as the address of the home page (https://bsky.app). */
 inline constexpr char kAccountService[] = "foaf:accountServiceHomepage";
-/** The page of the account on its service (https://bsky.app/profile/alice.bsky.social), made from the handle and the service. */
+/** The page of the account, made from the handle and the service. */
 inline constexpr char kAccountProfile[] = "foaf:accountProfilePage";
 /** The ROR id of the institution (Research Organization Registry, ror.org), bare (04d836q62). It is indexed, so that the institution that a paper names is found on the computer; OpenAlex and the other identifiers (Wikidata, ISNI, GRID) are Same As. */
 inline constexpr char kRor[] = "dc:identifier";
-/** The other names of the institution (the acronym, names in other languages, older names), as a list. */
+/** Other names of the institution: acronym, translations, older names. */
 inline constexpr char kAlternateName[] = "schema:alternateName";
 /** What kind of institution it is, as the Research Organization Registry and OpenAlex say (the registry can name several: a university that funds research is Education and Funder), as a list. */
 inline constexpr char kInstitutionType[] = "SEN:institutionType";
@@ -58,7 +58,7 @@ inline constexpr char kInstitutionType[] = "SEN:institutionType";
 inline constexpr char kLocality[] = "schema:addressLocality";
 /** The country, as its two-letter code (ISO 3166-1). */
 inline constexpr char kCountry[] = "schema:addressCountry";
-/** The topics that the institution works on most (OpenAlex), the most frequent first, as a list. */
+/** The topics the institution works on most (OpenAlex), most frequent first. */
 inline constexpr char kSubject[] = "dc:subject";
 /** How many works OpenAlex has of the institution, when it was enriched. */
 inline constexpr char kWorksCount[] = "SEN:worksCount";
@@ -76,7 +76,7 @@ inline constexpr char kGroups[] = "vcard:category";
 inline constexpr char kStatus[] = "foaf:status";
 /** When the latest status message was posted. */
 inline constexpr char kStatusDate[] = "SEN:statusDate";
-/** The feed of the person's posts (RSS, Atom, the outbox of an ActivityPub actor or the RSS feed of a Bluesky profile). */
+/** The feed of the person's posts (RSS, Atom, ActivityPub outbox). */
 inline constexpr char kFeed[] = "foaf:weblog";
 inline constexpr char kBeName[] = "META:name";
 inline constexpr char kBeCompany[] = "META:company";
@@ -92,7 +92,7 @@ inline constexpr char kBeWphone[] = "META:wphone";
 inline constexpr char kBeFax[] = "META:fax";
 inline constexpr char kBeUrl[] = "META:url";
 inline constexpr char kBeGroup[] = "META:group";
-/** A short name that people call the person by ("Bob" for Robert). A name on the net (a handle) is an Account. */
+/** A short name people use ("Bob" for Robert); a handle is an Account. */
 inline constexpr char kNickname[] = "META:nickname";
 /** When the relationship began. */
 inline constexpr char kRelSince[] = "SEN:REL:since";
@@ -100,7 +100,7 @@ inline constexpr char kRelSince[] = "SEN:REL:since";
 inline constexpr char kRelNote[] = "SEN:REL:note";
 /** When the relationship ended; empty while it goes on. */
 inline constexpr char kRelUntil[] = "SEN:REL:until";
-/** How many works of the institution are about the topic (OpenAlex), which says how much it is a focus of the institution. */
+/** How many works of the institution are about the topic (OpenAlex). */
 inline constexpr char kRelWorksCount[] = "SEN:REL:worksCount";
 }	// namespace attr
 
@@ -157,7 +157,7 @@ inline constexpr char kPerson[] = "entity/x-vnd.sen-labs.entity.person";
 inline constexpr char kPeoplePerson[] = "application/x-person";
 /** Account: an account of a person on a service on the net (a social network, a code host, a forum): the name of the account (the handle) and the service. A person holds it (Account relation). */
 inline constexpr char kAccount[] = "entity/x-vnd.sen-labs.entity.account";
-/** Organization: a company, club or any other group of people with a name (a university or an institute is an Institution) */
+/** Organization: a company, club or other named group of people (a university is an Institution) */
 inline constexpr char kOrganization[] = "entity/x-vnd.sen-labs.entity.organization";
 /** Institution: a university, research institute, laboratory, library, museum or any other institution of research, education and culture: an organization, kept apart for the research use (the affiliation of an author, the publisher of a work, the home of a collection). It is what the Research Organization Registry (ROR) and OpenAlex call an institution. */
 inline constexpr char kInstitution[] = "entity/x-vnd.sen-labs.entity.institution";

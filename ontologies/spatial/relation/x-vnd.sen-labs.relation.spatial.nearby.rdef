@@ -18,7 +18,7 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:width" = 108,
 	"attr:alignment" = 0,
 	"attr:display_as" = "",
-	"SEN:description" = "How far the place is from the place or location that the relation is opened at, in metres (from its centre to the position of the other one). Sorts as a number.",
+	"SEN:description" = "The distance to the place the relation is opened at, in metres.",
 	"type" = "relation/x-vnd.sen-labs.relation.spatial.nearby"
 };
 resource(5, "SEN:REL:CONFIG") message(233) {

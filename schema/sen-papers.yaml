@@ -31,7 +31,7 @@ annotations:
 
 slots:
   identifier:
-    description: The DOI of the paper, bare and lower case (10.1038/nature14539). It is indexed, so that the papers that a paper cites can be found on the computer.
+    description: The DOI of the paper, bare and lower case (10.1038/nature14539).
     title: DOI
     slot_uri: dc:identifier
     annotations: {attribute: "dc:identifier", searchable: true, width: 110}
