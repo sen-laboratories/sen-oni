@@ -70,6 +70,12 @@ inline constexpr char kImage[] = "schema:image";
 inline constexpr char kPhotoLicense[] = "schema:license";
 /** Who made the photo, as its license asks to say. */
 inline constexpr char kPhotoCredit[] = "schema:creditText";
+/** The page of the logo of the institution (the thumbnail is the logo itself). */
+inline constexpr char kLogo[] = "schema:logo";
+/** The license of the logo. */
+inline constexpr char kLogoLicense[] = "schema:license";
+/** Who made the logo, as its license asks to say. */
+inline constexpr char kLogoCredit[] = "schema:creditText";
 /** The groups that a person is in (Family, Friends, ...), as a list. */
 inline constexpr char kGroups[] = "vcard:category";
 /** The latest status message or microfeed note of the person. */

@@ -195,6 +195,23 @@ slots:
     title: Photo Credit
     slot_uri: schema:creditText
     annotations: {attribute: "schema:creditText", viewable: false, width: 150}
+  logo:
+    description: The page of the logo of the institution (the thumbnail is the logo itself).
+    comments:
+      - SEN Campus takes it from Wikidata (small logo, logo, seal or coat of arms) and Wikimedia Commons, found by the ROR id or the name.
+    title: Logo
+    slot_uri: schema:logo
+    annotations: {attribute: "schema:logo", viewable: false, width: 150}
+  logo_license:
+    description: The license of the logo.
+    title: Logo License
+    slot_uri: schema:license
+    annotations: {attribute: "schema:license", viewable: false, width: 100}
+  logo_credit:
+    description: Who made the logo, as its license asks to say.
+    title: Logo Credit
+    slot_uri: schema:creditText
+    annotations: {attribute: "schema:creditText", viewable: false, width: 150}
   groups:
     description: The groups that a person is in (Family, Friends, ...), as a list.
     title: Groups
@@ -333,7 +350,7 @@ classes:
     title: Institution
     is_a: Organization
     class_uri: schema:ResearchOrganization
-    slots: [name, alternate_name, ror, institution_type, homepage, mbox, phone, locality, country, description, subject, works_count, citation_count, same_as]
+    slots: [name, alternate_name, ror, institution_type, homepage, mbox, phone, locality, country, description, subject, works_count, citation_count, same_as, logo, logo_license, logo_credit]
     slot_usage: {plural: {ifabsent: "string(Institutions)"}}
     annotations: {mime: entity/x-vnd.sen-labs.entity.institution, icon: x-vnd.sen-labs.entity.institution}
 
