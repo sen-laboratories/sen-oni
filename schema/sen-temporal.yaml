@@ -42,7 +42,7 @@ annotations:
 
 slots:
   title:
-    description: The name of the event (the property is called Title so that it is not taken for the name of the file, which a file manager shows as Name).
+    description: The name of the event.
     title: Title
     slot_uri: dc:title
     annotations: {attribute: "dc:title", width: 150}
@@ -52,29 +52,40 @@ slots:
     slot_uri: dc:description
     annotations: {attribute: "dc:description", width: 200}
   event_type:
-    description: >-
-      What kind of event it is, in a word or two: a birthday, a wedding, a meeting, a phone call. The common kinds are offered (Event Type values, mapped to Wikidata); any other text is allowed.
+    description: What kind of event it is (birthday, meeting, phone call).
+    comments:
+      - >-
+        What kind of event it is, in a word or two: a birthday, a wedding, a meeting, a phone call. The common kinds are offered (Event Type values, mapped to
+        Wikidata); any other text is allowed.
     title: Event Type
     range: EventType
     annotations: {attribute: "SEN:eventType", width: 110, allow_custom: true}
   start_date:
-    description: >-
-      When the event starts (time:hasBeginning), as a time. For a fuzzy start (Start Date EDTF) it is the earliest moment of the value, so that the events sort and are found with a query.
+    description: When the event starts.
+    comments:
+      - >-
+        When the event starts (time:hasBeginning), as a time. For a fuzzy start (Start Date EDTF) it is the earliest moment of the value, so that the events
+        sort and are found with a query.
     title: Start
     range: datetime
     slot_uri: schema:startDate
     annotations: {attribute: "schema:startDate", searchable: true, width: 120}
   end_date:
-    description: >-
-      When the event ends (time:hasEnd), as a time. For a fuzzy end (End Date EDTF) it is the latest moment of the value. An event with a start and a duration has no end of its own.
+    description: When the event ends.
+    comments:
+      - >-
+        When the event ends (time:hasEnd), as a time. For a fuzzy end (End Date EDTF) it is the latest moment of the value. An event with a start and a
+        duration has no end of its own.
     title: End
     range: datetime
     slot_uri: schema:endDate
     annotations: {attribute: "schema:endDate", searchable: true, width: 120}
   start_date_edtf:
-    description: >-
-      The start as it was said, when it is not exact: 1994? (the year is uncertain), 1994-05~ (about May 1994), 202X (some year of the 2020s). The text is in the Extended Date/Time Format
-      (EDTF, ISO 8601-2). An exact start has none.
+    description: An inexact start in EDTF (1994?, 1994-05~, 202X).
+    comments:
+      - >-
+        The start as it was said, when it is not exact: 1994? (the year is uncertain), 1994-05~ (about May 1994), 202X (some year of the 2020s). The text is
+        in the Extended Date/Time Format (EDTF, ISO 8601-2). An exact start has none.
     title: Start (EDTF)
     annotations: {attribute: "SEN:startDateEdtf", viewable: false, width: 110}
   end_date_edtf:
@@ -82,23 +93,23 @@ slots:
     title: End (EDTF)
     annotations: {attribute: "SEN:endDateEdtf", viewable: false, width: 110}
   duration:
-    description: The length of the event, as an ISO 8601 duration (PT2H, PT1H55M, P3D); for an event that has a start and no end.
+    description: The length of the event as an ISO 8601 duration (PT2H, P3D).
     title: Duration
     slot_uri: schema:duration
     annotations: {attribute: "schema:duration", width: 30}
 
   uid:
-    description: The identifier that the calendar file gives the event (UID), the same in every copy of an invitation and every instance of a series.
+    description: The UID of the event in its calendar file, the same in every copy.
     title: Identifier
     slot_uri: dc:identifier
     annotations: {attribute: "dc:identifier", searchable: true, viewable: false, width: 110}
   location:
-    description: Where the event takes place, as the calendar file says it (an address, a room, a name). The place itself is the relation Location.
+    description: Where the event takes place, as the calendar file says it.
     title: Location
     slot_uri: schema:location
     annotations: {attribute: "schema:location", width: 160}
   organizer:
-    description: Who organizes the event, as Name <address>. The people of an event are the relation Attendee.
+    description: Who organizes the event, as Name <address>.
     title: Organizer
     slot_uri: schema:organizer
     annotations: {attribute: "schema:organizer", width: 140}
@@ -120,38 +131,40 @@ slots:
     slot_uri: schema:url
     annotations: {attribute: "schema:url", viewable: false, width: 160}
   meeting_url:
-    description: The link to join an online meeting that the event has, found in the conference properties, the location or the description of the calendar file.
+    description: The link to join the online meeting.
     title: Meeting URL
     annotations: {attribute: "SEN:meetingUrl", viewable: false, width: 160}
   meeting_type:
-    description: The service of the online meeting (Zoom, Google Meet, Microsoft Teams...), worked out from its link, so that events can be shown, sorted and searched by it.
+    description: The service of the online meeting (Zoom, Google Meet, Teams...).
     title: Meeting Type
     range: MeetingType
     annotations: {attribute: "SEN:meetingType", searchable: true, width: 100, allow_custom: true}
   recurrence:
-    description: How the event repeats, as the recurrence rule of the calendar file (FREQ=WEEKLY;BYDAY=MO), for programs; it is not shown. It is kept in step with the words of Repeats (Shoji and Akita write both). An empty one says that the event does not repeat, also when the calendar file says it does.
+    description: The recurrence rule (FREQ=WEEKLY;BYDAY=MO), kept in step with Repeats.
     title: Recurrence
     annotations: {attribute: "SEN:recurrence", viewable: false, width: 140}
   repeats:
-    description: How the event repeats, in words (every week on Monday, every year until 2030-12-31), for people. Choose a usual value or type simple words (every 2 weeks), and the recurrence rule follows. An event that does not repeat has none.
+    description: How the event repeats, in words (every week on Monday, every 2 weeks).
     title: Repeats
     slot_uri: schema:repeatFrequency
     range: RepeatStyle
     annotations: {attribute: "schema:repeatFrequency", width: 160}
   attendees:
-    description: >-
-      The people of the event as the calendar file says them (Name <address>, with the role and the answer to the invitation in brackets), for a list that can be read at a glance and searched. The people themselves
-      are the relation Attendee; this list is kept up to date when the file is enriched.
+    description: The people of the event as the calendar file lists them.
+    comments:
+      - >-
+        The people of the event as the calendar file says them (Name <address>, with the role and the answer to the invitation in brackets), for a list that
+        can be read at a glance and searched. The people themselves are the relation Attendee; this list is kept up to date when the file is enriched.
     title: Attendees
     slot_uri: schema:attendee
     annotations: {attribute: "schema:attendee", is_list: true, list_separator: ";", editable: false, width: 220}
   response:
-    description: The answer of the person to the invitation, as the calendar file says it (accepted, declined, tentative, needs action, delegated). It belongs to the Attendee relation between the event and the person, not to the person.
+    description: The answer to the invitation (accepted, declined, tentative...).
     title: Response
     range: ResponseStatus
     annotations: {attribute: "SEN:REL:Response", width: 90, allow_custom: false}
   recurrence_id:
-    description: Which instance of a series the relation is about, as the RECURRENCE-ID of the calendar file (20261123T090000).
+    description: The instance of a series the relation is about (RECURRENCE-ID).
     title: Instance
     annotations: {attribute: "SEN:REL:RecurrenceId", viewable: false, width: 120}
 
@@ -161,9 +174,11 @@ slots:
     range: integer
     annotations: {attribute: "SEN:eventCount", width: 50}
   allen:
-    description: >-
-      The relation in Allen's interval algebra as the comparison of the two intervals gave it: before, after, meets, met by, overlaps, overlapped by, during, contains, equals, starts,
-      started by, finishes, finished by. The name in words is the property Kind.
+    description: The Allen interval relation (before, meets, overlaps, during...).
+    comments:
+      - >-
+        The relation in Allen's interval algebra as the comparison of the two intervals gave it: before, after, meets, met by, overlaps, overlapped by,
+        during, contains, equals, starts, started by, finishes, finished by. The name in words is the property Kind.
     title: Allen
     annotations: {attribute: "SEN:REL:Allen", viewable: false, width: 90}
 
@@ -215,6 +230,7 @@ classes:
       label: before
       inverse_label: after
       source_attributes: schema:startDate
+      exclude_types: entity/x-vnd.sen-labs.entity.calendar
   TemporalMeets:
     description: the thing ends at the very moment that the other one begins (Allen's meets), like two days in a row; seen from the other one it is met by it
     title: Meets
@@ -232,6 +248,7 @@ classes:
       label: meets
       inverse_label: met by
       source_attributes: schema:startDate
+      exclude_types: entity/x-vnd.sen-labs.entity.calendar
   TemporalOverlaps:
     description: the thing begins before the other one and ends inside it (Allen's overlaps), the usual collision of two appointments; seen from the other one it is overlapped by it
     title: Overlaps
@@ -249,6 +266,7 @@ classes:
       label: overlaps
       inverse_label: overlapped by
       source_attributes: schema:startDate
+      exclude_types: entity/x-vnd.sen-labs.entity.calendar
   TemporalDuring:
     description: the thing lies inside the other one, beginning after it and ending before it (Allen's during); seen from the other one it contains the thing
     title: During
@@ -266,6 +284,7 @@ classes:
       label: during
       inverse_label: contains
       source_attributes: schema:startDate
+      exclude_types: entity/x-vnd.sen-labs.entity.calendar
   TemporalEquals:
     description: the thing has the same beginning and the same end as the other one (Allen's equals)
     title: Equals
@@ -283,6 +302,7 @@ classes:
       label: equals
       inverse_label: equals
       source_attributes: schema:startDate
+      exclude_types: entity/x-vnd.sen-labs.entity.calendar
 
   CalendarEvents:
     description: >-

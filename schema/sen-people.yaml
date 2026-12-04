@@ -42,47 +42,51 @@ annotations:
   oni_schema_url: https://github.com/sen-laboratories/sen-oni/tree/main/schema/sen-people.yaml
 
 slots:
+  # (the property is called Full Name so that it is not taken for the name of the file, which a file manager shows as Name)
   name:
-    description: The full name (of a person or an organization; the property is called Full Name so that it is not taken for the name of the file, which a file manager shows as Name).
+    description: The name written in full, with a title or suffix (Dr. Ada Lovelace).
     title: Full Name
     slot_uri: foaf:name
     annotations: {attribute: "foaf:name", width: 150}
+  # (First Name and Last Name are what people understand everywhere; the properties stay those of FOAF, givenName and familyName)
   given_name:
-    title: Given Name
+    description: The first name of the person (Ada).
+    title: First Name
     slot_uri: foaf:givenName
     annotations: {attribute: "foaf:givenName", width: 90}
   family_name:
-    title: Family Name
+    description: The last name of the person (Lovelace), the family name.
+    title: Last Name
     slot_uri: foaf:familyName
     annotations: {attribute: "foaf:familyName", width: 100}
-  nickname:
-    description: The nickname of the person, the short name it uses on the net and for a login (FOAF says that a nickname covers those, so does a handle); with or without the `@`. A Fediverse handle is `user@server`, one of Bluesky a domain (`alice.bsky.social`, `sen-labs.org`), one of GitHub the login.
-    title: Nickname
-    slot_uri: foaf:nick
-    annotations: {attribute: "foaf:nick", width: 110}
   mbox:
     description: The e-mail address.
     title: E-mail
     slot_uri: foaf:mbox
     annotations: {attribute: "foaf:mbox", width: 150}
   phone:
+    description: The telephone number, with the country code if it is abroad (+43 1 234 5678).
     title: Phone
     slot_uri: foaf:phone
     annotations: {attribute: "foaf:phone", width: 100}
   homepage:
+    description: The address of the own web page (https://example.org).
     title: Homepage
     slot_uri: foaf:homepage
     annotations: {attribute: "foaf:homepage", viewable: false, width: 150}
   birth_date:
+    description: The day the person was born.
     title: Birthday
     slot_uri: schema:birthDate
     range: date
     annotations: {attribute: "schema:birthDate", width: 90}
   job_title:
+    description: What the person does at work (Researcher, Designer).
     title: Job Title
     slot_uri: schema:jobTitle
     annotations: {attribute: "schema:jobTitle", width: 110}
   description:
+    description: What there is to say about it, in a few sentences.
     title: Description
     slot_uri: dc:description
     annotations: {attribute: "dc:description", width: 200}
@@ -102,10 +106,80 @@ slots:
     slot_uri: vivo:orcidId
     annotations: {attribute: "vivo:orcidId", viewable: false, width: 140}
   same_as:
-    description: Where else the person is known (ORCID, Wikidata, OpenAlex...), as a list of IRIs.
+    description: Its pages elsewhere (ORCID, Wikidata, OpenAlex...), as addresses.
     title: Same As
     slot_uri: schema:sameAs
     annotations: {attribute: "schema:sameAs", is_list: true, viewable: false, width: 150}
+  # ---- what an online account has (FOAF: OnlineAccount, accountName, accountServiceHomepage, accountProfilePage)
+  account_name:
+    description: The name on the service (alice.bsky.social, alice@mastodon.social, a GitHub login).
+    title: Handle
+    slot_uri: foaf:accountName
+    annotations: {attribute: "foaf:accountName", searchable: true, width: 160}
+  account_service:
+    description: The service of the account (Bluesky, GitHub, Matrix, X) or its home page.
+    comments:
+      - >-
+        The service that the account is on, chosen from the list (Bluesky, GitHub, Matrix, X) or written as the address of its home page (the server of the
+        Fediverse that the account is on, mastodon.social). It is stored as the address of the home page (https://bsky.app).
+    title: Service
+    range: AccountService
+    slot_uri: foaf:accountServiceHomepage
+    annotations: {attribute: "foaf:accountServiceHomepage", width: 160, allow_custom: true}
+  account_profile:
+    description: The page of the account, made from the handle and the service.
+    title: Profile
+    slot_uri: foaf:accountProfilePage
+    annotations: {attribute: "foaf:accountProfilePage", width: 200}
+  # ---- what an institution has (besides what every organization has)
+  ror:
+    description: The ROR id of the institution, bare (04d836q62).
+    comments:
+      - >-
+        The ROR id of the institution (Research Organization Registry, ror.org), bare (04d836q62). It is indexed, so that the institution that a paper names
+        is found on the computer; OpenAlex and the other identifiers (Wikidata, ISNI, GRID) are Same As.
+    title: ROR
+    slot_uri: dc:identifier
+    annotations: {attribute: "dc:identifier", searchable: true, width: 90}
+  alternate_name:
+    description: 'Other names of the institution: acronym, translations, older names.'
+    title: Other Names
+    slot_uri: schema:alternateName
+    annotations: {attribute: "schema:alternateName", is_list: true, viewable: false, width: 150}
+  institution_type:
+    description: What kind of institution it is (ROR, OpenAlex), as a list.
+    comments:
+      - >-
+        What kind of institution it is, as the Research Organization Registry and OpenAlex say (the registry can name several: a university that funds
+        research is Education and Funder), as a list.
+    title: Institution Type
+    range: InstitutionType
+    annotations: {attribute: "SEN:institutionType", is_list: true, list_separator: ",", allow_custom: false, allow_multiple: true, width: 120}
+  locality:
+    description: The city, town or village that the institution is in.
+    title: City
+    slot_uri: schema:addressLocality
+    annotations: {attribute: "schema:addressLocality", width: 110}
+  country:
+    description: The country, as its two-letter code (ISO 3166-1).
+    title: Country
+    slot_uri: schema:addressCountry
+    annotations: {attribute: "schema:addressCountry", width: 60}
+  subject:
+    description: The topics the institution works on most (OpenAlex), most frequent first.
+    title: Topics
+    slot_uri: dc:subject
+    annotations: {attribute: "dc:subject", is_list: true, viewable: false, width: 200}
+  works_count:
+    description: How many works OpenAlex has of the institution, when it was enriched.
+    title: Works
+    range: integer
+    annotations: {attribute: "SEN:worksCount", editable: false, width: 60, alignment: 1}
+  citation_count:
+    description: How often the works of the institution are cited, when it was enriched.
+    title: Citations
+    range: integer
+    annotations: {attribute: "SEN:citationCount", editable: false, width: 60, alignment: 1}
   image:
     description: The page of the photo of the person (the thumbnail is the photo itself).
     title: Photo
@@ -119,6 +193,23 @@ slots:
   photo_credit:
     description: Who made the photo, as its license asks to say.
     title: Photo Credit
+    slot_uri: schema:creditText
+    annotations: {attribute: "schema:creditText", viewable: false, width: 150}
+  logo:
+    description: The page of the logo of the institution (the thumbnail is the logo itself).
+    comments:
+      - SEN Campus takes it from Wikidata (small logo, logo, seal or coat of arms) and Wikimedia Commons, found by the ROR id or the name.
+    title: Logo
+    slot_uri: schema:logo
+    annotations: {attribute: "schema:logo", viewable: false, width: 150}
+  logo_license:
+    description: The license of the logo.
+    title: Logo License
+    slot_uri: schema:license
+    annotations: {attribute: "schema:license", viewable: false, width: 100}
+  logo_credit:
+    description: Who made the logo, as its license asks to say.
+    title: Logo Credit
     slot_uri: schema:creditText
     annotations: {attribute: "schema:creditText", viewable: false, width: 150}
   groups:
@@ -138,7 +229,8 @@ slots:
     range: datetime
     annotations: {attribute: "SEN:statusDate", width: 90}
   feed:
-    description: The feed of the person's posts (RSS, Atom, the outbox of an ActivityPub actor or the RSS feed of a Bluesky profile). foaf:weblog is "a weblog of some thing".
+    # (foaf:weblog is "a weblog of some thing")
+    description: The feed of the person's posts (RSS, Atom, ActivityPub outbox).
     title: Feed
     slot_uri: foaf:weblog
     annotations: {attribute: "foaf:weblog", viewable: false, width: 150}
@@ -185,8 +277,11 @@ slots:
   be_group:
     title: Group
     annotations: {attribute: "META:group", width: 120, is_list: true}
-  be_nickname:
+  nickname:
+    # (the attribute of the People application of Haiku, which the Person and the Contact share)
+    description: 'A short name people use ("Bob" for Robert); a handle is an Account.'
     title: Nickname
+    slot_uri: foaf:nick
     annotations: {attribute: "META:nickname", width: 120}
   rel_since:
     description: When the relationship began.
@@ -197,6 +292,16 @@ slots:
     description: What there is to say about the relationship.
     title: Note
     annotations: {attribute: "SEN:REL:note", width: 160}
+  rel_until:
+    description: When the relationship ended; empty while it goes on.
+    title: Until
+    range: date
+    annotations: {attribute: "SEN:REL:until", width: 90}
+  rel_works_count:
+    description: How many works of the institution are about the topic (OpenAlex).
+    title: Works
+    range: integer
+    annotations: {attribute: "SEN:REL:worksCount", editable: false, width: 60, alignment: 1}
 
 classes:
   Person:
@@ -209,22 +314,45 @@ classes:
     annotations: {mime: entity/x-vnd.sen-labs.entity.person, icon: x-vnd.sen-labs.entity.person}
 
   # The type of the People application of Haiku. It is not ours: only its attribute info is written (an overlay: the user's MIME database adds to
-  # the type of the system), the same attributes as Haiku has them, and the group of a person is a list ("Family, Friends").
+  # the type of the system), the same attributes as Haiku has them, and the group of a person is a list ("Family, Friends"). It is the one thing that
+  # is changed besides: its label. Haiku calls it "Person", as the type of SEN is called: it is a Contact (an entry of an address book), so that the two can
+  # be told apart in every list (relabel).
   PeoplePerson:
-    description: a person of the People application of Haiku
-    title: Person
+    description: a contact of the People application of Haiku
+    title: Contact
     class_uri: foaf:Person
-    slots: [be_name, be_company, be_address, be_city, be_state, be_zip, be_country, be_email, be_hphone, be_mphone, be_wphone, be_fax, be_url, be_group, be_nickname]
-    annotations: {mime: application/x-person, overlay: true}
+    slots: [be_name, be_company, be_address, be_city, be_state, be_zip, be_country, be_email, be_hphone, be_mphone, be_wphone, be_fax, be_url, be_group, nickname]
+    annotations: {mime: application/x-person, overlay: true, relabel: true}
+
+  Account:
+    description: >-
+      an account of a person on a service on the net (a social network, a code host, a forum): the name of the account (the handle) and the service. A person holds it (Account relation).
+    title: Account
+    is_a: Entity
+    class_uri: foaf:OnlineAccount
+    slots: [account_name, account_service, account_profile, description]
+    slot_usage: {plural: {ifabsent: "string(Accounts)"}}
+    annotations: {mime: entity/x-vnd.sen-labs.entity.account, icon: x-vnd.sen-labs.entity.account}
 
   Organization:
-    description: a company, institution, club or any other group of people with a name
+    description: a company, club or other named group of people (a university is an Institution)
     title: Organization
     is_a: Entity
     class_uri: foaf:Organization
     slots: [name, mbox, phone, homepage, description]
     slot_usage: {plural: {ifabsent: "string(Organizations)"}}
     annotations: {mime: entity/x-vnd.sen-labs.entity.organization, icon: x-vnd.sen-labs.entity.organization}
+
+  Institution:
+    description: >-
+      a university, research institute, laboratory, library, museum or any other institution of research, education and culture: an organization, kept apart for the research use (the
+      affiliation of an author, the publisher of a work, the home of a collection). It is what the Research Organization Registry (ROR) and OpenAlex call an institution.
+    title: Institution
+    is_a: Organization
+    class_uri: schema:ResearchOrganization
+    slots: [name, alternate_name, ror, institution_type, homepage, mbox, phone, locality, country, description, subject, works_count, citation_count, same_as, logo, logo_license, logo_credit]
+    slot_usage: {plural: {ifabsent: "string(Institutions)"}}
+    annotations: {mime: entity/x-vnd.sen-labs.entity.institution, icon: x-vnd.sen-labs.entity.institution}
 
   # ---- what two people know of each other, from least to most close
   PersonalRelation:
@@ -436,9 +564,27 @@ classes:
       group: Organizations
       # stored at the person only: what points to an organization is found by query (the person is not the kind of file that an organization can be)
       bidir: false
-      target_types: entity/x-vnd.sen-labs.entity.organization
+      target_types: entity/x-vnd.sen-labs.entity.organization,entity/x-vnd.sen-labs.entity.institution
       label: works for
       inverse_label: employs
+      source_types: entity/x-vnd.sen-labs.entity.person,application/x-person
+
+  HoldsAccount:
+    description: a person holds an account on a service on the net (FOAF holdsAccount); the account has the name (the handle) and the service
+    title: Account
+    is_a: Relation
+    class_uri: foaf:holdsAccount
+    slots: [rel_since, rel_note]
+    annotations:
+      mime: relation/x-vnd.sen-labs.relation.person.account
+      app: application/x-vnd.sen-plugin.sen-labs.personal-relation-navigator
+      icon: x-vnd.sen-labs.entity.account
+      group: Online
+      # stored at the person only (what the account belongs to is found by query)
+      bidir: false
+      target_types: entity/x-vnd.sen-labs.entity.account
+      label: has account
+      inverse_label: account of
       source_types: entity/x-vnd.sen-labs.entity.person,application/x-person
 
   Membership:
@@ -454,10 +600,61 @@ classes:
       group: Organizations
       # stored at the person only: what points to an organization is found by query (the person is not the kind of file that an organization can be)
       bidir: false
-      target_types: entity/x-vnd.sen-labs.entity.organization
+      target_types: entity/x-vnd.sen-labs.entity.organization,entity/x-vnd.sen-labs.entity.institution
       label: member of
       inverse_label: has member
       source_types: entity/x-vnd.sen-labs.entity.person,application/x-person
+
+  # ---- research: where a researcher works, how the institutions are built up, what they work on (the plugin that enriches an institution fills them from ROR and OpenAlex)
+  Affiliation:
+    description: >-
+      a person is affiliated with an institution for a time (the institution that a researcher names on a paper, a position, a visit): since when and until when (empty while it goes on),
+      and in which role (Postdoctoral Researcher, Professor, Visiting Scholar). Employment is the job, Membership the belonging; this is what a paper says
+    title: Affiliation
+    is_a: Relation
+    class_uri: schema:affiliation
+    slots: [rel_since, rel_until, rel_role, rel_note]
+    annotations:
+      mime: relation/x-vnd.sen-labs.relation.person.affiliation
+      app: application/x-vnd.sen-plugin.sen-labs.personal-relation-navigator
+      icon: x-vnd.sen-labs.entity.institution
+      group: Organizations
+      # stored at the person only, as Employment is
+      bidir: false
+      target_types: entity/x-vnd.sen-labs.entity.institution
+      label: affiliated with
+      inverse_label: researchers
+      source_types: entity/x-vnd.sen-labs.entity.person,application/x-person
+
+  PartOfInstitution:
+    description: an institution is a part of a larger one (a faculty, a department, an institute or a laboratory of a university)
+    title: Part Of
+    is_a: Relation
+    class_uri: schema:parentOrganization
+    slots: [rel_note]
+    annotations:
+      mime: relation/x-vnd.sen-labs.relation.institution.part-of
+      icon: x-vnd.sen-labs.entity.institution
+      group: Organizations
+      label: part of
+      inverse_label: has unit
+      source_types: entity/x-vnd.sen-labs.entity.institution
+      target_types: entity/x-vnd.sen-labs.entity.institution
+
+  ResearchFocus:
+    description: a topic that an institution works on; the number of works says how much (the topics of an institution in OpenAlex, the most frequent first)
+    title: Research Focus
+    is_a: Relation
+    class_uri: schema:knowsAbout
+    slots: [rel_works_count]
+    annotations:
+      mime: relation/x-vnd.sen-labs.relation.institution.research-focus
+      icon: x-vnd.sen-labs.entity.topic
+      group: Organizations
+      label: researches
+      inverse_label: researched by
+      source_types: entity/x-vnd.sen-labs.entity.institution
+      target_types: classification/x-vnd.sen-labs.entity.topic
 
   StatusRelation:
     description: recent status messages and microfeed posts of a person
@@ -473,3 +670,40 @@ classes:
       inverse_label: status of
       dynamic: true
       source_types: entity/x-vnd.sen-labs.entity.person,application/x-person
+
+enums:
+  AccountService:
+    description: >-
+      The services whose accounts SEN knows (the page of an account is made from its handle): shown by their names, stored as the addresses of their home pages, which
+      foaf:accountServiceHomepage asks for. Any other service is written as its address (the server of the Fediverse that an account is on).
+    permissible_values:
+      Bluesky:
+        annotations: {value: "https://bsky.app"}
+      GitHub:
+        title: GitHub
+        annotations: {value: "https://github.com"}
+      Matrix:
+        annotations: {value: "https://matrix.org"}
+      X:
+        annotations: {value: "https://x.com"}
+  InstitutionType:
+    description: The kinds of institutions of the Research Organization Registry (ROR), which OpenAlex uses, too.
+    permissible_values:
+      Education:
+        description: a university or a school
+      Facility:
+        description: a research facility (an observatory, a laboratory, a research center)
+      Government:
+        description: an agency or a department of a government
+      Nonprofit:
+        description: a nonprofit organization (a foundation, a society)
+      Company:
+        description: a company
+      Healthcare:
+        description: a hospital or another institution of healthcare
+      Funder:
+        description: an organization that funds research
+      Archive:
+        description: an archive, a library or a museum
+      Other:
+        description: any other kind

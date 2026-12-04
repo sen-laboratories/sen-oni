@@ -31,7 +31,7 @@ annotations:
 
 slots:
   identifier:
-    description: The DOI of the paper, bare and lower case (10.1038/nature14539). It is indexed, so that the papers that a paper cites can be found on the computer.
+    description: The DOI of the paper, bare and lower case (10.1038/nature14539).
     title: DOI
     slot_uri: dc:identifier
     annotations: {attribute: "dc:identifier", searchable: true, width: 110}
@@ -114,7 +114,10 @@ classes:
     annotations: {type_id: org.sen-labs.document, conforms_to: public.document}
 
   ScientificPaper:
-    description: A scientific paper (an article, a preprint, a chapter) that has a DOI. The file keeps its format (PDF, EPUB), the semantic type says what it is.
+    description: A scientific paper (article, preprint, chapter) that has a DOI.
+    comments:
+      - >-
+        A scientific paper (an article, a preprint, a chapter) that has a DOI. The file keeps its format (PDF, EPUB), the semantic type says what it is.
     title: Scientific Paper
     is_a: Document
     slots: [identifier, title, creator, date, venue, citation_count, oa_status, subject, abstract_text, publisher, language, kind, url, content_url]
@@ -137,3 +140,21 @@ classes:
       inverse_label: cited by
       source_types: entity/x-vnd.sen-labs.entity.book,entity/x-vnd.sen-labs.entity.movie,entity/x-vnd.sen-labs.entity.person,application/x-person,video/,document/,application/pdf,application/epub+zip
       target_types: entity/x-vnd.sen-labs.entity.book,entity/x-vnd.sen-labs.entity.movie,entity/x-vnd.sen-labs.entity.person,application/x-person,video/,document/,application/pdf,application/epub+zip
+
+  SourceInstitution:
+    description: >-
+      the institution that a paper comes from: where its authors worked on it, as the paper names it (schema:sourceOrganization, "the organization on whose behalf the creator was working";
+      bibliometrics says the institutional affiliation of a paper). The paper says it and holds it; the institution does not list its papers (thousands of them): they are found by query
+    title: Source Institution
+    is_a: Relation
+    class_uri: schema:sourceOrganization
+    annotations:
+      mime: relation/x-vnd.sen-labs.relation.source-institution
+      app: application/x-vnd.sen-plugin.sen-labs.personal-relation-navigator
+      icon: x-vnd.sen-labs.entity.institution
+      group: Organizations
+      bidir: false
+      label: produced at
+      inverse_label: produced
+      source_types: document/scientific-paper,application/pdf,application/epub+zip
+      target_types: entity/x-vnd.sen-labs.entity.institution

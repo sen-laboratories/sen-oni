@@ -16,27 +16,27 @@ namespace onto {
 namespace temporal {
 
 namespace attr {
-/** The name of the event (the property is called Title so that it is not taken for the name of the file, which a file manager shows as Name). */
+/** The name of the event. */
 inline constexpr char kTitle[] = "dc:title";
 /** What there is to say about the event. */
 inline constexpr char kDescription[] = "dc:description";
-/** What kind of event it is, in a word or two: a birthday, a wedding, a meeting, a phone call. The common kinds are offered (Event Type values, mapped to Wikidata); any other text is allowed. */
+/** What kind of event it is (birthday, meeting, phone call). */
 inline constexpr char kEventType[] = "SEN:eventType";
-/** When the event starts (time:hasBeginning), as a time. For a fuzzy start (Start Date EDTF) it is the earliest moment of the value, so that the events sort and are found with a query. */
+/** When the event starts. */
 inline constexpr char kStartDate[] = "schema:startDate";
-/** When the event ends (time:hasEnd), as a time. For a fuzzy end (End Date EDTF) it is the latest moment of the value. An event with a start and a duration has no end of its own. */
+/** When the event ends. */
 inline constexpr char kEndDate[] = "schema:endDate";
-/** The start as it was said, when it is not exact: 1994? (the year is uncertain), 1994-05~ (about May 1994), 202X (some year of the 2020s). The text is in the Extended Date/Time Format (EDTF, ISO 8601-2). An exact start has none. */
+/** An inexact start in EDTF (1994?, 1994-05~, 202X). */
 inline constexpr char kStartDateEdtf[] = "SEN:startDateEdtf";
 /** The end as it was said, when it is not exact (see Start (EDTF)). An exact end has none. */
 inline constexpr char kEndDateEdtf[] = "SEN:endDateEdtf";
-/** The length of the event, as an ISO 8601 duration (PT2H, PT1H55M, P3D); for an event that has a start and no end. */
+/** The length of the event as an ISO 8601 duration (PT2H, P3D). */
 inline constexpr char kDuration[] = "schema:duration";
-/** The identifier that the calendar file gives the event (UID), the same in every copy of an invitation and every instance of a series. */
+/** The UID of the event in its calendar file, the same in every copy. */
 inline constexpr char kUid[] = "dc:identifier";
-/** Where the event takes place, as the calendar file says it (an address, a room, a name). The place itself is the relation Location. */
+/** Where the event takes place, as the calendar file says it. */
 inline constexpr char kLocation[] = "schema:location";
-/** Who organizes the event, as Name <address>. The people of an event are the relation Attendee. */
+/** Who organizes the event, as Name <address>. */
 inline constexpr char kOrganizer[] = "schema:organizer";
 /** Whether the event is going ahead, as the calendar file says it (STATUS). */
 inline constexpr char kEventStatus[] = "schema:eventStatus";
@@ -44,23 +44,23 @@ inline constexpr char kEventStatus[] = "schema:eventStatus";
 inline constexpr char kAttendanceMode[] = "schema:eventAttendanceMode";
 /** The web page of the event (URL of the calendar file). */
 inline constexpr char kUrl[] = "schema:url";
-/** The link to join an online meeting that the event has, found in the conference properties, the location or the description of the calendar file. */
+/** The link to join the online meeting. */
 inline constexpr char kMeetingUrl[] = "SEN:meetingUrl";
-/** The service of the online meeting (Zoom, Google Meet, Microsoft Teams...), worked out from its link, so that events can be shown, sorted and searched by it. */
+/** The service of the online meeting (Zoom, Google Meet, Teams...). */
 inline constexpr char kMeetingType[] = "SEN:meetingType";
-/** How the event repeats, as the recurrence rule of the calendar file (FREQ=WEEKLY;BYDAY=MO), for programs; it is not shown. It is kept in step with the words of Repeats (Shoji and Akita write both). An empty one says that the event does not repeat, also when the calendar file says it does. */
+/** The recurrence rule (FREQ=WEEKLY;BYDAY=MO), kept in step with Repeats. */
 inline constexpr char kRecurrence[] = "SEN:recurrence";
-/** How the event repeats, in words (every week on Monday, every year until 2030-12-31), for people. Choose a usual value or type simple words (every 2 weeks), and the recurrence rule follows. An event that does not repeat has none. */
+/** How the event repeats, in words (every week on Monday, every 2 weeks). */
 inline constexpr char kRepeats[] = "schema:repeatFrequency";
-/** The people of the event as the calendar file says them (Name <address>, with the role and the answer to the invitation in brackets), for a list that can be read at a glance and searched. The people themselves are the relation Attendee; this list is kept up to date when the file is enriched. */
+/** The people of the event as the calendar file lists them. */
 inline constexpr char kAttendees[] = "schema:attendee";
-/** The answer of the person to the invitation, as the calendar file says it (accepted, declined, tentative, needs action, delegated). It belongs to the Attendee relation between the event and the person, not to the person. */
+/** The answer to the invitation (accepted, declined, tentative...). */
 inline constexpr char kResponse[] = "SEN:REL:Response";
-/** Which instance of a series the relation is about, as the RECURRENCE-ID of the calendar file (20261123T090000). */
+/** The instance of a series the relation is about (RECURRENCE-ID). */
 inline constexpr char kRecurrenceId[] = "SEN:REL:RecurrenceId";
 /** How many events a calendar holds. */
 inline constexpr char kEventCount[] = "SEN:eventCount";
-/** The relation in Allen's interval algebra as the comparison of the two intervals gave it: before, after, meets, met by, overlaps, overlapped by, during, contains, equals, starts, started by, finishes, finished by. The name in words is the property Kind. */
+/** The Allen interval relation (before, meets, overlaps, during...). */
 inline constexpr char kAllen[] = "SEN:REL:Allen";
 }	// namespace attr
 

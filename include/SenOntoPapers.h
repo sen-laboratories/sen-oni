@@ -16,7 +16,7 @@ namespace onto {
 namespace papers {
 
 namespace attr {
-/** The DOI of the paper, bare and lower case (10.1038/nature14539). It is indexed, so that the papers that a paper cites can be found on the computer. */
+/** The DOI of the paper, bare and lower case (10.1038/nature14539). */
 inline constexpr char kIdentifier[] = "dc:identifier";
 inline constexpr char kTitle[] = "dc:title";
 /** The names of the authors, separated by semicolons. */
@@ -64,12 +64,14 @@ inline constexpr unsigned kIndexCount = sizeof(kIndices) / sizeof(kIndices[0]);
 namespace mime {
 /** Citation: a work that a paper cites (the generic reference, with what is known about the cited work). */
 inline constexpr char kCitation[] = "relation/x-vnd.sen-labs.relation.citation";
+/** Source Institution: the institution that a paper comes from: where its authors worked on it, as the paper names it (schema:sourceOrganization, "the organization on whose behalf the creator was working"; bibliometrics says the institutional affiliation of a paper). The paper says it and holds it; the institution does not list its papers (thousands of them): they are found by query */
+inline constexpr char kSourceInstitution[] = "relation/x-vnd.sen-labs.relation.source-institution";
 }	// namespace mime
 
 namespace type {
 /** Document: Documents that SEN knows more about than their file format tells. */
 inline constexpr char kDocument[] = "org.sen-labs.document";
-/** Scientific Paper: A scientific paper (an article, a preprint, a chapter) that has a DOI. The file keeps its format (PDF, EPUB), the semantic type says what it is. */
+/** Scientific Paper: A scientific paper (article, preprint, chapter) that has a DOI. */
 inline constexpr char kScientificPaper[] = "org.sen-labs.paper";
 }	// namespace type
 

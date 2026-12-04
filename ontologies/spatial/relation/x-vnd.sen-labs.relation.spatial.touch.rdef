@@ -29,6 +29,8 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:alignment" = 0,
 	"attr:display_as" = "",
 	"attr:display_as" = "",
+	"SEN:description" = "",
+	"SEN:description" = "The RCC-8 code of the relation (NTPP, TPP, EC, PO, EQ, DC...).",
 	"type" = "relation/x-vnd.sen-labs.relation.spatial.touch"
 };
 resource(5, "SEN:REL:CONFIG") message(233) {

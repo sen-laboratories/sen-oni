@@ -17,6 +17,7 @@ resource(3, "META:ATTR_INFO") message(233) {
 	"attr:width" = 160,
 	"attr:alignment" = 0,
 	"attr:display_as" = "",
+	"SEN:description" = "What there is to say about the relation (where in the place, how it is located).",
 	"type" = "relation/x-vnd.sen-labs.relation.spatial.located-near"
 };
 resource(4, "SEN:REL:CONFIG") message(233) {

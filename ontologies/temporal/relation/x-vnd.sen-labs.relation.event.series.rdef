@@ -51,6 +51,10 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
+	"SEN:description" = "The name of the event.",
+	"SEN:description" = "When the event starts.",
+	"SEN:description" = "When the event ends.",
+	"SEN:description" = "The instance of a series the relation is about (RECURRENCE-ID).",
 	"type" = "relation/x-vnd.sen-labs.relation.event.series"
 };
 resource(5, "SEN:REL:CONFIG") message(233) {

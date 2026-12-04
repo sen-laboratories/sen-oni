@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "text/x-source-code";
-resource(1, "META:L:DESC") #'MLDC' "Source code, the type that Haiku gives to the files of all programming languages. The list of extensions is the one of the system (as dumped from the MIME database) plus those of the languages that the source code plugin of SENSEI understands, so that Tracker types such files as source code and SEN can examine them. The language itself is the semantic type, the attribute META:TYPE.";
+resource(1, "META:L:DESC") #'MLDC' "Source code in any programming language.";
 resource(2, "META:S:DESC") #'MSDC' "Source Code";
 resource(3, "META:EXTENS") message {
 	"extensions" = "asm",

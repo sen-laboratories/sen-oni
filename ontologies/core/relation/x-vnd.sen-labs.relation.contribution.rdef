@@ -28,6 +28,8 @@ resource(3, "META:ATTR_INFO") message(233) {
 	"attr:alignment" = 0,
 	"attr:display_as" = "",
 	"attr:display_as" = "",
+	"SEN:description" = "The character that an actor plays (a Contribution with the role Actor).",
+	"SEN:description" = "The place among the others with the same role (the billing order of the cast), counted from 1.",
 	"type" = "relation/x-vnd.sen-labs.relation.contribution"
 };
 resource(4, "SEN:REL:CONFIG") message(233) {
@@ -36,6 +38,7 @@ resource(4, "SEN:REL:CONFIG") message(233) {
 	},
 	"SEN:sourceTypes" = "entity/x-vnd.sen-labs.entity.person",
 	"SEN:sourceTypes" = "entity/x-vnd.sen-labs.entity.organization",
+	"SEN:sourceTypes" = "entity/x-vnd.sen-labs.entity.institution",
 	"SEN:sourceTypes" = "application/x-person",
 	"SEN:inverse" = message('SCrd') {
 		"SEN:REL:Label" = "contributors"

@@ -62,6 +62,11 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
+	"SEN:description" = "First page of the place (the number of the physical page; roman page numbers are mapped).",
+	"SEN:description" = "",
+	"SEN:description" = "",
+	"SEN:description" = "",
+	"SEN:description" = "",
 	"type" = "relation/x-vnd.sen-labs.relation.docref"
 };
 resource(5, "SEN:REL:CONFIG") message(233) {

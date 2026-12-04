@@ -78,7 +78,7 @@ class Attribute:
     alignment: int = 0
     display_as: str = ''
     description: str = ''
-    values: tuple = ()   # the common values of an attribute whose range is an enum of the schema: ((text, meaning), ...), see enum_values()
+    values: tuple = ()   # the common values of an attribute whose range is an enum of the schema: ((text, meaning, stored), ...), see enum_values()
     allow_multiple: bool = False   # several of the values at once (annotation allow_multiple: true); no attribute uses it yet, the control offers it for later
     allow_custom: bool = True   # other text than the common values is allowed too (annotation allow_custom: false makes the list the only choice)
     chunks: int = 1    # a list that continues in <name>:1, <name>:2, ... (all with the same definition)
@@ -92,12 +92,14 @@ def humanize(name):
 
 
 def enum_values(enum):
-    """The values of an enum as ((text, meaning), ...): the text that is stored (the title of the value, else its key with the words apart) and what it means (the Wikidata item `Q47223` of its `meaning`, else empty)"""
+    """The values of an enum as ((text, meaning, stored), ...): the text that is shown and stored (the title of the value, else its key with the words apart), what it means (the Wikidata
+    item `Q47223` of its `meaning`, else empty) and what is stored in its place (the annotation `value`: the address of the home page of a service, which the attribute asks for, while
+    its name is shown; empty: the text is stored)"""
     values = []
     for key, pv in enum.permissible_values.items():
         text = getattr(pv, 'title', None) or humanize(str(key))
         meaning = str(pv.meaning).split(':', 1)[-1] if getattr(pv, 'meaning', None) else ''
-        values.append((text, meaning))
+        values.append((text, meaning, str(annotation(pv, 'value', '') or '')))
     return tuple(values)
 
 
@@ -152,7 +154,7 @@ def read_attribute(sv, slot_name):
 
 LIST_SEPARATOR_DEFAULT = ','   # (Haiku's People keeps the groups of a person in META:group like this)
 # the fields of the attribute info that are SEN's own and not Haiku's ("attr:" is the namespace of Haiku)
-SEN_FIELDS = ('searchable', 'is_list', 'list_separator')
+SEN_FIELDS = ('searchable', 'is_list', 'list_separator', 'description')
 
 
 def read_list(slot, slot_name, type_code):
@@ -244,6 +246,7 @@ class MimeClass:
     attributes: list = field(default_factory=list)
     config: dict = None
     overlay: bool = False   # a type of the system or of another program: only its attribute info is written (the description, the icon... stay as they are)
+    relabel: bool = False   # an overlay that also gives the type its own short and long description (a label that tells it from a type of SEN)
 
 
 def read_classes(sv, schema_dir):
@@ -269,12 +272,12 @@ def read_classes(sv, schema_dir):
         mc = MimeClass(cls_name, mime, supertype, one_line(cls.title), one_line(cls.description),
                        app=annotation(cls, 'app'), extensions=annotation(cls, 'extensions'),
                        icon=annotation(cls, 'icon'), folder_icon=annotation(cls, 'folder_icon'), plural=plural,
-                       overlay=bool(annotation(cls, 'overlay', False)))
+                       overlay=bool(annotation(cls, 'overlay', False)), relabel=bool(annotation(cls, 'relabel', False)))
         for icon in (mc.icon, mc.folder_icon):
             if icon and not os.path.exists(os.path.join(schema_dir, 'icons', icon + '.hex')):
                 raise SchemaError(f'class {cls_name}: icon file icons/{icon}.hex does not exist')
         mc.attributes = [each for slot in (cls.slots or []) if not is_type_property(sv.get_slot(slot)) for each in expand(read_attribute(sv, slot))]
-        flags = {key: annotation(cls, key) for key in ('bidir', 'dynamic', 'contained', 'remote', 'label', 'inverse_label', 'materialise_as',
+        flags = {key: annotation(cls, key) for key in ('bidir', 'dynamic', 'contained', 'remote', 'inverse_only', 'label', 'inverse_label', 'materialise_as',
                                                          'source_types', 'source_attributes', 'exclude_types', 'target_types', 'exclude_target_types', 'group')}
         if any(value is not None for value in flags.values()):
             if not (mime.startswith('relation/') or mime == 'relation'):
@@ -387,7 +390,9 @@ def render_type_rdef(st, schema_file, schema_dir):
                          ('editable', lambda a: boolean(a.editable)), ('searchable', lambda a: boolean(a.searchable)),
                          ('is_list', lambda a: boolean(a.is_list)), ('list_separator', lambda a: rdef_string(a.list_separator)),
                          ('width', lambda a: str(a.width)), ('alignment', lambda a: str(a.alignment)),
-                         ('display_as', lambda a: rdef_string(a.display_as))):
+                         ('display_as', lambda a: rdef_string(a.display_as)),
+                         # the help of a field, as for the MIME types
+                         ('description', lambda a: rdef_string(a.description))):
             field_name = f'SEN:{key}' if key in SEN_FIELDS else f'attr:{key}'
             for attribute in st.attributes:
                 body.append(f'\t"{field_name}" = {fmt(attribute)}')
@@ -428,7 +433,7 @@ def render_rdef(mc, schema_file, schema_dir):
     if mc.supertype:
         resource('"BEOS:TYPE") #\'MIMS\' "application/x-vnd.Be-meta-mime";')
     resource(f'"META:TYPE") {rdef_string(mc.mime)};')
-    if not mc.overlay:
+    if not mc.overlay or mc.relabel:
         resource(f'"META:L:DESC") #\'MLDC\' {rdef_string(mc.description)};')
         resource(f'"META:S:DESC") #\'MSDC\' {rdef_string(mc.title)};')
     if mc.app and not mc.overlay:
@@ -449,7 +454,9 @@ def render_rdef(mc, schema_file, schema_dir):
                          ('editable', lambda a: boolean(a.editable)), ('searchable', lambda a: boolean(a.searchable)),
                          ('is_list', lambda a: boolean(a.is_list)), ('list_separator', lambda a: rdef_string(a.list_separator)),
                          ('width', lambda a: str(a.width)), ('alignment', lambda a: str(a.alignment)),
-                         ('display_as', lambda a: rdef_string(a.display_as))):
+                         ('display_as', lambda a: rdef_string(a.display_as)),
+                         # what the attribute is, in a sentence (the description of the slot): programs show it as the help of a field (Shoji's tooltips)
+                         ('description', lambda a: rdef_string(a.description))):
             # "attr:" is the namespace of Haiku; what SEN adds to the attribute info has the prefix of SEN (Haiku may define
             # an attribute:searchable itself one day, with what meaning ever)
             field = f'SEN:{key}' if key in SEN_FIELDS else f'attr:{key}'
@@ -465,7 +472,9 @@ def render_rdef(mc, schema_file, schema_dir):
             resource('"SEN:ATTR:VALUES") message(233) {')
             entries = []
             for a in valued:
-                inner = ([f'\t\t"text" = {rdef_string(t)}' for t, m in a.values] + [f'\t\t"meaning" = {rdef_string(m)}' for t, m in a.values]
+                inner = ([f'\t\t"text" = {rdef_string(t)}' for t, m, v in a.values] + [f'\t\t"meaning" = {rdef_string(m)}' for t, m, v in a.values]
+                         # (what is stored in place of the text, for all values or none: see sento SenAttrValues.h)
+                         + ([f'\t\t"value" = {rdef_string(v or t)}' for t, m, v in a.values] if any(v for t, m, v in a.values) else [])
                          + [f'\t\t"allow_custom" = {boolean(a.allow_custom)}', f'\t\t"allow_multiple" = {boolean(a.allow_multiple)}'])
                 entries.append(f"\t{rdef_string(a.name)} = message('SAvl') {{\n" + ',\n'.join(inner) + '\n\t}')
             out.append(',\n'.join(entries))
@@ -482,6 +491,8 @@ def render_rdef(mc, schema_file, schema_dir):
             entries.append('\t"SEN:self" = true')
         if c['remote']:
             entries.append('\t"SEN:remote" = true')
+        if c['inverse_only']:
+            entries.append('\t"SEN:inverseOnly" = true')
         if c['materialise_as']:
             entries.append(f'\t"SEN:materialiseAs" = {rdef_string(c["materialise_as"])}')
         if c['label']:
@@ -564,7 +575,7 @@ def render_header(sv, classes, schema_file, types=()):
         for enum_name, enum in enums.items():
             if enum.description:
                 out.append(f'/** {one_line(enum.description)} */')
-            entries = [f'\t{{"{text}", "{meaning}"}},' for text, meaning in enum_values(enum)]
+            entries = [f'\t{{"{text}", "{meaning}"}},' for text, meaning, stored in enum_values(enum)]
             out += [f'inline constexpr Value k{camel(enum_name)}[] = {{'] + entries + ['};',
                     f'inline constexpr unsigned k{camel(enum_name)}Count = sizeof(k{camel(enum_name)}) / sizeof(k{camel(enum_name)}[0]);']
         out += ['}\t// namespace values', '']

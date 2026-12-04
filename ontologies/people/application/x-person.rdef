@@ -3,7 +3,9 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "application/x-person";
-resource(1, "META:ATTR_INFO") message(233) {
+resource(1, "META:L:DESC") #'MLDC' "a contact of the People application of Haiku";
+resource(2, "META:S:DESC") #'MSDC' "Contact";
+resource(3, "META:ATTR_INFO") message(233) {
 	"attr:name" = "META:name",
 	"attr:name" = "META:company",
 	"attr:name" = "META:address",
@@ -169,5 +171,20 @@ resource(1, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
+	"SEN:description" = "",
+	"SEN:description" = "",
+	"SEN:description" = "",
+	"SEN:description" = "",
+	"SEN:description" = "",
+	"SEN:description" = "",
+	"SEN:description" = "",
+	"SEN:description" = "",
+	"SEN:description" = "",
+	"SEN:description" = "",
+	"SEN:description" = "",
+	"SEN:description" = "",
+	"SEN:description" = "",
+	"SEN:description" = "",
+	"SEN:description" = "A short name people use (\"Bob\" for Robert); a handle is an Account.",
 	"type" = "application/x-person"
 };

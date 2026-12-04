@@ -73,6 +73,12 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
+	"SEN:description" = "The name of the event.",
+	"SEN:description" = "What there is to say about the event.",
+	"SEN:description" = "The web page of the event (URL of the calendar file).",
+	"SEN:description" = "How many events a calendar holds.",
+	"SEN:description" = "When the event starts.",
+	"SEN:description" = "When the event ends.",
 	"type" = "entity/x-vnd.sen-labs.entity.calendar"
 };
 resource(5, "META:ICON") #'VICN' array {

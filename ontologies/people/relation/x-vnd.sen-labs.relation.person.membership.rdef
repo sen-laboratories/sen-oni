@@ -29,6 +29,8 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:alignment" = 0,
 	"attr:display_as" = "date",
 	"attr:display_as" = "",
+	"SEN:description" = "When the relationship began.",
+	"SEN:description" = "What there is to say about the relationship.",
 	"type" = "relation/x-vnd.sen-labs.relation.person.membership"
 };
 resource(5, "SEN:REL:CONFIG") message(233) {
@@ -39,6 +41,7 @@ resource(5, "SEN:REL:CONFIG") message(233) {
 	"SEN:sourceTypes" = "entity/x-vnd.sen-labs.entity.person",
 	"SEN:sourceTypes" = "application/x-person",
 	"SEN:targetTypes" = "entity/x-vnd.sen-labs.entity.organization",
+	"SEN:targetTypes" = "entity/x-vnd.sen-labs.entity.institution",
 	"SEN:group" = "Organizations",
 	"SEN:inverse" = message('SCrd') {
 		"SEN:REL:Label" = "has member"

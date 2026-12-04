@@ -22,11 +22,11 @@ inline constexpr char kSenId[] = "SEN:ID";
 inline constexpr char kSenTo[] = "SEN:TO";
 /** IDs of the targets of the meta relations (classification and context) of the object. */
 inline constexpr char kSenMeta[] = "SEN:META";
-/** Semantic type of a file, e.g. org.sen-labs.paper, set by identify plugins (Haiku itself only knows the technical MIME type). Plugins carry the plugin type here. */
+/** The semantic type of the file (org.sen-labs.paper), set by identify plugins. */
 inline constexpr char kSemanticType[] = "META:TYPE";
 /** The entity is fictional. */
 inline constexpr char kFictional[] = "SEN:fictional";
-/** New objects (and the relations that are made for them) are put into this classification automatically: the label, topic, project... is sticky. Of the contexts only the current one counts. */
+/** New objects are put into this classification automatically (sticky). */
 inline constexpr char kSticky[] = "SEN:sticky";
 /** ID of the source of the relation. */
 inline constexpr char kRelSource[] = "SEN:REL:ID";
@@ -36,26 +36,28 @@ inline constexpr char kRelTarget[] = "SEN:REL:TO";
 inline constexpr char kRelSourceRef[] = "SEN:REL:SRC";
 /** entry_ref of the target. */
 inline constexpr char kRelTargetRef[] = "SEN:REL:TRG";
-/** Identifier of the relation, only present where several relations of one type exist between two files. */
+/** Identifies one of several relations of the same type between two files. */
 inline constexpr char kRelId[] = "SEN:REL:relationId";
 /** The target of the relation does not exist (any more). */
 inline constexpr char kRelMissing[] = "SEN:REL:missing";
-/** The type of the relation where it is not the one of the folder (e.g. the type of what a type contains). */
+/** The type of the relation where it differs from the one of its folder. */
 inline constexpr char kRelType[] = "SEN:relationType";
-/** The relation cannot be changed or removed by users (e.g. the relations of an ontology to its types). */
+/** The relation cannot be changed or removed by users. */
 inline constexpr char kRelReadonly[] = "SEN:REL:readonly";
 /** Label of the relation. */
 inline constexpr char kRelLabel[] = "SEN:REL:Label";
 inline constexpr char kRelKind[] = "SEN:REL:Kind";
 inline constexpr char kRelDesc[] = "SEN:REL:Desc";
 inline constexpr char kRelRole[] = "SEN:REL:Role";
-/** Who or what made the relation, as the signature of the application or plugin (application/x-vnd.sen-plugin.sen-labs.movie-enricher), or as the IRI of the source that it was taken from (https://www.wikidata.org/wiki/Property:P131 for the places that Wikidata says contain a place); the server sets it from the sender of the request, so every relation has it. A relation that is made again by another program keeps the one that made it first. */
+/** How sure the maker of the relation is that it is right, from 0 to 1. */
+inline constexpr char kRelConfidence[] = "SEN:REL:Confidence";
+/** Who made the relation: a program's signature or the IRI of its source. */
 inline constexpr char kRelProvenance[] = "prov:wasAttributedTo";
 /** The character that an actor plays (a Contribution with the role Actor). */
 inline constexpr char kRelCharacter[] = "schema:characterName";
 /** The place among the others with the same role (the billing order of the cast), counted from 1. */
 inline constexpr char kRelPosition[] = "schema:position";
-/** Name of the attribute, e.g. dc:title (the property is called Attribute Name so that it is not taken for the name of the file, which a file manager shows as Name). */
+/** The name of the attribute (dc:title). */
 inline constexpr char kAttrName[] = "SEN:attr:name";
 /** Type of the value of the attribute (string, int32, bool, time, ...). */
 inline constexpr char kAttrType[] = "SEN:attr:type";
@@ -63,7 +65,7 @@ inline constexpr char kAttrType[] = "SEN:attr:type";
 inline constexpr char kAttrViewable[] = "SEN:attr:viewable";
 /** The value of the attribute can be edited in views. */
 inline constexpr char kAttrEditable[] = "SEN:attr:editable";
-/** The attribute is indexed (on every volume) so that it can be queried. A SEN extension of the attribute info. */
+/** The attribute is indexed on every volume, so it can be queried. */
 inline constexpr char kAttrSearchable[] = "SEN:attr:searchable";
 /** Default width of the column of the attribute. */
 inline constexpr char kAttrWidth[] = "SEN:attr:width";
@@ -86,14 +88,14 @@ inline constexpr char kLine[] = "be:line";
 inline constexpr char kColumn[] = "be:column";
 /** The version of the plugin (that of its application resource). */
 inline constexpr char kPluginVersion[] = "SEN:plugin:version";
-/** What the plugin does (extract, enrich, identify, navigate, search), as one list that people read; the flags are the attributes of the features. */
+/** What the plugin does (extract, enrich, identify, navigate, search). */
 inline constexpr char kPluginFeatures[] = "SEN:plugin:features";
 inline constexpr char kPluginExtract[] = "SEN:plugin:extract";
 inline constexpr char kPluginEnrich[] = "SEN:plugin:enrich";
 inline constexpr char kPluginIdentify[] = "SEN:plugin:identify";
 inline constexpr char kPluginNavigate[] = "SEN:plugin:navigate";
 inline constexpr char kPluginSearch[] = "SEN:plugin:search";
-/** Whether the plugin has settings that the settings window can show. A plugin without the attribute (an older one) is asked; one that says false is not listed there. */
+/** Whether the plugin has settings for the settings window. */
 inline constexpr char kPluginHasSettings[] = "SEN:plugin:hasSettings";
 inline constexpr char kOntoSchemaUrl[] = "SEN:onto:schema_url";
 inline constexpr char kOntoAuthor[] = "SEN:onto:author";

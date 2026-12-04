@@ -4,7 +4,7 @@
 
 resource(0, "SEN:TYPE:ID") "org.sen-labs.paper";
 resource(1, "META:S:DESC") #'MSDC' "Scientific Paper";
-resource(2, "META:L:DESC") #'MLDC' "A scientific paper (an article, a preprint, a chapter) that has a DOI. The file keeps its format (PDF, EPUB), the semantic type says what it is.";
+resource(2, "META:L:DESC") #'MLDC' "A scientific paper (article, preprint, chapter) that has a DOI.";
 resource(3, "SEN:TYPE:CONFORMS") message {
 	"conformsTo" = "org.sen-labs.document"
 };
@@ -177,6 +177,20 @@ resource(6, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
+	"SEN:description" = "The DOI of the paper, bare and lower case (10.1038/nature14539).",
+	"SEN:description" = "",
+	"SEN:description" = "The names of the authors, separated by semicolons.",
+	"SEN:description" = "Day of publication.",
+	"SEN:description" = "The journal, conference or repository that the paper was published in.",
+	"SEN:description" = "How often the paper is cited.",
+	"SEN:description" = "How freely the paper can be read (gold, green, hybrid, bronze, diamond or closed).",
+	"SEN:description" = "Keywords, separated by semicolons.",
+	"SEN:description" = "The abstract.",
+	"SEN:description" = "",
+	"SEN:description" = "",
+	"SEN:description" = "The kind of work (article, preprint, book-chapter, ...).",
+	"SEN:description" = "Landing page of the best open access copy, else the page of the DOI.",
+	"SEN:description" = "Direct link to the PDF of the best open access copy.",
 	"type" = "org.sen-labs.paper"
 };
 resource(7, "META:ICON") #'VICN' array {

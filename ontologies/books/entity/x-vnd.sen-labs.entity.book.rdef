@@ -117,6 +117,16 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
+	"SEN:description" = "",
+	"SEN:description" = "",
+	"SEN:description" = "",
+	"SEN:description" = "The authors.",
+	"SEN:description" = "",
+	"SEN:description" = "",
+	"SEN:description" = "Date of publication of the edition.",
+	"SEN:description" = "Classification code of the library (Dewey, LoC, ...).",
+	"SEN:description" = "",
+	"SEN:description" = "",
 	"type" = "entity/x-vnd.sen-labs.entity.book"
 };
 resource(5, "META:ICON") #'VICN' array {
