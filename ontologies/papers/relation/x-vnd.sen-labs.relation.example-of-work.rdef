@@ -1,0 +1,50 @@
+// Generated from schema/sen-papers.yaml by oni_gen.py: do not edit.
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
+
+resource(0, "META:TYPE") "relation/x-vnd.sen-labs.relation.example-of-work";
+resource(1, "META:L:DESC") #'MLDC' "a file is a publication of a work (schema:exampleOfWork), in one version (preprint, accepted manuscript, version of record).";
+resource(2, "META:S:DESC") #'MSDC' "Publication";
+resource(3, "META:PREF_APP") #'MSIG' "application/x-vnd.sen-plugin.sen-labs.reference-navigator";
+resource(4, "META:ATTR_INFO") message(233) {
+	"attr:name" = "SEN:REL:versionStage",
+	"attr:public_name" = "Version",
+	"attr:type" = 'CSTR',
+	"attr:viewable" = true,
+	"attr:editable" = true,
+	"SEN:searchable" = false,
+	"SEN:is_list" = false,
+	"SEN:list_separator" = "",
+	"attr:width" = 110,
+	"attr:alignment" = 0,
+	"attr:display_as" = "",
+	"SEN:description" = "Which version of the work the file is (preprint, accepted manuscript, version of record).",
+	"type" = "relation/x-vnd.sen-labs.relation.example-of-work"
+};
+resource(5, "SEN:ATTR:VALUES") message(233) {
+	"SEN:REL:versionStage" = message('SAvl') {
+		"text" = "preprint",
+		"text" = "accepted manuscript",
+		"text" = "version of record",
+		"text" = "erratum",
+		"meaning" = "",
+		"meaning" = "",
+		"meaning" = "",
+		"meaning" = "",
+		"allow_custom" = false,
+		"allow_multiple" = false
+	}
+};
+resource(6, "SEN:REL:CONFIG") message(233) {
+	"SEN:relation" = message('SCrd') {
+		"SEN:REL:Label" = "publication of"
+	},
+	"SEN:sourceTypes" = "document/scientific-paper",
+	"SEN:sourceTypes" = "application/pdf",
+	"SEN:sourceTypes" = "application/epub+zip",
+	"SEN:sourceTypes" = "text/html",
+	"SEN:targetTypes" = "entity/x-vnd.sen-labs.entity.reference",
+	"SEN:inverse" = message('SCrd') {
+		"SEN:REL:Label" = "published as"
+	}
+};

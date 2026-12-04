@@ -18,6 +18,8 @@ prefixes:
   dcterms: http://purl.org/dc/terms/
   schema: https://schema.org/
   oa: http://www.w3.org/ns/oa#
+  cito: http://purl.org/spar/cito/
+  fabio: http://purl.org/spar/fabio/
   be: https://www.haiku-os.org/ns/be#
 default_prefix: sen
 default_range: string
@@ -102,6 +104,42 @@ slots:
     title: Year
     range: integer
     annotations: {attribute: "SEN:REL:year", width: 40}
+  arxiv_id:
+    description: The arXiv id of the paper, without the version (2106.01234; hep-th/9901001 for old ones).
+    title: arXiv
+    annotations: {attribute: "SEN:arxivId", searchable: true, width: 90}
+  openalex_id:
+    description: The OpenAlex id of the work (W2741809807).
+    title: OpenAlex
+    annotations: {attribute: "SEN:openAlexId", searchable: true, viewable: false, width: 90}
+  bibliographic_citation:
+    description: The work as a reference list cites it, as text.
+    title: Citation
+    slot_uri: dcterms:bibliographicCitation
+    annotations: {attribute: "dcterms:bibliographicCitation", viewable: false, width: 200}
+  rel_intent:
+    description: Why the work is cited (CiTO), e.g. uses method in, obtains background from.
+    comments:
+      - >-
+        The characterization of the citation in the Citation Typing Ontology (cito:hasCitationCharacterization): stored as the CiTO term (cito:usesMethodIn), shown as words. Semantic
+        Scholar's intents of a citation map to background, method and result; others are set by hand. Empty means plain cites.
+    title: Intent
+    range: CitationIntent
+    annotations: {attribute: "SEN:REL:Intent", is_list: true, width: 140}
+  rel_influential:
+    description: Semantic Scholar counts the citation as influential for the citing work.
+    title: Influential
+    range: boolean
+    annotations: {attribute: "SEN:REL:influential", width: 40}
+  rel_marker:
+    description: How the text marks the citation ([12], Vaswani2017).
+    title: Marker
+    annotations: {attribute: "SEN:REL:marker", width: 60}
+  rel_version_stage:
+    description: Which version of the work the file is (preprint, accepted manuscript, version of record).
+    title: Version
+    range: VersionStage
+    annotations: {attribute: "SEN:REL:versionStage", width: 110, allow_custom: false}
 
 classes:
   Document:
@@ -122,18 +160,53 @@ classes:
     # (the icon is File_Text_Open.svg from https://github.com/darealshinji/haiku-icons, MIT license, see the README)
     annotations: {mime: document/scientific-paper, icon: document.scientific-paper}
 
+  Reference:
+    description: A scholarly work (an article, a preprint, a chapter, a book) as a whole, apart from the files it is published as.
+    comments:
+      - >-
+        The work of FRBR (fabio:Work): one Reference can be published as several files (the preprint and the final PDF, an EPUB, a page on the web), linked by Publication. Citations go
+        from Reference to Reference; a cited work that is not on the computer is a Reference made from its citation, and enriching it fills in the rest.
+    title: Reference
+    is_a: Entity
+    class_uri: fabio:Work
+    slots: [title, creator, date, identifier, arxiv_id, openalex_id, venue, kind, publisher, language, citation_count, oa_status, subject, abstract_text, url, content_url, bibliographic_citation]
+    slot_usage: {plural: {ifabsent: "string(References)"}}
+    # (the icon is Menu.svg of Haiku, MIT license, from hvif-store.art: see assets/icon-work/README.md)
+    annotations: {mime: entity/x-vnd.sen-labs.entity.reference, icon: x-vnd.sen-labs.entity.reference}
+
   Citation:
-    description: a work that a paper cites (the generic reference, with what is known about the cited work).
+    description: a work cites another one (CiTO cites); the citation can say where in the cited work (page, section) and why.
+    comments:
+      - >-
+        Stored at the citing Reference (lazily: the reference list of the PDF is read the first time the relation is asked for, or when the paper is enriched); a cited work that is not a
+        file yet is kept as a pending item and becomes a Reference when the relation is opened as a folder. Also usable between other works (books, movies, people).
     title: Citation
     is_a: Relation
-    slots: [rel_year]
+    class_uri: cito:cites
+    slots: [rel_year, rel_intent, rel_influential, rel_marker, page_start, page_end, section]
     annotations:
       mime: relation/x-vnd.sen-labs.relation.citation
       app: application/x-vnd.sen-plugin.sen-labs.reference-navigator
       label: cites
       inverse_label: cited by
-      source_types: entity/x-vnd.sen-labs.entity.book,entity/x-vnd.sen-labs.entity.movie,entity/x-vnd.sen-labs.entity.person,application/x-person,video/,document/,application/pdf,application/epub+zip
-      target_types: entity/x-vnd.sen-labs.entity.book,entity/x-vnd.sen-labs.entity.movie,entity/x-vnd.sen-labs.entity.person,application/x-person,video/,document/,application/pdf,application/epub+zip
+      lazy: true
+      materialise_as: entity/x-vnd.sen-labs.entity.reference
+      source_types: entity/x-vnd.sen-labs.entity.reference,entity/x-vnd.sen-labs.entity.book,entity/x-vnd.sen-labs.entity.movie,entity/x-vnd.sen-labs.entity.person,application/x-person,video/,document/,application/pdf,application/epub+zip
+      target_types: entity/x-vnd.sen-labs.entity.reference,entity/x-vnd.sen-labs.entity.book,entity/x-vnd.sen-labs.entity.movie,entity/x-vnd.sen-labs.entity.person,application/x-person,video/,document/,application/pdf,application/epub+zip
+
+  Publication:
+    description: a file is a publication of a work (schema:exampleOfWork), in one version (preprint, accepted manuscript, version of record).
+    title: Publication
+    is_a: Relation
+    class_uri: schema:exampleOfWork
+    slots: [rel_version_stage]
+    annotations:
+      mime: relation/x-vnd.sen-labs.relation.example-of-work
+      app: application/x-vnd.sen-plugin.sen-labs.reference-navigator
+      label: publication of
+      inverse_label: published as
+      source_types: document/scientific-paper,application/pdf,application/epub+zip,text/html
+      target_types: entity/x-vnd.sen-labs.entity.reference
 
   SourceInstitution:
     description: >-
@@ -150,5 +223,89 @@ classes:
       bidir: false
       label: produced at
       inverse_label: produced
-      source_types: document/scientific-paper,application/pdf,application/epub+zip
+      source_types: entity/x-vnd.sen-labs.entity.reference,document/scientific-paper,application/pdf,application/epub+zip
       target_types: entity/x-vnd.sen-labs.entity.institution
+
+enums:
+  CitationIntent:
+    description: Why a work cites another one, as terms of the Citation Typing Ontology (CiTO); the term is stored, its words are shown.
+    permissible_values:
+      cites:
+        title: cites
+        description: the work is cited, nothing more is said
+        annotations: {value: "cito:cites"}
+      citesAsEvidence:
+        title: cites as evidence
+        description: the cited work gives evidence for what the citing work says
+        annotations: {value: "cito:citesAsEvidence"}
+      citesForInformation:
+        title: cites for information
+        description: the cited work is named for information
+        annotations: {value: "cito:citesForInformation"}
+      citesAsDataSource:
+        title: cites as data source
+        description: the cited work is the source of data
+        annotations: {value: "cito:citesAsDataSource"}
+      obtainsBackgroundFrom:
+        title: obtains background from
+        description: the cited work gives background (the intent background of Semantic Scholar)
+        annotations: {value: "cito:obtainsBackgroundFrom"}
+      usesMethodIn:
+        title: uses method in
+        description: the citing work uses a method of the cited work (the intent methodology of Semantic Scholar)
+        annotations: {value: "cito:usesMethodIn"}
+      usesDataFrom:
+        title: uses data from
+        description: the citing work uses data of the cited work
+        annotations: {value: "cito:usesDataFrom"}
+      usesConclusionsFrom:
+        title: uses conclusions from
+        description: the citing work builds on results of the cited work (the intent result of Semantic Scholar)
+        annotations: {value: "cito:usesConclusionsFrom"}
+      supports:
+        title: supports
+        description: the citing work supports the cited one
+        annotations: {value: "cito:supports"}
+      extends:
+        title: extends
+        description: the citing work extends the cited one
+        annotations: {value: "cito:extends"}
+      updates:
+        title: updates
+        description: the citing work updates the cited one
+        annotations: {value: "cito:updates"}
+      agreesWith:
+        title: agrees with
+        description: the citing work agrees with the cited one
+        annotations: {value: "cito:agreesWith"}
+      disagreesWith:
+        title: disagrees with
+        description: the citing work disagrees with the cited one
+        annotations: {value: "cito:disagreesWith"}
+      critiques:
+        title: critiques
+        description: the citing work criticises the cited one
+        annotations: {value: "cito:critiques"}
+      discusses:
+        title: discusses
+        description: the citing work discusses the cited one
+        annotations: {value: "cito:discusses"}
+      reviews:
+        title: reviews
+        description: the citing work reviews the cited one
+        annotations: {value: "cito:reviews"}
+  VersionStage:
+    description: Which version of a work a file is (the stages of OpenAlex and of the publishers).
+    permissible_values:
+      preprint:
+        title: preprint
+        description: a version before peer review (arXiv)
+      accepted_manuscript:
+        title: accepted manuscript
+        description: the version accepted after peer review, before the publisher's layout
+      version_of_record:
+        title: version of record
+        description: the version that the publisher published
+      erratum:
+        title: erratum
+        description: a correction of the published version

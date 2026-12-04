@@ -43,6 +43,20 @@ inline constexpr char kOaStatus[] = "SEN:oaStatus";
 inline constexpr char kCitationCount[] = "SEN:citationCount";
 /** The year of the work that a citation points to. */
 inline constexpr char kRelYear[] = "SEN:REL:year";
+/** The arXiv id of the paper, without the version (2106.01234; hep-th/9901001 for old ones). */
+inline constexpr char kArxivId[] = "SEN:arxivId";
+/** The OpenAlex id of the work (W2741809807). */
+inline constexpr char kOpenalexId[] = "SEN:openAlexId";
+/** The work as a reference list cites it, as text. */
+inline constexpr char kBibliographicCitation[] = "dcterms:bibliographicCitation";
+/** Why the work is cited (CiTO), e.g. uses method in, obtains background from. */
+inline constexpr char kRelIntent[] = "SEN:REL:Intent";
+/** Semantic Scholar counts the citation as influential for the citing work. */
+inline constexpr char kRelInfluential[] = "SEN:REL:influential";
+/** How the text marks the citation ([12], Vaswani2017). */
+inline constexpr char kRelMarker[] = "SEN:REL:marker";
+/** Which version of the work the file is (preprint, accepted manuscript, version of record). */
+inline constexpr char kRelVersionStage[] = "SEN:REL:versionStage";
 }	// namespace attr
 
 #pragma GCC diagnostic push
@@ -56,18 +70,60 @@ struct Index {
 /** The indices of this ontology: created by the ontology installer and by the SEN server on every mounted volume. */
 inline constexpr Index kIndices[] = {
 	{attr::kIdentifier, 'CSTR'},
+	{attr::kArxivId, 'CSTR'},
+	{attr::kOpenalexId, 'CSTR'},
 };
 inline constexpr unsigned kIndexCount = sizeof(kIndices) / sizeof(kIndices[0]);
 
 #pragma GCC diagnostic pop
+
+namespace values {
+/** A common value: the text that is stored, and the Wikidata item that it stands for (empty if none). */
+struct Value {
+	const char* text;
+	const char* wikidata;
+};
+/** Why a work cites another one, as terms of the Citation Typing Ontology (CiTO); the term is stored, its words are shown. */
+inline constexpr Value kCitationIntent[] = {
+	{"cites", ""},
+	{"cites as evidence", ""},
+	{"cites for information", ""},
+	{"cites as data source", ""},
+	{"obtains background from", ""},
+	{"uses method in", ""},
+	{"uses data from", ""},
+	{"uses conclusions from", ""},
+	{"supports", ""},
+	{"extends", ""},
+	{"updates", ""},
+	{"agrees with", ""},
+	{"disagrees with", ""},
+	{"critiques", ""},
+	{"discusses", ""},
+	{"reviews", ""},
+};
+inline constexpr unsigned kCitationIntentCount = sizeof(kCitationIntent) / sizeof(kCitationIntent[0]);
+/** Which version of a work a file is (the stages of OpenAlex and of the publishers). */
+inline constexpr Value kVersionStage[] = {
+	{"preprint", ""},
+	{"accepted manuscript", ""},
+	{"version of record", ""},
+	{"erratum", ""},
+};
+inline constexpr unsigned kVersionStageCount = sizeof(kVersionStage) / sizeof(kVersionStage[0]);
+}	// namespace values
 
 namespace mime {
 /** Document: Documents that SEN knows more about than their file format tells. */
 inline constexpr char kDocument[] = "document";
 /** Scientific Paper: A scientific paper (article, preprint, chapter) that has a DOI. */
 inline constexpr char kScientificPaper[] = "document/scientific-paper";
-/** Citation: a work that a paper cites (the generic reference, with what is known about the cited work). */
+/** Reference: A scholarly work (an article, a preprint, a chapter, a book) as a whole, apart from the files it is published as. */
+inline constexpr char kReference[] = "entity/x-vnd.sen-labs.entity.reference";
+/** Citation: a work cites another one (CiTO cites); the citation can say where in the cited work (page, section) and why. */
 inline constexpr char kCitation[] = "relation/x-vnd.sen-labs.relation.citation";
+/** Publication: a file is a publication of a work (schema:exampleOfWork), in one version (preprint, accepted manuscript, version of record). */
+inline constexpr char kPublication[] = "relation/x-vnd.sen-labs.relation.example-of-work";
 /** Source Institution: the institution that a paper comes from: where its authors worked on it, as the paper names it (schema:sourceOrganization, "the organization on whose behalf the creator was working"; bibliometrics says the institutional affiliation of a paper). The paper says it and holds it; the institution does not list its papers (thousands of them): they are found by query */
 inline constexpr char kSourceInstitution[] = "relation/x-vnd.sen-labs.relation.source-institution";
 }	// namespace mime

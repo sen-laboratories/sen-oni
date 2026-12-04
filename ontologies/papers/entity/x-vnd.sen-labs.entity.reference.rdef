@@ -1,0 +1,286 @@
+// Generated from schema/sen-papers.yaml by oni_gen.py: do not edit.
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
+
+resource(0, "META:TYPE") "entity/x-vnd.sen-labs.entity.reference";
+resource(1, "META:L:DESC") #'MLDC' "A scholarly work (an article, a preprint, a chapter, a book) as a whole, apart from the files it is published as.";
+resource(2, "META:S:DESC") #'MSDC' "Reference";
+resource(3, "SEN:PLURAL") "References";
+resource(4, "META:ATTR_INFO") message(233) {
+	"attr:name" = "dc:title",
+	"attr:name" = "dc:creator",
+	"attr:name" = "dc:date",
+	"attr:name" = "dc:identifier",
+	"attr:name" = "SEN:arxivId",
+	"attr:name" = "SEN:openAlexId",
+	"attr:name" = "dcterms:isPartOf",
+	"attr:name" = "dc:type",
+	"attr:name" = "dc:publisher",
+	"attr:name" = "dc:language",
+	"attr:name" = "SEN:citationCount",
+	"attr:name" = "SEN:oaStatus",
+	"attr:name" = "dc:subject",
+	"attr:name" = "dc:description",
+	"attr:name" = "schema:url",
+	"attr:name" = "schema:contentUrl",
+	"attr:name" = "dcterms:bibliographicCitation",
+	"attr:public_name" = "Title",
+	"attr:public_name" = "Authors",
+	"attr:public_name" = "Date",
+	"attr:public_name" = "DOI",
+	"attr:public_name" = "arXiv",
+	"attr:public_name" = "OpenAlex",
+	"attr:public_name" = "Published In",
+	"attr:public_name" = "Kind of Work",
+	"attr:public_name" = "Publisher",
+	"attr:public_name" = "Language",
+	"attr:public_name" = "Citations",
+	"attr:public_name" = "Open Access",
+	"attr:public_name" = "Keywords",
+	"attr:public_name" = "Abstract",
+	"attr:public_name" = "URL",
+	"attr:public_name" = "PDF URL",
+	"attr:public_name" = "Citation",
+	"attr:type" = 'CSTR',
+	"attr:type" = 'CSTR',
+	"attr:type" = 'TIME',
+	"attr:type" = 'CSTR',
+	"attr:type" = 'CSTR',
+	"attr:type" = 'CSTR',
+	"attr:type" = 'CSTR',
+	"attr:type" = 'CSTR',
+	"attr:type" = 'CSTR',
+	"attr:type" = 'CSTR',
+	"attr:type" = 'LONG',
+	"attr:type" = 'CSTR',
+	"attr:type" = 'CSTR',
+	"attr:type" = 'CSTR',
+	"attr:type" = 'CSTR',
+	"attr:type" = 'CSTR',
+	"attr:type" = 'CSTR',
+	"attr:viewable" = true,
+	"attr:viewable" = true,
+	"attr:viewable" = true,
+	"attr:viewable" = true,
+	"attr:viewable" = true,
+	"attr:viewable" = false,
+	"attr:viewable" = true,
+	"attr:viewable" = false,
+	"attr:viewable" = false,
+	"attr:viewable" = false,
+	"attr:viewable" = true,
+	"attr:viewable" = true,
+	"attr:viewable" = false,
+	"attr:viewable" = true,
+	"attr:viewable" = false,
+	"attr:viewable" = false,
+	"attr:viewable" = false,
+	"attr:editable" = true,
+	"attr:editable" = true,
+	"attr:editable" = true,
+	"attr:editable" = true,
+	"attr:editable" = true,
+	"attr:editable" = true,
+	"attr:editable" = true,
+	"attr:editable" = true,
+	"attr:editable" = true,
+	"attr:editable" = true,
+	"attr:editable" = false,
+	"attr:editable" = false,
+	"attr:editable" = true,
+	"attr:editable" = true,
+	"attr:editable" = true,
+	"attr:editable" = true,
+	"attr:editable" = true,
+	"SEN:searchable" = false,
+	"SEN:searchable" = false,
+	"SEN:searchable" = false,
+	"SEN:searchable" = true,
+	"SEN:searchable" = true,
+	"SEN:searchable" = true,
+	"SEN:searchable" = false,
+	"SEN:searchable" = false,
+	"SEN:searchable" = false,
+	"SEN:searchable" = false,
+	"SEN:searchable" = false,
+	"SEN:searchable" = false,
+	"SEN:searchable" = false,
+	"SEN:searchable" = false,
+	"SEN:searchable" = false,
+	"SEN:searchable" = false,
+	"SEN:searchable" = false,
+	"SEN:is_list" = false,
+	"SEN:is_list" = true,
+	"SEN:is_list" = false,
+	"SEN:is_list" = false,
+	"SEN:is_list" = false,
+	"SEN:is_list" = false,
+	"SEN:is_list" = false,
+	"SEN:is_list" = false,
+	"SEN:is_list" = true,
+	"SEN:is_list" = true,
+	"SEN:is_list" = false,
+	"SEN:is_list" = false,
+	"SEN:is_list" = true,
+	"SEN:is_list" = false,
+	"SEN:is_list" = false,
+	"SEN:is_list" = false,
+	"SEN:is_list" = false,
+	"SEN:list_separator" = "",
+	"SEN:list_separator" = ",",
+	"SEN:list_separator" = "",
+	"SEN:list_separator" = "",
+	"SEN:list_separator" = "",
+	"SEN:list_separator" = "",
+	"SEN:list_separator" = "",
+	"SEN:list_separator" = "",
+	"SEN:list_separator" = ",",
+	"SEN:list_separator" = ",",
+	"SEN:list_separator" = "",
+	"SEN:list_separator" = "",
+	"SEN:list_separator" = ",",
+	"SEN:list_separator" = "",
+	"SEN:list_separator" = "",
+	"SEN:list_separator" = "",
+	"SEN:list_separator" = "",
+	"attr:width" = 200,
+	"attr:width" = 140,
+	"attr:width" = 100,
+	"attr:width" = 110,
+	"attr:width" = 90,
+	"attr:width" = 90,
+	"attr:width" = 140,
+	"attr:width" = 108,
+	"attr:width" = 87,
+	"attr:width" = 80,
+	"attr:width" = 87,
+	"attr:width" = 101,
+	"attr:width" = 80,
+	"attr:width" = 200,
+	"attr:width" = 160,
+	"attr:width" = 160,
+	"attr:width" = 200,
+	"attr:alignment" = 0,
+	"attr:alignment" = 0,
+	"attr:alignment" = 0,
+	"attr:alignment" = 0,
+	"attr:alignment" = 0,
+	"attr:alignment" = 0,
+	"attr:alignment" = 0,
+	"attr:alignment" = 0,
+	"attr:alignment" = 0,
+	"attr:alignment" = 0,
+	"attr:alignment" = 1,
+	"attr:alignment" = 0,
+	"attr:alignment" = 0,
+	"attr:alignment" = 0,
+	"attr:alignment" = 0,
+	"attr:alignment" = 0,
+	"attr:alignment" = 0,
+	"attr:display_as" = "",
+	"attr:display_as" = "",
+	"attr:display_as" = "date",
+	"attr:display_as" = "",
+	"attr:display_as" = "",
+	"attr:display_as" = "",
+	"attr:display_as" = "",
+	"attr:display_as" = "",
+	"attr:display_as" = "",
+	"attr:display_as" = "",
+	"attr:display_as" = "",
+	"attr:display_as" = "",
+	"attr:display_as" = "",
+	"attr:display_as" = "",
+	"attr:display_as" = "",
+	"attr:display_as" = "",
+	"attr:display_as" = "",
+	"SEN:description" = "",
+	"SEN:description" = "The names of the authors, separated by semicolons.",
+	"SEN:description" = "Day of publication.",
+	"SEN:description" = "The DOI of the paper, bare and lower case (10.1038/nature14539).",
+	"SEN:description" = "The arXiv id of the paper, without the version (2106.01234; hep-th/9901001 for old ones).",
+	"SEN:description" = "The OpenAlex id of the work (W2741809807).",
+	"SEN:description" = "The journal, conference or repository that the paper was published in.",
+	"SEN:description" = "The kind of work (article, preprint, book-chapter, ...).",
+	"SEN:description" = "",
+	"SEN:description" = "",
+	"SEN:description" = "How often the paper is cited.",
+	"SEN:description" = "How freely the paper can be read (gold, green, hybrid, bronze, diamond or closed).",
+	"SEN:description" = "Keywords, separated by semicolons.",
+	"SEN:description" = "The abstract.",
+	"SEN:description" = "Landing page of the best open access copy, else the page of the DOI.",
+	"SEN:description" = "Direct link to the PDF of the best open access copy.",
+	"SEN:description" = "The work as a reference list cites it, as text.",
+	"type" = "entity/x-vnd.sen-labs.entity.reference"
+};
+resource(5, "META:ICON") #'VICN' array {
+	$"6E63696606010101017401010101FF0200060345A778C83D11483D1145A778D7"
+	$"1195CF222000F6D1772AFFDC89FFE3B043020006024227A3C5B18D45B18D4227"
+	$"A3D67C7ACD037A00C57930FFAE5D0E01572C02FF01D70505FF0F0205C24ECA6C"
+	$"C24ECA6CC24ECA6CC6EEC5CCC415C682C9C7C516CB33C516CB33C516CB33C516"
+	$"C415C1E2C415C1E2C415C1E2C0E1C9B6C0E1C9B6C0E1C9B60222C0A8CA8BC0A8"
+	$"CA8BC0A8CA8BB3CCC4EBB3CCC4EBB3CCC4EBB4DBC409B4DBC409B4DBC409B556"
+	$"C39AB556C39AB556C39AB60DC2E4B60DC2E4B60DC2E4B678C271B678C271B678"
+	$"C271B6EBC1EFB6EBC1EFB6EBC1EFB763C15FB763C15FB763C15FB7DDC0C1B7DD"
+	$"C0C1B7DDC0C1B857C016B857C016B857C016B8CEBF5FB8CEBF5FB8CEBF5FB971"
+	$"BE4FB971BE4FB971BE4FBA10BD34BA10BD34BA10BD34BAA9BC15BAA9BC15BAA9"
+	$"BC15BB3ABAF8BB3ABAF8BB3ABAF8BBC1B9E5BBC1B9E5BBC1B9E5BCAAB7F5BCAA"
+	$"B7F5BCAAB7F5BD54B677BD54B677BD54B677BDF7B4F5BDF7B4F5BDF7B4F5CBB4"
+	$"B830CBB4B830CBB4B830CB00B923CB00B923CB00B923CAB6B990CAB6B990CAB6"
+	$"B990CA41BA4FCA41BA4FCA41BA4FC9E7BAF4C9E7BAF4C9E7BAF4C98ABBB2C98A"
+	$"BBB2C98ABBB2C735C0DFC735C0DFC735C0DFC634C307C634C307C634C307C53D"
+	$"C4FFC53DC4FFC53DC4FFC4CAC5DCC4CAC5DCC4CAC5DCC45CC69FC45CC69FC45C"
+	$"C69FC3F6C744C3F6C744C3F6C744C3C1C78BC3C1C78BC3C1C78BC335C827C335"
+	$"C827C335C827C23AC91EC23AC91EC23AC91E021BB66FC485B66FC485B66FC485"
+	$"C064C8E0C064C8E0C064C8E0C191C7C8C191C7C8C191C7C8C270C6E4C270C6E4"
+	$"C270C6E4C2C8C676C2C8C676C2C8C676C323C5E5C323C5E5C323C5E5C389C52E"
+	$"C389C52EC389C52EC3F9C459C3F9C459C3F9C459C4EBC26BC4EBC26BC4EBC26B"
+	$"C5EAC048C5EAC048C5EAC048C871BAB0C871BAB0C871BAB0C8D5B9EFC8D5B9EF"
+	$"C8D5B9EFC953B917C953B917C953B917BED0B69EBED0B69EBED0B69EBE54B7B8"
+	$"BE54B7B8BE54B7B8BD86B97CBD86B97CBD86B97CBC7FBB9BBC7FBB9BBC7FBB9B"
+	$"BBECBCBDBBECBCBDBBECBCBDBB4FBDE3BB4FBDE3BB4FBDE3BAACBF06BAACBF06"
+	$"BAACBF06BA03C020BA03C020BA03C020B984C0E4B984C0E4B984C0E4B901C19A"
+	$"B901C19AB901C19AB87FC243B87FC243B87FC243B800C2DCB800C2DCB800C2DC"
+	$"B786C367B786C367B786C367B714C3E1B714C3E1B714C3E10207C086C9B6C086"
+	$"C9B6C086C9B6C35FC6DDC2D0C7B3C4CBC4BBC8E5BB66C746BEF4C9A3B9C3CA7D"
+	$"B8A2CA7DB8A2CA7DB8A2BE64B5C9BE64B5C9BE64B5C9B969BFC0BC05BB86B783"
+	$"C2CEB524C4BBB524C4BBB524C4BB0206C0E1B791C0E1B791C0E1B791BEBFB736"
+	$"BF75B6DBBE09B791BD53BBD6BDAEBB20BCF8BC8CBB30BEAEBB30BEAEBB30BEAE"
+	$"BDAEBBD6BD53BC8CBE09BB20BF1AB7ECBEBFB847BF75B7910206C5DDB8FDC5DD"
+	$"B8FDC5DDB8FDC85ABA0EC82CB95EC888BABEC582BDF8C5CBBD3FC537BEB0C415"
+	$"C23DC415C23DC415C23DC526BD9DC4DCBE55C570BCE4C749BA0EC73FBA86C752"
+	$"B9960208B8B3C3A9B8B3C3A9B8B3C3A9B6EBC405B6EBC34EB6EBC4BBBBE6C627"
+	$"BBE6C627BBE6C627C02BC84ABF1AC84AC198C84AC0E1C682C0E1C682C0E1C682"
+	$"BFD0C793C0E1C793BEBFC793BBE6C627BBE6C627BBE6C627B857C460B90EC516"
+	$"B7A1C3A9020AC400BB05C400BB05C400BB05C0CCB9F4C0CCB9F4C0CCB9F4C0A4"
+	$"B9D2C0A4B9D2C0A4B9D2C0A1B99EC0A1B99EC0A1B99EC0C3B976C0C3B976C0C3"
+	$"B976C0F7B972C0F7B972C0F7B972C42BBA84C42BBA84C42BBA84C452BAA6C452"
+	$"BAA6C452BAA6C456BADAC456BADAC456BADAC434BB02C434BB02C434BB02020A"
+	$"C3FDBE93C3FDBE93C3FDBE93BE4CBC71BE4CBC71BE4CBC71BE26BC4DBE26BC4D"
+	$"BE26BC4DBE24BC19BE24BC19BE24BC19BE48BBF3BE48BBF3BE48BBF3BE7CBBF1"
+	$"BE7CBBF1BE7CBBF1C42DBE13C42DBE13C42DBE13C453BE37C453BE37C453BE37"
+	$"C455BE6BC455BE6BC455BE6BC431BE91C431BE91C431BE91020AC290C27DC290"
+	$"C27DC290C27DBC29BFFFBC29BFFFBC29BFFFBC03BFDBBC03BFDBBC03BFDBBC02"
+	$"BFA7BC02BFA7BC02BFA7BC26BF81BC26BF81BC26BF81BC5ABF80BC5ABF80BC5A"
+	$"BF80C2C2C1FDC2C2C1FDC2C2C1FDC2E7C222C2E7C222C2E7C222C2E9C256C2E9"
+	$"C256C2E9C256C2C4C27CC2C4C27CC2C4C27C020AC17EC5B0C17EC5B0C17EC5B0"
+	$"B9AAC27CB9AAC27CB9AAC27CB985C258B985C258B985C258B985C223B985C223"
+	$"B985C223B9A9C1FEB9A9C1FEB9A9C1FEB9DEC1FEB9DEC1FEB9DEC1FEC1B1C532"
+	$"C1B1C532C1B1C532C1D7C556C1D7C556C1D7C556C1D7C58BC1D7C58BC1D7C58B"
+	$"C1B2C5B0C1B2C5B0C1B2C5B0020AC1E3BED9C1E3BED9C1E3BED9BF0ABDC8BF0A"
+	$"BDC8BF0ABDC8BEF1BDB0BEF1BDB0BEF1BDB0BEEFBD8DBEEFBD8DBEEFBD8DBF07"
+	$"BD74BF07BD74BF07BD74BF2ABD72BF2ABD72BF2ABD72C203BE84C203BE84C203"
+	$"BE84C21CBE9BC21CBE9BC21CBE9BC21DBEBEC21DBEBEC21DBEBEC206BED8C206"
+	$"BED8C206BED8020AC075C2C3C075C2C3C075C2C3BCE7C156BCE7C156BCE7C156"
+	$"BCCEC13EBCCEC13EBCCEC13EBCCDC11BBCCDC11BBCCDC11BBCE6C102BCE6C102"
+	$"BCE6C102BD08C102BD08C102BD08C102C097C26EC097C26EC097C26EC0B0C286"
+	$"C0B0C286C0B0C286C0B1C2A9C0B1C2A9C0B1C2A9C098C2C2C098C2C2C098C2C2"
+	$"020ABE4FC59ABE4FC59ABE4FC59ABB77C42DBB77C42DBB77C42DBB60C413BB60"
+	$"C413BB60C413BB63C3F0BB63C3F0BB63C3F0BB7DC3D9BB7DC3D9BB7DC3D9BBA0"
+	$"C3DCBBA0C3DCBBA0C3DCBE78C548BE78C548BE78C548BE8FC563BE8FC563BE8F"
+	$"C563BE8DC585BE8DC585BE8DC585BE72C59CBE72C59CBE72C59C0207C24EB8FD"
+	$"C24EB8FDC24EB8FDC3D1B963C3D1B963C3D1B963C526B847C582B8FDC4CBB791"
+	$"C3BAB8DAC3BAB8DAC3BAB8DAC3BAB791C3BAB791C3BAB791C304B8A2C304B8A2"
+	$"C304B8A2C24EB791C2F0B73FC198B7EC070A000100000A01020102000A020103"
+	$"000A0303040506000A04040708090A000A04030B0C0D000A05010E00"
+};

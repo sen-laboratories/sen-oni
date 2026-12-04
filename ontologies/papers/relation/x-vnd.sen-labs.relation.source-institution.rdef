@@ -11,6 +11,7 @@ resource(4, "SEN:REL:CONFIG") message(233) {
 	"SEN:relation" = message('SCrd') {
 		"SEN:REL:Label" = "produced at"
 	},
+	"SEN:sourceTypes" = "entity/x-vnd.sen-labs.entity.reference",
 	"SEN:sourceTypes" = "document/scientific-paper",
 	"SEN:sourceTypes" = "application/pdf",
 	"SEN:sourceTypes" = "application/epub+zip",

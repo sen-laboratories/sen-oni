@@ -19,3 +19,13 @@ the gradients of the bounding box ones in the units of the drawing; needs `shape
 65 shapes, 9 KB. One drawing for all sizes: from 32 px it reads well, at 16 px it is the building without the network.
 
 The drawing is by Gregor B. Rosenauer, made with Google Gemini (Neon) as co-author.
+
+## Reference (`reference.svg`)
+
+`reference.svg` is `Menu.svg` of Haiku (MIT license), from [hvif-store.art](https://hvif-store.art): a page of parchment, the icon of the entity type Reference (a scholarly work). Its gradients
+were moved into `<defs>` for `svg-prepare.py`, the drawing is unchanged:
+
+    python3 sento/tools/svg-prepare.py reference-defs.svg /tmp/reference-flat.svg
+    python3 sento/tools/svg2hvif.py /tmp/reference-flat.svg --rdef | grep '^\s*\$"' > ../../schema/icons/x-vnd.sen-labs.entity.reference.hex
+
+7 shapes, 2 gradients, 2.2 KB; checked with Haiku's renderer at 16, 32 and 64 px.
