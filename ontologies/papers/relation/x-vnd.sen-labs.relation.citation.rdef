@@ -5,7 +5,7 @@
 resource(0, "META:TYPE") "relation/x-vnd.sen-labs.relation.citation";
 resource(1, "META:L:DESC") #'MLDC' "a work cites another one (CiTO cites); the citation can say where in the cited work (page, section) and why.";
 resource(2, "META:S:DESC") #'MSDC' "Citation";
-resource(3, "META:PREF_APP") #'MSIG' "application/x-vnd.sen-plugin.sen-labs.reference-navigator";
+resource(3, "META:PREF_APP") #'MSIG' "application/x-vnd.sen-plugin.sen-labs.paperboy";
 resource(4, "META:ATTR_INFO") message(233) {
 	"attr:name" = "SEN:REL:year",
 	"attr:name" = "SEN:REL:Intent",

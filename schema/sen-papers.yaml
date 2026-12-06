@@ -186,7 +186,7 @@ classes:
     slots: [rel_year, rel_intent, rel_influential, rel_marker, page_start, page_end, section]
     annotations:
       mime: relation/x-vnd.sen-labs.relation.citation
-      app: application/x-vnd.sen-plugin.sen-labs.reference-navigator
+      app: application/x-vnd.sen-plugin.sen-labs.paperboy
       label: cites
       inverse_label: cited by
       lazy: true
