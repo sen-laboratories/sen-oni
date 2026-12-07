@@ -4,7 +4,7 @@
 
 resource(0, "META:TYPE") "relation/x-vnd.sen-labs.relation.event.series";
 resource(1, "META:L:DESC") #'MLDC' "the instance of a repeating event just before or after this one, worked out from its recurrence rule (with the exceptions and moved instances of the file). The instances are places in the same calendar file, as the pages of a document are; each has its title, start and end";
-resource(2, "META:S:DESC") #'MSDC' "Series";
+resource(2, "META:S:DESC") #'MSDC' "Event Series";
 resource(3, "META:PREF_APP") #'MSIG' "application/x-vnd.sen-plugin.sen-labs.calendar-extractor";
 resource(4, "META:ATTR_INFO") message(233) {
 	"attr:name" = "dc:title",

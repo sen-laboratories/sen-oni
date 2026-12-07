@@ -20,12 +20,21 @@ the gradients of the bounding box ones in the units of the drawing; needs `shape
 
 The drawing is by Gregor B. Rosenauer, made with Google Gemini (Neon) as co-author.
 
-## Reference (`reference.svg`)
+## Reference, Citation, Publication, Affiliation
 
-`reference.svg` is `Menu.svg` of Haiku (MIT license), from [hvif-store.art](https://hvif-store.art): a page of parchment, the icon of the entity type Reference (a scholarly work). Its gradients
-were moved into `<defs>` for `svg-prepare.py`, the drawing is unchanged:
+`reference.svg` (a catalogue card with the nodes of a graph, the entity type Reference), `citation.svg` (two papers, an arrow from one to the other and quotation marks, the relation
+Citation), `publication.svg` (a card and the paper that publishes it, the relation Publication) and `affiliation.svg` (a person and the building of an institution, the relation
+Affiliation) are one set in one style, the owner's drawings (also in `sensei/plugins/paperboy/images`). They have polygons, lines, strokes and gradients of the bounding box, so
+`sento/tools/svg-prepare.py` (needs `shapely`) makes each one that `svg2hvif.py` reads:
 
-    python3 sento/tools/svg-prepare.py reference-defs.svg /tmp/reference-flat.svg
+    python3 sento/tools/svg-prepare.py reference.svg /tmp/reference-flat.svg
     python3 sento/tools/svg2hvif.py /tmp/reference-flat.svg --rdef | grep '^\s*\$"' > ../../schema/icons/x-vnd.sen-labs.entity.reference.hex
 
-7 shapes, 2 gradients, 2.2 KB; checked with Haiku's renderer at 16, 32 and 64 px.
+| drawing | file in `schema/icons` | size |
+| --- | --- | --- |
+| `reference.svg` | `x-vnd.sen-labs.entity.reference.hex` | 4.7 KB |
+| `citation.svg` | `x-vnd.sen-labs.relation.citation.hex` | 7.2 KB |
+| `publication.svg` | `x-vnd.sen-labs.relation.example-of-work.hex` | 5.5 KB |
+| `affiliation.svg` | `x-vnd.sen-labs.relation.person.affiliation.hex` | 7.8 KB |
+
+Checked with Haiku's renderer at 16, 32, 64 and 128 px.

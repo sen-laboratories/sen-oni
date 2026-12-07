@@ -32,8 +32,8 @@ resource(3, "META:ATTR_INFO") message(233) {
 	"attr:public_name" = "Publisher",
 	"attr:public_name" = "Language",
 	"attr:public_name" = "Kind of Work",
-	"attr:public_name" = "URL",
-	"attr:public_name" = "PDF URL",
+	"attr:public_name" = "Source",
+	"attr:public_name" = "Full text",
 	"attr:type" = 'CSTR',
 	"attr:type" = 'CSTR',
 	"attr:type" = 'CSTR',
@@ -172,7 +172,7 @@ resource(3, "META:ATTR_INFO") message(233) {
 	"SEN:description" = "",
 	"SEN:description" = "",
 	"SEN:description" = "The kind of work (article, preprint, book-chapter, ...).",
-	"SEN:description" = "Landing page of the best open access copy, else the page of the DOI.",
+	"SEN:description" = "The page about the paper (abstract and other data), that of its DOI where it has one.",
 	"SEN:description" = "Direct link to the PDF of the best open access copy.",
 	"type" = "document/scientific-paper"
 };

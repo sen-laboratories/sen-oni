@@ -617,7 +617,7 @@ classes:
     annotations:
       mime: relation/x-vnd.sen-labs.relation.person.affiliation
       app: application/x-vnd.sen-plugin.sen-labs.personal-relation-navigator
-      icon: x-vnd.sen-labs.entity.institution
+      icon: x-vnd.sen-labs.relation.person.affiliation
       group: Organizations
       # stored at the person only, as Employment is
       bidir: false

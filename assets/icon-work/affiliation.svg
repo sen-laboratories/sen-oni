@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    
+    <linearGradient id="affRoofL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7c89c" />
+      <stop offset="100%" stop-color="#d6815c" />
+    </linearGradient>
+    <linearGradient id="affRoofR" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e3966e" />
+      <stop offset="100%" stop-color="#964334" />
+    </linearGradient>
+    <linearGradient id="affWallL" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fffcf7" />
+      <stop offset="100%" stop-color="#ebd2ab" />
+    </linearGradient>
+    <linearGradient id="affWallM" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e6c89c" />
+      <stop offset="100%" stop-color="#bfa07a" />
+    </linearGradient>
+    <linearGradient id="affWallD" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#bd9e7b" />
+      <stop offset="100%" stop-color="#91755c" />
+    </linearGradient>
+
+    
+    <linearGradient id="affBodyTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4ba3b5" />
+      <stop offset="100%" stop-color="#2b7a8c" />
+    </linearGradient>
+    <linearGradient id="affBodyL" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2b7a8c" />
+      <stop offset="100%" stop-color="#174957" />
+    </linearGradient>
+    <linearGradient id="affBodyR" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e5c6b" />
+      <stop offset="100%" stop-color="#10333d" />
+    </linearGradient>
+    <radialGradient id="affHead" cx="35%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#fffdf9" />
+      <stop offset="60%" stop-color="#eadbc2" />
+      <stop offset="100%" stop-color="#bfa88a" />
+    </radialGradient>
+
+    
+    <linearGradient id="affTerra" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ee9266" />
+      <stop offset="100%" stop-color="#b84a27" />
+    </linearGradient>
+    <radialGradient id="affNode" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#9ffaf0" />
+      <stop offset="100%" stop-color="#1db5ae" />
+    </radialGradient>
+  </defs>
+
+  
+  
+  <path d="M11.5,51.5 L17.5,55.0 L24.5,56.8 C27.8,57.5 30.8,56.2 31.2,54.4 C31.6,52.6 29.2,51.2 26.2,51.0 L22.5,51.5 Z" fill="#0b242c" opacity="0.18" />
+  
+  <polygon points="29,36 43,44 48.5,45.5 62,37.8 59,32.5 54,30" fill="#0b242c" opacity="0.16" />
+
+  
+  
+  
+  
+  <polygon points="29,34 43,42 57,34 43,26" fill="url(#affWallL)" stroke="#133a47" stroke-width="0.85" stroke-linejoin="round" />
+  <polygon points="29,34 43,42 43,44 29,36" fill="url(#affWallM)" stroke="#133a47" stroke-width="0.8" stroke-linejoin="round" />
+  <polygon points="43,42 57,34 57,36 43,44" fill="url(#affWallD)" stroke="#133a47" stroke-width="0.8" stroke-linejoin="round" />
+
+  
+  <polygon points="32,21 44,28 44,39.5 32,32.5" fill="url(#affWallL)" stroke="#133a47" stroke-width="0.85" stroke-linejoin="round" />
+  <polygon points="44,28 54,22.2 54,33.7 44,39.5" fill="url(#affWallM)" stroke="#133a47" stroke-width="0.85" stroke-linejoin="round" />
+
+  
+  <polygon points="34.2,24 41.8,28.4 41.8,37.8 34.2,33.4" fill="#174957" />
+  <line x1="36.2" y1="25.5" x2="36.2" y2="34.4" stroke="#fff8e8" stroke-width="1.35" stroke-linecap="round" />
+  <line x1="39.8" y1="27.6" x2="39.8" y2="36.5" stroke="#fff8e8" stroke-width="1.35" stroke-linecap="round" />
+
+  
+  <polygon points="46.4,29.4 48.8,28.0 48.8,34.4 46.4,35.8" fill="#174957" />
+  <polygon points="50.4,27.1 52.6,25.8 52.6,32.2 50.4,33.5" fill="#174957" />
+
+  
+  <polygon points="31,20.5 38,17.2 48.2,11.3 41.2,14.6" fill="url(#affRoofL)" stroke="#133a47" stroke-width="0.85" stroke-linejoin="round" />
+  <polygon points="38,17.2 48.2,11.3 55.2,22.2 45,28.1" fill="url(#affRoofR)" stroke="#133a47" stroke-width="0.85" stroke-linejoin="round" />
+  <polygon points="31,20.5 38,17.2 45,28.1" fill="url(#affWallL)" stroke="#133a47" stroke-width="0.85" stroke-linejoin="round" />
+
+  
+  
+  
+  
+  <polygon points="11.5,43.5 17.5,47 17.5,55 11.5,51.5" fill="url(#affBodyL)" stroke="#133a47" stroke-width="0.9" stroke-linejoin="round" />
+  <polygon points="17.5,47 22.5,44.1 22.5,52.1 17.5,55" fill="url(#affBodyR)" stroke="#133a47" stroke-width="0.9" stroke-linejoin="round" />
+
+  
+  <polygon points="9,33.5 17.5,38.4 17.5,47 9,42.1" fill="url(#affBodyL)" stroke="#133a47" stroke-width="0.95" stroke-linejoin="round" />
+  <polygon points="17.5,38.4 25,34.1 25,42.7 17.5,47" fill="url(#affBodyR)" stroke="#133a47" stroke-width="0.95" stroke-linejoin="round" />
+  <polygon points="9,33.5 16.5,29.2 25,34.1 17.5,38.4" fill="url(#affBodyTop)" stroke="#133a47" stroke-width="0.95" stroke-linejoin="round" />
+
+  
+  <circle cx="17.0" cy="28.6" r="4.8" fill="url(#affHead)" stroke="#133a47" stroke-width="0.95" />
+
+  
+  
+  
+  <path d="M20.8,25.0 Q26.8,13.5 33.2,15.7" fill="none" stroke="#133a47" stroke-width="3.0" stroke-linecap="round" />
+  <path d="M20.8,25.0 Q26.8,13.5 33.2,15.7" fill="none" stroke="url(#affTerra)" stroke-width="1.6" stroke-linecap="round" />
+  <polygon points="36.1,16.6 33.0,13.3 31.6,17.5" fill="url(#affTerra)" stroke="#133a47" stroke-width="0.8" stroke-linejoin="round" />
+
+  
+  <circle cx="20.8" cy="25.0" r="1.8" fill="url(#affNode)" stroke="#133a47" stroke-width="0.7" />
+  <circle cx="38.0" cy="17.2" r="1.9" fill="url(#affNode)" stroke="#133a47" stroke-width="0.7" />
+</svg>

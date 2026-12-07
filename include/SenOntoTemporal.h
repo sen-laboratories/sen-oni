@@ -191,7 +191,7 @@ inline constexpr char kEventAttendee[] = "relation/x-vnd.sen-labs.relation.event
 inline constexpr char kEventDescription[] = "relation/x-vnd.sen-labs.relation.event.description";
 /** Takes place at: the place where the event takes place, as the calendar file says (its location text, with the coordinates if it has them); seen from the place, it hosts the event */
 inline constexpr char kEventLocation[] = "relation/x-vnd.sen-labs.relation.event.location";
-/** Series: the instance of a repeating event just before or after this one, worked out from its recurrence rule (with the exceptions and moved instances of the file). The instances are places in the same calendar file, as the pages of a document are; each has its title, start and end */
+/** Event Series: the instance of a repeating event just before or after this one, worked out from its recurrence rule (with the exceptions and moved instances of the file). The instances are places in the same calendar file, as the pages of a document are; each has its title, start and end */
 inline constexpr char kEventSeries[] = "relation/x-vnd.sen-labs.relation.event.series";
 }	// namespace mime
 

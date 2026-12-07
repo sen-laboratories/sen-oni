@@ -81,13 +81,13 @@ slots:
     slot_uri: dcterms:isPartOf
     annotations: {attribute: "dcterms:isPartOf", width: 140}
   url:
-    description: Landing page of the best open access copy, else the page of the DOI.
-    title: URL
+    description: The page about the paper (abstract and other data), that of its DOI where it has one.
+    title: Source
     slot_uri: schema:url
     annotations: {attribute: "schema:url", viewable: false, width: 160}
   content_url:
     description: Direct link to the PDF of the best open access copy.
-    title: PDF URL
+    title: Full text
     slot_uri: schema:contentUrl
     annotations: {attribute: "schema:contentUrl", viewable: false, width: 160}
   oa_status:
@@ -171,7 +171,7 @@ classes:
     class_uri: fabio:Work
     slots: [title, creator, date, identifier, arxiv_id, openalex_id, venue, kind, publisher, language, citation_count, oa_status, subject, abstract_text, url, content_url, bibliographic_citation]
     slot_usage: {plural: {ifabsent: "string(References)"}}
-    # (the icon is Menu.svg of Haiku, MIT license, from hvif-store.art: see assets/icon-work/README.md)
+    # (the drawings of the icons of Reference, Citation and Publication: assets/icon-work, see its README)
     annotations: {mime: entity/x-vnd.sen-labs.entity.reference, icon: x-vnd.sen-labs.entity.reference}
 
   Citation:
@@ -187,6 +187,7 @@ classes:
     annotations:
       mime: relation/x-vnd.sen-labs.relation.citation
       app: application/x-vnd.sen-plugin.sen-labs.paperboy
+      icon: x-vnd.sen-labs.relation.citation
       label: cites
       inverse_label: cited by
       lazy: true
@@ -203,6 +204,7 @@ classes:
     annotations:
       mime: relation/x-vnd.sen-labs.relation.example-of-work
       app: application/x-vnd.sen-plugin.sen-labs.reference-navigator
+      icon: x-vnd.sen-labs.relation.example-of-work
       label: publication of
       inverse_label: published as
       source_types: document/scientific-paper,application/pdf,application/epub+zip,text/html

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="pubRef" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7f0e2" />
+      <stop offset="100%" stop-color="#dfd0b6" />
+    </linearGradient>
+    <linearGradient id="pubPage" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="65%" stop-color="#f7f2e8" />
+      <stop offset="100%" stop-color="#e6dac6" />
+    </linearGradient>
+    <linearGradient id="pubFold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e8dcc8" />
+      <stop offset="100%" stop-color="#c2b094" />
+    </linearGradient>
+    <linearGradient id="pubTerra" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ee9266" />
+      <stop offset="100%" stop-color="#b84a27" />
+    </linearGradient>
+    <linearGradient id="pubTeal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2b7a8c" />
+      <stop offset="100%" stop-color="#174957" />
+    </linearGradient>
+    <radialGradient id="pubNode" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#9ffaf0" />
+      <stop offset="100%" stop-color="#1db5ae" />
+    </radialGradient>
+  </defs>
+
+  
+  <polygon points="24,52 52,59 58,54 30,47" fill="#0b242c" opacity="0.20" />
+
+  
+  <polygon points="8,12 8.8,8.5 19,10.5 20.2,14.4" fill="url(#pubTerra)" stroke="#133a47" stroke-width="0.85" stroke-linejoin="round" />
+  <polygon points="8,12 31,16.5 28.4,30 5.4,25.5" fill="url(#pubRef)" stroke="#133a47" stroke-width="0.95" stroke-linejoin="round" />
+  <g stroke="#657f88" stroke-width="1.0" stroke-linecap="round">
+    <line x1="10.2" y1="16.8" x2="26.5" y2="20.0" />
+    <line x1="9.4" y1="21.0" x2="22.5" y2="23.6" />
+  </g>
+
+  
+  
+  <polygon points="31.5,19.5 51.5,23.8 57.5,31.2 52,57.5 26,52" fill="#d4c2a5" stroke="#133a47" stroke-width="0.85" stroke-linejoin="round" />
+  
+  <polygon points="28,17 48,21.3 54,28.7 48.5,55 22.5,49.5" fill="url(#pubPage)" stroke="#133a47" stroke-width="1.05" stroke-linejoin="round" />
+  
+  <polygon points="48,21.3 46.8,27.2 54,28.7" fill="url(#pubFold)" stroke="#133a47" stroke-width="0.85" stroke-linejoin="round" />
+
+  
+  <polygon points="30.5,22.6 44.8,25.7 44.1,29.0 29.8,25.9" fill="url(#pubTeal)" />
+
+  
+  <g stroke="#5b7680" stroke-width="0.95" stroke-linecap="round">
+    
+    <line x1="29.0" y1="31.2" x2="36.2" y2="32.7" />
+    <line x1="28.3" y1="34.8" x2="35.5" y2="36.3" />
+    <line x1="27.6" y1="38.4" x2="34.8" y2="39.9" />
+    <line x1="26.9" y1="42.0" x2="34.1" y2="43.5" />
+    <line x1="26.2" y1="45.6" x2="33.4" y2="47.1" />
+    
+    <line x1="39.0" y1="33.3" x2="47.8" y2="35.2" />
+    <line x1="38.3" y1="36.9" x2="47.1" y2="38.8" />
+    <line x1="37.6" y1="40.5" x2="46.4" y2="42.4" />
+    <line x1="36.9" y1="44.1" x2="45.7" y2="46.0" />
+    <line x1="36.2" y1="47.7" x2="43.2" y2="49.2" />
+  </g>
+
+  
+  <path d="M13.5,28.5 C11.5,37.5 15.5,41.5 22.0,42.0" fill="none" stroke="#133a47" stroke-width="3.2" stroke-linecap="round" />
+  <path d="M13.5,28.5 C11.5,37.5 15.5,41.5 22.0,42.0" fill="none" stroke="url(#pubTerra)" stroke-width="1.7" stroke-linecap="round" />
+  <polygon points="25.8,42.2 20.2,38.4 20.4,46.0" fill="url(#pubTerra)" stroke="#133a47" stroke-width="0.85" stroke-linejoin="round" />
+
+  
+  <circle cx="14.2" cy="27.4" r="2.0" fill="url(#pubNode)" stroke="#133a47" stroke-width="0.7" />
+  <circle cx="31.0" cy="16.5" r="1.7" fill="url(#pubNode)" stroke="#133a47" stroke-width="0.65" />
+</svg>

@@ -33,7 +33,7 @@ inline constexpr char kDate[] = "dc:date";
 inline constexpr char kKind[] = "dc:type";
 /** The journal, conference or repository that the paper was published in. */
 inline constexpr char kVenue[] = "dcterms:isPartOf";
-/** Landing page of the best open access copy, else the page of the DOI. */
+/** The page about the paper (abstract and other data), that of its DOI where it has one. */
 inline constexpr char kUrl[] = "schema:url";
 /** Direct link to the PDF of the best open access copy. */
 inline constexpr char kContentUrl[] = "schema:contentUrl";
