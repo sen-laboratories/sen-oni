@@ -156,6 +156,7 @@ slots:
     slot_uri: schema:address
     annotations: {attribute: "schema:address", width: 220}
   postal_code:
+    description: The postal code of the address.
     title: Postal Code
     slot_uri: schema:postalCode
     annotations: {attribute: "schema:postalCode", width: 70}

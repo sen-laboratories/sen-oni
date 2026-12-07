@@ -75,10 +75,10 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"SEN:description" = "Offset of the first character of the selection (oa:TextPositionSelector).",
 	"SEN:description" = "Offset after the last character of the selection.",
-	"SEN:description" = "",
-	"SEN:description" = "",
+	"SEN:description" = "The first line of the place in the text.",
+	"SEN:description" = "The last line of the place in the text.",
 	"SEN:description" = "Line of the place (the attribute that Haiku's editors understand).",
-	"SEN:description" = "",
+	"SEN:description" = "The column in the line.",
 	"type" = "relation/x-vnd.sen-labs.relation.textref"
 };
 resource(5, "META:ICON") #'VICN' array {

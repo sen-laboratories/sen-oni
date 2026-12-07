@@ -16,13 +16,17 @@ namespace onto {
 namespace movies {
 
 namespace attr {
+/** The scene in the movie. */
 inline constexpr char kScene[] = "SEN:REL:scene";
+/** The first chapter of the place. */
 inline constexpr char kChapterStart[] = "SEN:REL:chapterStart";
+/** The last chapter of the place. */
 inline constexpr char kChapterEnd[] = "SEN:REL:chapterEnd";
 /** Start of the place in the movie, in seconds. */
 inline constexpr char kTimeStart[] = "schema:startOffset";
 /** End of the place in the movie, in seconds. */
 inline constexpr char kTimeEnd[] = "schema:endOffset";
+/** The title of the movie. */
 inline constexpr char kTitle[] = "dc:title";
 /** The title in the original language, if it is another one. */
 inline constexpr char kOriginalTitle[] = "schema:alternateName";
@@ -36,9 +40,11 @@ inline constexpr char kDirector[] = "schema:director";
 inline constexpr char kActor[] = "schema:actor";
 /** What the movie is about. */
 inline constexpr char kDescription[] = "dc:description";
+/** The genres of the movie. */
 inline constexpr char kGenre[] = "schema:genre";
 /** The languages of the movie (the original one first), as language codes. */
 inline constexpr char kInLanguage[] = "schema:inLanguage";
+/** The countries where the movie was made. */
 inline constexpr char kCountryOfOrigin[] = "schema:countryOfOrigin";
 /** The page of the poster (the thumbnail is the poster itself). */
 inline constexpr char kImage[] = "schema:image";

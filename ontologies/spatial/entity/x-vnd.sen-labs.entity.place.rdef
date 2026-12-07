@@ -279,7 +279,7 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"SEN:description" = "The east edge of the bounding box in degrees of longitude.",
 	"SEN:description" = "The simplified boundary of the place as Well-Known Text.",
 	"SEN:description" = "The postal address in one line.",
-	"SEN:description" = "",
+	"SEN:description" = "The postal code of the address.",
 	"SEN:description" = "The city, town or village.",
 	"SEN:description" = "The state or province.",
 	"SEN:description" = "The country, as its two-letter code (ISO 3166-1).",

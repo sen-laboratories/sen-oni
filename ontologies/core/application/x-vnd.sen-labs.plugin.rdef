@@ -96,11 +96,11 @@ resource(3, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"SEN:description" = "The version of the plugin (that of its application resource).",
 	"SEN:description" = "What the plugin does (extract, enrich, identify, navigate, search).",
-	"SEN:description" = "",
-	"SEN:description" = "",
-	"SEN:description" = "",
-	"SEN:description" = "",
-	"SEN:description" = "",
+	"SEN:description" = "Whether the plugin extracts relations from files.",
+	"SEN:description" = "Whether the plugin adds data to files.",
+	"SEN:description" = "Whether the plugin tells what a file is.",
+	"SEN:description" = "Whether the plugin finds and opens related places.",
+	"SEN:description" = "Whether the plugin searches.",
 	"SEN:description" = "Whether the plugin has settings for the settings window.",
 	"type" = "application/x-vnd.sen-labs.plugin"
 };

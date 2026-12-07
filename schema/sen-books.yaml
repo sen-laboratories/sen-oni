@@ -29,6 +29,7 @@ annotations:
 
 slots:
   title:
+    description: The title of the book.
     title: Title
     slot_uri: dc:title
     annotations: {attribute: "dc:title"}
@@ -38,14 +39,17 @@ slots:
     slot_uri: dc:creator
     annotations: {attribute: "dc:creator", is_list: true}
   subject:
+    description: What the book is about, as keywords.
     title: Subjects
     slot_uri: dc:subject
     annotations: {attribute: "dc:subject", is_list: true}
   language:
+    description: The languages of the text, as codes (en, de).
     title: Languages
     slot_uri: dc:language
     annotations: {attribute: "dc:language", is_list: true}
   publisher:
+    description: Who published the edition.
     title: Publisher
     slot_uri: dc:publisher
     annotations: {attribute: "dc:publisher", is_list: true}
@@ -60,14 +64,17 @@ slots:
     title: Classification
     annotations: {attribute: "SEN:classification", viewable: false, editable: false, is_list: true}
   book_format:
+    description: The kind of book (hardcover, paperback, e-book).
     title: Format
     slot_uri: schema:bookFormat
     annotations: {attribute: "schema:bookFormat", viewable: false, editable: false, is_list: true}
   isbn:
+    description: The ISBN of the edition.
     title: ISBN
     slot_uri: schema:isbn
     annotations: {attribute: "schema:isbn", is_list: true, searchable: true, width: 30}
   number_of_pages:
+    description: How many pages the book has.
     title: Pages
     slot_uri: schema:numberOfPages
     range: integer
@@ -81,6 +88,7 @@ slots:
     title: End Text
     annotations: {attribute: "SEN:REL:textEnd"}
   quote_source:
+    description: Where in the book the quote is from.
     title: Source
     slot_uri: dc:source
     annotations: {attribute: "dc:source"}

@@ -46,8 +46,15 @@ inline constexpr char kRelType[] = "SEN:relationType";
 inline constexpr char kRelReadonly[] = "SEN:REL:readonly";
 /** Label of the relation. */
 inline constexpr char kRelLabel[] = "SEN:REL:Label";
+/** What kind of relation it is, in a word or two. */
 inline constexpr char kRelKind[] = "SEN:REL:Kind";
+/** What the text is - an abstract, a summary, a synopsis, a table of contents or a README. */
+inline constexpr char kRelDescriptionKind[] = "SEN:REL:Kind";
+/** The language of the text, as a language tag (en, de). */
+inline constexpr char kRelLanguage[] = "dc:language";
+/** A note about the relation, in your own words. */
 inline constexpr char kRelDesc[] = "SEN:REL:Desc";
+/** The role in the relation, such as editor or professor. */
 inline constexpr char kRelRole[] = "SEN:REL:Role";
 /** How sure the maker of the relation is that it is right, from 0 to 1. */
 inline constexpr char kRelConfidence[] = "SEN:REL:Confidence";
@@ -73,34 +80,51 @@ inline constexpr char kAttrWidth[] = "SEN:attr:width";
 inline constexpr char kPageStart[] = "schema:pageStart";
 /** Last page of the place. */
 inline constexpr char kPageEnd[] = "schema:pageEnd";
+/** The section of the document, such as 3.2. */
 inline constexpr char kSection[] = "SEN:REL:section";
+/** The paragraph of the document. */
 inline constexpr char kParagraph[] = "SEN:REL:paragraph";
+/** The named place in the document (an anchor or link target). */
 inline constexpr char kAnchor[] = "SEN:REL:anchor";
+/** The heading of the place in the document. */
 inline constexpr char kHeading[] = "SEN:REL:heading";
 /** Offset of the first character of the selection (oa:TextPositionSelector). */
 inline constexpr char kTextStart[] = "oa:start";
 /** Offset after the last character of the selection. */
 inline constexpr char kTextEnd[] = "oa:end";
+/** The first line of the place in the text. */
 inline constexpr char kLineStart[] = "SEN:REL:lineStart";
+/** The last line of the place in the text. */
 inline constexpr char kLineEnd[] = "SEN:REL:lineEnd";
 /** Line of the place (the attribute that Haiku's editors understand). */
 inline constexpr char kLine[] = "be:line";
+/** The column in the line. */
 inline constexpr char kColumn[] = "be:column";
 /** The version of the plugin (that of its application resource). */
 inline constexpr char kPluginVersion[] = "SEN:plugin:version";
 /** What the plugin does (extract, enrich, identify, navigate, search). */
 inline constexpr char kPluginFeatures[] = "SEN:plugin:features";
+/** Whether the plugin extracts relations from files. */
 inline constexpr char kPluginExtract[] = "SEN:plugin:extract";
+/** Whether the plugin adds data to files. */
 inline constexpr char kPluginEnrich[] = "SEN:plugin:enrich";
+/** Whether the plugin tells what a file is. */
 inline constexpr char kPluginIdentify[] = "SEN:plugin:identify";
+/** Whether the plugin finds and opens related places. */
 inline constexpr char kPluginNavigate[] = "SEN:plugin:navigate";
+/** Whether the plugin searches. */
 inline constexpr char kPluginSearch[] = "SEN:plugin:search";
 /** Whether the plugin has settings for the settings window. */
 inline constexpr char kPluginHasSettings[] = "SEN:plugin:hasSettings";
+/** Where the schema of the ontology is published. */
 inline constexpr char kOntoSchemaUrl[] = "SEN:onto:schema_url";
+/** Who wrote the ontology. */
 inline constexpr char kOntoAuthor[] = "SEN:onto:author";
+/** The version of the ontology. */
 inline constexpr char kOntoVersion[] = "SEN:onto:version";
+/** What the ontology describes. */
 inline constexpr char kOntoDescription[] = "SEN:onto:description";
+/** Whether the ontology is considered stable. */
 inline constexpr char kOntoStable[] = "SEN:onto:stable";
 }	// namespace attr
 
@@ -143,6 +167,15 @@ struct Value {
 	const char* text;
 	const char* wikidata;
 };
+/** What a text is of what it describes (the property Kind of the relation Description). */
+inline constexpr Value kDescriptionKind[] = {
+	{"abstract", "abstract"},
+	{"summary", ""},
+	{"table of contents", "tableOfContents"},
+	{"synopsis", ""},
+	{"readme", ""},
+};
+inline constexpr unsigned kDescriptionKindCount = sizeof(kDescriptionKind) / sizeof(kDescriptionKind[0]);
 /** The kinds of a dependency (the property Kind of the relation). They are those of the relations between Haiku packages (.PackageInfo: provides, requires, supplements, conflicts, freshens, replaces), and uses, which they do not have. */
 inline constexpr Value kDependencyKind[] = {
 	{"provides", ""},
@@ -187,6 +220,8 @@ inline constexpr char kAssociation[] = "relation/x-vnd.sen-labs.relation.associa
 inline constexpr char kContribution[] = "relation/x-vnd.sen-labs.relation.contribution";
 /** Generic Reference: generic reference to another entity. */
 inline constexpr char kReference[] = "relation/x-vnd.sen-labs.relation.reference";
+/** Description: a text (an abstract, a summary, a synopsis, a README) describes a thing; the kind says what the text is of it, the language that of the text. */
+inline constexpr char kDescription[] = "relation/x-vnd.sen-labs.relation.description";
 /** Composition: relates a whole to its parts (a document and its sections, a calendar and its events). The relation has a nominal name; what a particular relation says is its label (contains, contained in). */
 inline constexpr char kContains[] = "relation/x-vnd.sen-labs.relation.contains";
 /** Document Reference: structural reference to a document outline element. */

@@ -1,0 +1,62 @@
+// Generated from schema/sen-core.yaml by oni_gen.py: do not edit.
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
+
+resource(0, "META:TYPE") "relation/x-vnd.sen-labs.relation.description";
+resource(1, "META:L:DESC") #'MLDC' "a text (an abstract, a summary, a synopsis, a README) describes a thing; the kind says what the text is of it, the language that of the text.";
+resource(2, "META:S:DESC") #'MSDC' "Description";
+resource(3, "META:PREF_APP") #'MSIG' "application/x-vnd.sen-plugin.sen-labs.reference-navigator";
+resource(4, "META:ATTR_INFO") message(233) {
+	"attr:name" = "SEN:REL:Kind",
+	"attr:name" = "dc:language",
+	"attr:public_name" = "Kind",
+	"attr:public_name" = "Language",
+	"attr:type" = 'CSTR',
+	"attr:type" = 'CSTR',
+	"attr:viewable" = true,
+	"attr:viewable" = true,
+	"attr:editable" = true,
+	"attr:editable" = true,
+	"SEN:searchable" = false,
+	"SEN:searchable" = false,
+	"SEN:is_list" = false,
+	"SEN:is_list" = true,
+	"SEN:list_separator" = "",
+	"SEN:list_separator" = ",",
+	"attr:width" = 100,
+	"attr:width" = 80,
+	"attr:alignment" = 0,
+	"attr:alignment" = 0,
+	"attr:display_as" = "",
+	"attr:display_as" = "",
+	"SEN:description" = "What the text is - an abstract, a summary, a synopsis, a table of contents or a README.",
+	"SEN:description" = "The language of the text, as a language tag (en, de).",
+	"type" = "relation/x-vnd.sen-labs.relation.description"
+};
+resource(5, "SEN:ATTR:VALUES") message(233) {
+	"SEN:REL:Kind" = message('SAvl') {
+		"text" = "abstract",
+		"text" = "summary",
+		"text" = "table of contents",
+		"text" = "synopsis",
+		"text" = "readme",
+		"meaning" = "abstract",
+		"meaning" = "",
+		"meaning" = "tableOfContents",
+		"meaning" = "",
+		"meaning" = "",
+		"allow_custom" = true,
+		"allow_multiple" = false
+	}
+};
+resource(6, "SEN:REL:CONFIG") message(233) {
+	"SEN:relation" = message('SCrd') {
+		"SEN:REL:Label" = "describes"
+	},
+	"SEN:sourceTypes" = "text/markdown",
+	"SEN:sourceTypes" = "text/plain",
+	"SEN:sourceTypes" = "text/html",
+	"SEN:inverse" = message('SCrd') {
+		"SEN:REL:Label" = "described by"
+	}
+};

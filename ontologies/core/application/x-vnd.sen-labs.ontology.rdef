@@ -62,11 +62,11 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
-	"SEN:description" = "",
-	"SEN:description" = "",
-	"SEN:description" = "",
-	"SEN:description" = "",
-	"SEN:description" = "",
+	"SEN:description" = "The version of the ontology.",
+	"SEN:description" = "What the ontology describes.",
+	"SEN:description" = "Who wrote the ontology.",
+	"SEN:description" = "Where the schema of the ontology is published.",
+	"SEN:description" = "Whether the ontology is considered stable.",
 	"type" = "application/x-vnd.sen-labs.ontology"
 };
 resource(5, "META:ICON") #'VICN' array {

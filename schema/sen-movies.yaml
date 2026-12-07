@@ -26,13 +26,16 @@ annotations:
 
 slots:
   scene:
+    description: The scene in the movie.
     title: Scene
     annotations: {attribute: "SEN:REL:scene"}
   chapter_start:
+    description: The first chapter of the place.
     title: Chapter Start
     range: integer
     annotations: {attribute: "SEN:REL:chapterStart", width: 30}
   chapter_end:
+    description: The last chapter of the place.
     title: Chapter End
     range: integer
     annotations: {attribute: "SEN:REL:chapterEnd", width: 30}
@@ -52,6 +55,7 @@ slots:
   # ---- what a movie has (schema.org Movie; the people who made it are people with a Contribution to it; director and actor are only the names, for when the
   # settings say that entities are not made as files)
   title:
+    description: The title of the movie.
     title: Title
     slot_uri: dc:title
     annotations: {attribute: "dc:title"}
@@ -87,6 +91,7 @@ slots:
     slot_uri: dc:description
     annotations: {attribute: "dc:description", width: 200}
   genre:
+    description: The genres of the movie.
     title: Genres
     slot_uri: schema:genre
     annotations: {attribute: "schema:genre", is_list: true}
@@ -96,6 +101,7 @@ slots:
     slot_uri: schema:inLanguage
     annotations: {attribute: "schema:inLanguage", is_list: true, viewable: false}
   country_of_origin:
+    description: The countries where the movie was made.
     title: Countries
     slot_uri: schema:countryOfOrigin
     annotations: {attribute: "schema:countryOfOrigin", is_list: true, viewable: false}

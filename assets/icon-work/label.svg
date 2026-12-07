@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    
+    <linearGradient id="lblFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffcf7" />
+      <stop offset="65%" stop-color="#f3ead8" />
+      <stop offset="100%" stop-color="#dfd0b6" />
+    </linearGradient>
+    <linearGradient id="lblSideL" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d4be9e" />
+      <stop offset="100%" stop-color="#b89f7d" />
+    </linearGradient>
+    <linearGradient id="lblSideR" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b59b7a" />
+      <stop offset="100%" stop-color="#8f785c" />
+    </linearGradient>
+
+    
+    <linearGradient id="lblTeal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2e7b8c" />
+      <stop offset="100%" stop-color="#194a59" />
+    </linearGradient>
+    <linearGradient id="lblTerra" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ee9266" />
+      <stop offset="100%" stop-color="#b84a27" />
+    </linearGradient>
+
+    
+    <radialGradient id="lblNode" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#b8fcf5" />
+      <stop offset="60%" stop-color="#4de8d9" />
+      <stop offset="100%" stop-color="#1ba39a" />
+    </radialGradient>
+  </defs>
+
+  
+  <polygon points="15.5,22.8 29.0,22.5 55.5,35.0 41.5,49.0 15.5,36.7 11.0,28.0" fill="#0b242c" opacity="0.16" />
+
+  
+  <polygon points="8.5,22.5 13.0,31.2 39.0,43.5 39.0,47.0 13.0,34.7 8.5,26.0" fill="url(#lblSideL)" stroke="#133a47" stroke-width="0.9" stroke-linejoin="round" />
+  <polygon points="39.0,43.5 53.0,29.5 53.0,33.0 39.0,47.0" fill="url(#lblSideR)" stroke="#133a47" stroke-width="0.9" stroke-linejoin="round" />
+
+  
+  <polygon points="13.5,17.5 27.0,17.2 53.0,29.5 39.0,43.5 13.0,31.2 8.5,22.5" fill="url(#lblFace)" stroke="#133a47" stroke-width="0.95" stroke-linejoin="round" />
+
+  
+  <polygon points="47.2,26.8 53.0,29.5 39.0,43.5 33.2,40.8" fill="url(#lblTeal)" stroke="#133a47" stroke-width="0.85" stroke-linejoin="round" />
+
+  
+  <g stroke="#69828c" stroke-width="1.2" stroke-linecap="round">
+    <line x1="25.0" y1="23.8" x2="40.5" y2="31.1" />
+    <line x1="21.5" y1="27.3" x2="34.0" y2="33.2" />
+  </g>
+
+  
+  <ellipse cx="17.2" cy="23.2" rx="4.0" ry="2.9" fill="url(#lblTerra)" stroke="#133a47" stroke-width="0.75" />
+  <ellipse cx="17.2" cy="23.2" rx="1.9" ry="1.35" fill="#174957" />
+
+  
+  <circle cx="13.6" cy="20.9" r="2.1" fill="url(#lblNode)" stroke="#133a47" stroke-width="0.7" />
+</svg>

@@ -54,6 +54,7 @@ inline constexpr char kBoxEast[] = "SEN:boxEast";
 inline constexpr char kGeometry[] = "geo:asWKT";
 /** The postal address in one line. */
 inline constexpr char kAddress[] = "schema:address";
+/** The postal code of the address. */
 inline constexpr char kPostalCode[] = "schema:postalCode";
 /** The city, town or village. */
 inline constexpr char kLocality[] = "schema:addressLocality";

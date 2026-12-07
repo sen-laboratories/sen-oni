@@ -187,8 +187,6 @@ inline constexpr char kTemporalEquals[] = "relation/x-vnd.sen-labs.relation.temp
 inline constexpr char kCalendarEvents[] = "relation/x-vnd.sen-labs.relation.calendar.events";
 /** Attendee: a person who is invited to the event or organizes it, as the calendar file says; the role is the Role of the relation (organizer, required, optional, chair, resource) and the answer to the invitation its Response (accepted, declined, tentative, needs action, delegated). Seen from the person, the person attends the event */
 inline constexpr char kEventAttendee[] = "relation/x-vnd.sen-labs.relation.event.attendee";
-/** Description: the Markdown file that holds the description of the event, beside it with the same name (made when the event is enriched); seen from the file, it describes the event */
-inline constexpr char kEventDescription[] = "relation/x-vnd.sen-labs.relation.event.description";
 /** Takes place at: the place where the event takes place, as the calendar file says (its location text, with the coordinates if it has them); seen from the place, it hosts the event */
 inline constexpr char kEventLocation[] = "relation/x-vnd.sen-labs.relation.event.location";
 /** Event Series: the instance of a repeating event just before or after this one, worked out from its recurrence rule (with the exceptions and moved instances of the file). The instances are places in the same calendar file, as the pages of a document are; each has its title, start and end */

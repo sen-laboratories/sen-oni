@@ -29,7 +29,7 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:alignment" = 0,
 	"attr:display_as" = "",
 	"attr:display_as" = "",
-	"SEN:description" = "",
+	"SEN:description" = "The role in the relation, such as editor or professor.",
 	"SEN:description" = "The answer to the invitation (accepted, declined, tentative...).",
 	"type" = "relation/x-vnd.sen-labs.relation.event.attendee"
 };

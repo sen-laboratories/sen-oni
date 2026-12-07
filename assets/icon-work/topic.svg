@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    
+    <linearGradient id="topBezel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffcf7" />
+      <stop offset="60%" stop-color="#f2e6d2" />
+      <stop offset="100%" stop-color="#d9c4a3" />
+    </linearGradient>
+    <linearGradient id="topRim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d4be9e" />
+      <stop offset="55%" stop-color="#b89f7d" />
+      <stop offset="100%" stop-color="#8f785c" />
+    </linearGradient>
+
+    
+    <linearGradient id="topDial" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2b6b7a" />
+      <stop offset="100%" stop-color="#17424f" />
+    </linearGradient>
+
+    
+    <linearGradient id="topNorth" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ee9266" />
+      <stop offset="100%" stop-color="#b84a27" />
+    </linearGradient>
+    <linearGradient id="topSouth" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffcf7" />
+      <stop offset="100%" stop-color="#dfd0b6" />
+    </linearGradient>
+
+    
+    <radialGradient id="topNode" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#b8fcf5" />
+      <stop offset="60%" stop-color="#4de8d9" />
+      <stop offset="100%" stop-color="#1ba39a" />
+    </radialGradient>
+  </defs>
+
+  
+  <ellipse cx="33.5" cy="38.2" rx="23.5" ry="14.5" fill="#0b242c" opacity="0.16" />
+
+  
+  <path d="M 8,30 L 8,35 A 23,14.5 0 0,0 54,35 L 54,30 Z" fill="url(#topRim)" stroke="#133a47" stroke-width="0.95" stroke-linejoin="round" />
+
+  
+  <ellipse cx="31" cy="30" rx="23" ry="14.5" fill="url(#topBezel)" stroke="#133a47" stroke-width="0.95" />
+
+  
+  <g fill="#8f785c">
+    <circle cx="45.2" cy="21.1" r="1.05" />
+    <circle cx="16.8" cy="38.9" r="1.05" />
+    <circle cx="45.2" cy="38.9" r="0.9" />
+    <circle cx="16.8" cy="21.1" r="0.9" />
+  </g>
+
+  
+  <ellipse cx="31" cy="30" rx="17.2" ry="10.8" fill="url(#topDial)" stroke="#133a47" stroke-width="0.75" />
+  
+  <ellipse cx="31" cy="30" rx="12.4" ry="7.8" fill="none" stroke="#4de8d9" stroke-width="0.55" opacity="0.38" />
+
+  
+  
+  <polygon points="34.4,30 39.8,35.5 31,32.2 31,30" fill="#d9c6a8" stroke="#133a47" stroke-width="0.6" stroke-linejoin="round" />
+  <polygon points="27.6,30 22.2,24.5 31,27.8 31,30" fill="#f5ecd9" stroke="#133a47" stroke-width="0.6" stroke-linejoin="round" />
+  
+  <polygon points="31,32.2 18.8,37.7 27.6,30 31,30" fill="url(#topSouth)" stroke="#133a47" stroke-width="0.65" stroke-linejoin="round" />
+  
+  <polygon points="31,27.8 43.2,22.3 34.4,30 31,30" fill="url(#topNorth)" stroke="#133a47" stroke-width="0.65" stroke-linejoin="round" />
+
+  
+  <circle cx="31" cy="30" r="2.5" fill="url(#topNode)" stroke="#133a47" stroke-width="0.7" />
+</svg>

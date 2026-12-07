@@ -29,7 +29,7 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:alignment" = 0,
 	"attr:display_as" = "",
 	"attr:display_as" = "",
-	"SEN:description" = "",
+	"SEN:description" = "What kind of relation it is, in a word or two.",
 	"SEN:description" = "The Allen interval relation (before, meets, overlaps, during...).",
 	"type" = "relation/x-vnd.sen-labs.relation.temporal.overlaps"
 };

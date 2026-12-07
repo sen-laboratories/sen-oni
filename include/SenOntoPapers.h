@@ -18,14 +18,15 @@ namespace papers {
 namespace attr {
 /** The DOI of the paper, bare and lower case (10.1038/nature14539). */
 inline constexpr char kIdentifier[] = "dc:identifier";
+/** The title of the work. */
 inline constexpr char kTitle[] = "dc:title";
-/** The names of the authors, separated by semicolons. */
+/** The names of the authors, separated by commas. */
 inline constexpr char kCreator[] = "dc:creator";
-/** Keywords, separated by semicolons. */
+/** Keywords, separated by commas. */
 inline constexpr char kSubject[] = "dc:subject";
-/** The abstract. */
-inline constexpr char kAbstractText[] = "dc:description";
+/** Who published the work. */
 inline constexpr char kPublisher[] = "dc:publisher";
+/** The language of the work, as a code (en, de). */
 inline constexpr char kLanguage[] = "dc:language";
 /** Day of publication. */
 inline constexpr char kDate[] = "dc:date";
@@ -35,7 +36,7 @@ inline constexpr char kKind[] = "dc:type";
 inline constexpr char kVenue[] = "dcterms:isPartOf";
 /** The page about the paper (abstract and other data), that of its DOI where it has one. */
 inline constexpr char kUrl[] = "schema:url";
-/** Direct link to the PDF of the best open access copy. */
+/** Direct link to a PDF of a free copy, the best one that there is. */
 inline constexpr char kContentUrl[] = "schema:contentUrl";
 /** How freely the paper can be read (gold, green, hybrid, bronze, diamond or closed). */
 inline constexpr char kOaStatus[] = "SEN:oaStatus";

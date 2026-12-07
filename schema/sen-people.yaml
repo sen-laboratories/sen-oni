@@ -236,45 +236,59 @@ slots:
     annotations: {attribute: "foaf:weblog", viewable: false, width: 150}
   # ---- the attributes of the People application of Haiku (application/x-person), as Haiku defines them
   be_name:
+    description: The name of the contact.
     title: Contact name
     annotations: {attribute: "META:name", width: 120}
   be_company:
+    description: Where the contact works.
     title: Company
     annotations: {attribute: "META:company", width: 120}
   be_address:
+    description: Street and house number.
     title: Address
     annotations: {attribute: "META:address", width: 120}
   be_city:
+    description: The city of the address.
     title: City
     annotations: {attribute: "META:city", width: 90}
   be_state:
+    description: The state or region of the address.
     title: State
     annotations: {attribute: "META:state", width: 50}
   be_zip:
+    description: The postal code of the address.
     title: Zip
     annotations: {attribute: "META:zip", width: 50}
   be_country:
+    description: The country of the address.
     title: Country
     annotations: {attribute: "META:country", width: 120}
   be_email:
+    description: The e-mail address.
     title: E-mail
     annotations: {attribute: "META:email", width: 120}
   be_hphone:
+    description: The phone number at home.
     title: Home phone
     annotations: {attribute: "META:hphone", width: 90}
   be_mphone:
+    description: The mobile phone number.
     title: Mobile phone
     annotations: {attribute: "META:mphone", width: 90}
   be_wphone:
+    description: The phone number at work.
     title: Work phone
     annotations: {attribute: "META:wphone", width: 90}
   be_fax:
+    description: The fax number.
     title: Fax
     annotations: {attribute: "META:fax", width: 90}
   be_url:
+    description: The web page of the contact.
     title: URL
     annotations: {attribute: "META:url", width: 120}
   be_group:
+    description: The groups that the contact belongs to.
     title: Group
     annotations: {attribute: "META:group", width: 120, is_list: true}
   nickname:

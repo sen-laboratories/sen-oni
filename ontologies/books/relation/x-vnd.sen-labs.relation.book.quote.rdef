@@ -65,7 +65,7 @@ resource(3, "META:ATTR_INFO") message(233) {
 	"SEN:description" = "Last page of the place.",
 	"SEN:description" = "The first words of the quote.",
 	"SEN:description" = "The last words of the quote.",
-	"SEN:description" = "",
+	"SEN:description" = "Where in the book the quote is from.",
 	"type" = "relation/x-vnd.sen-labs.relation.book.quote"
 };
 resource(4, "SEN:REL:CONFIG") message(233) {

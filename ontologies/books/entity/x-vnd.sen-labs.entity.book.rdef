@@ -117,16 +117,16 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
-	"SEN:description" = "",
-	"SEN:description" = "",
-	"SEN:description" = "",
+	"SEN:description" = "The ISBN of the edition.",
+	"SEN:description" = "What the book is about, as keywords.",
+	"SEN:description" = "The title of the book.",
 	"SEN:description" = "The authors.",
-	"SEN:description" = "",
-	"SEN:description" = "",
+	"SEN:description" = "The languages of the text, as codes (en, de).",
+	"SEN:description" = "Who published the edition.",
 	"SEN:description" = "Date of publication of the edition.",
 	"SEN:description" = "Classification code of the library (Dewey, LoC, ...).",
-	"SEN:description" = "",
-	"SEN:description" = "",
+	"SEN:description" = "The kind of book (hardcover, paperback, e-book).",
+	"SEN:description" = "How many pages the book has.",
 	"type" = "entity/x-vnd.sen-labs.entity.book"
 };
 resource(5, "META:ICON") #'VICN' array {

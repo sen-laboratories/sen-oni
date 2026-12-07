@@ -31,6 +31,22 @@ annotations:
   oni_schema_url: https://github.com/sen-laboratories/sen-oni/tree/main/schema/sen-core.yaml
 
 enums:
+  DescriptionKind:
+    description: What a text is of what it describes (the property Kind of the relation Description).
+    permissible_values:
+      abstract:
+        meaning: dcterms:abstract
+        description: the formal scholarly abstract of a paper or publication
+      summary:
+        description: a general summary or overview
+      table_of_contents:
+        meaning: dcterms:tableOfContents
+        title: table of contents
+        description: the contents, part by part
+      synopsis:
+        description: a narrative synopsis or blurb (a book, a film)
+      readme:
+        description: the technical overview or documentation of a project
   DependencyKind:
     description: >-
       The kinds of a dependency (the property Kind of the relation). They are those of the relations between Haiku packages
@@ -138,12 +154,25 @@ slots:
     title: Label
     annotations: {attribute: "SEN:REL:Label", width: 140}
   rel_kind:
+    description: What kind of relation it is, in a word or two.
     title: Relation Kind
     annotations: {attribute: "SEN:REL:Kind", width: 100}
+  rel_description_kind:
+    description: What the text is - an abstract, a summary, a synopsis, a table of contents or a README.
+    title: Kind
+    range: DescriptionKind
+    annotations: {attribute: "SEN:REL:Kind", width: 100}
+  rel_language:
+    description: The language of the text, as a language tag (en, de).
+    title: Language
+    slot_uri: dc:language
+    annotations: {attribute: "dc:language", is_list: true, width: 40}
   rel_desc:
+    description: A note about the relation, in your own words.
     title: Description
     annotations: {attribute: "SEN:REL:Desc", width: 220}
   rel_role:
+    description: The role in the relation, such as editor or professor.
     title: Role
     annotations: {attribute: "SEN:REL:Role", width: 110}
   rel_confidence:
@@ -229,15 +258,19 @@ slots:
     range: integer
     annotations: {attribute: "schema:pageEnd", width: 30}
   section:
+    description: The section of the document, such as 3.2.
     title: Section
     annotations: {attribute: "SEN:REL:section"}
   paragraph:
+    description: The paragraph of the document.
     title: Paragraph
     annotations: {attribute: "SEN:REL:paragraph"}
   anchor:
+    description: The named place in the document (an anchor or link target).
     title: Anchor
     annotations: {attribute: "SEN:REL:anchor"}
   heading:
+    description: The heading of the place in the document.
     title: Heading
     annotations: {attribute: "SEN:REL:heading"}
   text_start:
@@ -253,10 +286,12 @@ slots:
     range: integer
     annotations: {attribute: "oa:end", width: 30}
   line_start:
+    description: The first line of the place in the text.
     title: Line From
     range: integer
     annotations: {attribute: "SEN:REL:lineStart", width: 30}
   line_end:
+    description: The last line of the place in the text.
     title: Line To
     range: integer
     annotations: {attribute: "SEN:REL:lineEnd", width: 30}
@@ -266,6 +301,7 @@ slots:
     range: integer
     annotations: {attribute: "be:line", width: 30}
   column:
+    description: The column in the line.
     title: Column
     range: integer
     annotations: {attribute: "be:column", width: 30}
@@ -284,22 +320,27 @@ slots:
     title: Features
     annotations: {attribute: "SEN:plugin:features", editable: false, width: 160}
   plugin_extract:
+    description: Whether the plugin extracts relations from files.
     title: extract
     range: integer
     annotations: {attribute: "SEN:plugin:extract", editable: false, width: 30, viewable: false}
   plugin_enrich:
+    description: Whether the plugin adds data to files.
     title: enrich
     range: integer
     annotations: {attribute: "SEN:plugin:enrich", editable: false, width: 30, viewable: false}
   plugin_identify:
+    description: Whether the plugin tells what a file is.
     title: identify
     range: integer
     annotations: {attribute: "SEN:plugin:identify", editable: false, width: 30, viewable: false}
   plugin_navigate:
+    description: Whether the plugin finds and opens related places.
     title: navigate
     range: integer
     annotations: {attribute: "SEN:plugin:navigate", editable: false, width: 30, viewable: false}
   plugin_search:
+    description: Whether the plugin searches.
     title: search
     range: integer
     annotations: {attribute: "SEN:plugin:search", editable: false, width: 30, viewable: false}
@@ -315,18 +356,23 @@ slots:
 
   # ---- ontologies
   onto_schema_url:
+    description: Where the schema of the ontology is published.
     title: Schema URL
     annotations: {attribute: "SEN:onto:schema_url", editable: false, width: 380}
   onto_author:
+    description: Who wrote the ontology.
     title: Author
     annotations: {attribute: "SEN:onto:author", editable: false, width: 250}
   onto_version:
+    description: The version of the ontology.
     title: Version
     annotations: {attribute: "SEN:onto:version", editable: false, width: 60}
   onto_description:
+    description: What the ontology describes.
     title: Description
     annotations: {attribute: "SEN:onto:description", editable: false, width: 450}
   onto_stable:
+    description: Whether the ontology is considered stable.
     title: Stable?
     range: boolean
     annotations: {attribute: "SEN:onto:stable", editable: false}
@@ -471,6 +517,25 @@ classes:
       app: application/x-vnd.sen-plugin.sen-labs.reference-navigator
       label: references
       inverse_label: referenced by
+
+  Description:
+    description: a text (an abstract, a summary, a synopsis, a README) describes a thing; the kind says what the text is of it, the language that of the text.
+    comments:
+      - >-
+        The text is a file of its own (Markdown), so that a thing can have several: one per kind and language. The source is the text, the target what it describes (a Reference, a
+        paper, a project). Paperboy keeps the abstract of a Reference this way, beside it.
+    title: Description
+    is_a: Relation
+    class_uri: schema:Role
+    slots: [rel_description_kind, rel_language]
+    annotations:
+      mime: relation/x-vnd.sen-labs.relation.description
+      app: application/x-vnd.sen-plugin.sen-labs.reference-navigator
+      label: describes
+      inverse_label: described by
+      forward_uri: schema:about
+      inverse_uri: dcterms:description
+      source_types: text/markdown,text/plain,text/html
 
   Contains:
     description: relates a whole to its parts (a document and its sections, a calendar and its events). The relation has a nominal name; what a particular relation says is its label (contains, contained in).

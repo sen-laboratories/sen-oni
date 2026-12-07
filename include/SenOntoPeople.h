@@ -84,19 +84,33 @@ inline constexpr char kStatus[] = "foaf:status";
 inline constexpr char kStatusDate[] = "SEN:statusDate";
 /** The feed of the person's posts (RSS, Atom, ActivityPub outbox). */
 inline constexpr char kFeed[] = "foaf:weblog";
+/** The name of the contact. */
 inline constexpr char kBeName[] = "META:name";
+/** Where the contact works. */
 inline constexpr char kBeCompany[] = "META:company";
+/** Street and house number. */
 inline constexpr char kBeAddress[] = "META:address";
+/** The city of the address. */
 inline constexpr char kBeCity[] = "META:city";
+/** The state or region of the address. */
 inline constexpr char kBeState[] = "META:state";
+/** The postal code of the address. */
 inline constexpr char kBeZip[] = "META:zip";
+/** The country of the address. */
 inline constexpr char kBeCountry[] = "META:country";
+/** The e-mail address. */
 inline constexpr char kBeEmail[] = "META:email";
+/** The phone number at home. */
 inline constexpr char kBeHphone[] = "META:hphone";
+/** The mobile phone number. */
 inline constexpr char kBeMphone[] = "META:mphone";
+/** The phone number at work. */
 inline constexpr char kBeWphone[] = "META:wphone";
+/** The fax number. */
 inline constexpr char kBeFax[] = "META:fax";
+/** The web page of the contact. */
 inline constexpr char kBeUrl[] = "META:url";
+/** The groups that the contact belongs to. */
 inline constexpr char kBeGroup[] = "META:group";
 /** A short name people use ("Bob" for Robert); a handle is an Account. */
 inline constexpr char kNickname[] = "META:nickname";

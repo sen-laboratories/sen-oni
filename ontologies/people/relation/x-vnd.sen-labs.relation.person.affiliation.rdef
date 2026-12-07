@@ -53,7 +53,7 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"SEN:description" = "When the relationship began.",
 	"SEN:description" = "When the relationship ended; empty while it goes on.",
-	"SEN:description" = "",
+	"SEN:description" = "The role in the relation, such as editor or professor.",
 	"SEN:description" = "What there is to say about the relationship.",
 	"type" = "relation/x-vnd.sen-labs.relation.person.affiliation"
 };

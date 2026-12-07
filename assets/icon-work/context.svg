@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    
+    <linearGradient id="ctxFloor" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffcf7" />
+      <stop offset="65%" stop-color="#f2e6d2" />
+      <stop offset="100%" stop-color="#dfd0b6" />
+    </linearGradient>
+    <linearGradient id="ctxWallL" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#faf3e6" />
+      <stop offset="100%" stop-color="#e5d3b7" />
+    </linearGradient>
+    <linearGradient id="ctxWallR" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ebd9bc" />
+      <stop offset="100%" stop-color="#cbb391" />
+    </linearGradient>
+    <linearGradient id="ctxSlabL" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d4be9e" />
+      <stop offset="100%" stop-color="#b89f7d" />
+    </linearGradient>
+    <linearGradient id="ctxSlabR" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b59b7a" />
+      <stop offset="100%" stop-color="#8f785c" />
+    </linearGradient>
+
+    
+    <linearGradient id="ctxTerra" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ee9266" />
+      <stop offset="100%" stop-color="#b84a27" />
+    </linearGradient>
+
+    
+    <linearGradient id="ctxSubL" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#358596" />
+      <stop offset="100%" stop-color="#1f5866" />
+    </linearGradient>
+    <linearGradient id="ctxSubR" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#256775" />
+      <stop offset="100%" stop-color="#15404d" />
+    </linearGradient>
+    <linearGradient id="ctxSubFloor" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e8f5f4" />
+      <stop offset="100%" stop-color="#bfe0de" />
+    </linearGradient>
+
+    
+    <radialGradient id="ctxNode" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#b8fcf5" />
+      <stop offset="60%" stop-color="#4de8d9" />
+      <stop offset="100%" stop-color="#1ba39a" />
+    </radialGradient>
+  </defs>
+
+  
+  <polygon points="34.5,59.5 11.5,46.5 34.5,33.5 57.5,46.5" fill="#0b242c" opacity="0.16" />
+
+  
+  <polygon points="9,41 32,54 32,57 9,44" fill="url(#ctxSlabL)" stroke="#133a47" stroke-width="0.9" stroke-linejoin="round" />
+  <polygon points="32,54 55,41 55,44 32,57" fill="url(#ctxSlabR)" stroke="#133a47" stroke-width="0.9" stroke-linejoin="round" />
+
+  
+  <polygon points="9,21 32,8 32,28 9,41" fill="url(#ctxWallL)" stroke="#133a47" stroke-width="0.9" stroke-linejoin="round" />
+  <polygon points="32,8 55,21 55,41 32,28" fill="url(#ctxWallR)" stroke="#133a47" stroke-width="0.9" stroke-linejoin="round" />
+
+  
+  <polygon points="32,28 55,41 32,54 9,41" fill="url(#ctxFloor)" stroke="#133a47" stroke-width="0.95" stroke-linejoin="round" />
+
+  
+  <polygon points="7,19.8 9,21 9,41 7,39.8" fill="url(#ctxSlabL)" stroke="#133a47" stroke-width="0.85" stroke-linejoin="round" />
+  <polygon points="55,21 57,19.8 57,39.8 55,41" fill="url(#ctxSlabR)" stroke="#133a47" stroke-width="0.85" stroke-linejoin="round" />
+
+  
+  <polygon points="7,19.8 32,5.6 32,8.2 9,21.2" fill="url(#ctxTerra)" stroke="#133a47" stroke-width="0.9" stroke-linejoin="round" />
+  <polygon points="32,5.6 57,19.8 55,21.2 32,8.2" fill="url(#ctxTerra)" stroke="#133a47" stroke-width="0.9" stroke-linejoin="round" />
+
+  
+  <polygon points="21,30.2 32,24 32,33 21,39.2" fill="url(#ctxSubL)" stroke="#133a47" stroke-width="0.8" stroke-linejoin="round" />
+  <polygon points="32,24 43,30.2 43,39.2 32,33" fill="url(#ctxSubR)" stroke="#133a47" stroke-width="0.8" stroke-linejoin="round" />
+  <polygon points="32,33 43,39.2 32,45.4 21,39.2" fill="url(#ctxSubFloor)" stroke="#133a47" stroke-width="0.8" stroke-linejoin="round" />
+
+  
+  <g stroke="#3cd4c8" stroke-width="0.85" opacity="0.9" fill="none">
+    <line x1="21" y1="30.2" x2="32" y2="39.2" />
+    <line x1="43" y1="30.2" x2="32" y2="39.2" />
+  </g>
+
+  
+  <g fill="url(#ctxNode)" stroke="#133a47" stroke-width="0.7">
+    <circle cx="21" cy="30.2" r="1.8" />
+    <circle cx="43" cy="30.2" r="1.8" />
+    <circle cx="32" cy="39.2" r="2.2" />
+  </g>
+</svg>

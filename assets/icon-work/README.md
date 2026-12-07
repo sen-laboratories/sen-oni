@@ -24,7 +24,8 @@ The drawing is by Gregor B. Rosenauer, made with Google Gemini (Neon) as co-auth
 
 `reference.svg` (a catalogue card with the nodes of a graph, the entity type Reference), `citation.svg` (two papers, an arrow from one to the other and quotation marks, the relation
 Citation), `publication.svg` (a card and the paper that publishes it, the relation Publication) and `affiliation.svg` (a person and the building of an institution, the relation
-Affiliation) are one set in one style, the owner's drawings (also in `sensei/plugins/paperboy/images`). They have polygons, lines, strokes and gradients of the bounding box, so
+Affiliation) are one set in one style, the owner's drawings (also in `sensei/plugins/paperboy/images`). `citation.svg` here differs from the original for small sizes: the drawing fills
+the canvas with heavier outlines, the quotation marks are larger, the text lines and soft shadows are gone. They have polygons, lines, strokes and gradients of the bounding box, so
 `sento/tools/svg-prepare.py` (needs `shapely`) makes each one that `svg2hvif.py` reads:
 
     python3 sento/tools/svg-prepare.py reference.svg /tmp/reference-flat.svg
@@ -33,8 +34,20 @@ Affiliation) are one set in one style, the owner's drawings (also in `sensei/plu
 | drawing | file in `schema/icons` | size |
 | --- | --- | --- |
 | `reference.svg` | `x-vnd.sen-labs.entity.reference.hex` | 4.7 KB |
-| `citation.svg` | `x-vnd.sen-labs.relation.citation.hex` | 7.2 KB |
+| `citation.svg` | `x-vnd.sen-labs.relation.citation.hex` | 6.9 KB |
 | `publication.svg` | `x-vnd.sen-labs.relation.example-of-work.hex` | 5.5 KB |
 | `affiliation.svg` | `x-vnd.sen-labs.relation.person.affiliation.hex` | 7.8 KB |
 
 Checked with Haiku's renderer at 16, 32, 64 and 128 px.
+
+## Context, Topic, Label
+
+`context.svg` (a room with its walls and a smaller room inside it, linked nodes: the context), `topic.svg` (a compass: the topic) and `label.svg` (a tag: the label) are the owner's
+drawings for the classification types; Topic and Label are calm enough for list views. The same two commands as above make them (`svg-prepare.py` also draws the strokes of paths
+with arcs, which `topic.svg` has):
+
+| drawing | file in `schema/icons` |
+| --- | --- |
+| `context.svg` | `x-vnd.sen-labs.entity.context.hex` |
+| `topic.svg` | `x-vnd.sen-labs.entity.topic.hex` |
+| `label.svg` | `x-vnd.sen-labs.entity.label.hex` |

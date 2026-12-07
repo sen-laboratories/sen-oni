@@ -63,10 +63,10 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"SEN:description" = "First page of the place (the number of the physical page; roman page numbers are mapped).",
-	"SEN:description" = "",
-	"SEN:description" = "",
-	"SEN:description" = "",
-	"SEN:description" = "",
+	"SEN:description" = "The section of the document, such as 3.2.",
+	"SEN:description" = "The paragraph of the document.",
+	"SEN:description" = "The named place in the document (an anchor or link target).",
+	"SEN:description" = "The heading of the place in the document.",
 	"type" = "relation/x-vnd.sen-labs.relation.docref"
 };
 resource(5, "SEN:REL:CONFIG") message(233) {

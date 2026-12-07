@@ -16,23 +16,31 @@ namespace onto {
 namespace books {
 
 namespace attr {
+/** The title of the book. */
 inline constexpr char kTitle[] = "dc:title";
 /** The authors. */
 inline constexpr char kCreator[] = "dc:creator";
+/** What the book is about, as keywords. */
 inline constexpr char kSubject[] = "dc:subject";
+/** The languages of the text, as codes (en, de). */
 inline constexpr char kLanguage[] = "dc:language";
+/** Who published the edition. */
 inline constexpr char kPublisher[] = "dc:publisher";
 /** Date of publication of the edition. */
 inline constexpr char kDate[] = "dc:date";
 /** Classification code of the library (Dewey, LoC, ...). */
 inline constexpr char kBookClass[] = "SEN:classification";
+/** The kind of book (hardcover, paperback, e-book). */
 inline constexpr char kBookFormat[] = "schema:bookFormat";
+/** The ISBN of the edition. */
 inline constexpr char kIsbn[] = "schema:isbn";
+/** How many pages the book has. */
 inline constexpr char kNumberOfPages[] = "schema:numberOfPages";
 /** The first words of the quote. */
 inline constexpr char kQuoteStart[] = "SEN:REL:textStart";
 /** The last words of the quote. */
 inline constexpr char kQuoteEnd[] = "SEN:REL:textEnd";
+/** Where in the book the quote is from. */
 inline constexpr char kQuoteSource[] = "dc:source";
 }	// namespace attr
 
