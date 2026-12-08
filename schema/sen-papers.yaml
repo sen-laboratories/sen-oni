@@ -159,6 +159,18 @@ classes:
     # (the icon is File_Text_Open.svg from https://github.com/darealshinji/haiku-icons, MIT license, see the README)
     annotations: {mime: document/scientific-paper, icon: document.scientific-paper}
 
+  Abstract:
+    description: The abstract of a work, as a text of its own.
+    comments:
+      - >-
+        The summary that stands for a work, in one language. It is the semantic type of the text file (META:TYPE, the file stays Markdown or text); the relation Description of the core
+        links it to its work.
+    title: Abstract
+    is_a: Document
+    class_uri: fabio:Abstract
+    slots: [language]
+    annotations: {mime: document/abstract}
+
   Reference:
     description: A scholarly work (an article, a preprint, a chapter, a book) as a whole, apart from the files it is published as.
     comments:
@@ -192,7 +204,9 @@ classes:
       lazy: true
       materialise_as: entity/x-vnd.sen-labs.entity.reference
       source_types: entity/x-vnd.sen-labs.entity.reference,entity/x-vnd.sen-labs.entity.book,entity/x-vnd.sen-labs.entity.movie,entity/x-vnd.sen-labs.entity.person,application/x-person,video/,document/,application/pdf,application/epub+zip
+      exclude_types: document/abstract
       target_types: entity/x-vnd.sen-labs.entity.reference,entity/x-vnd.sen-labs.entity.book,entity/x-vnd.sen-labs.entity.movie,entity/x-vnd.sen-labs.entity.person,application/x-person,video/,document/,application/pdf,application/epub+zip
+      exclude_target_types: document/abstract
 
   Publication:
     description: a file is a publication of a work (schema:exampleOfWork), in one version (preprint, accepted manuscript, version of record).
@@ -206,7 +220,7 @@ classes:
       icon: x-vnd.sen-labs.relation.example-of-work
       label: publication of
       inverse_label: published as
-      source_types: document/scientific-paper,application/pdf,application/epub+zip,text/html
+      source_types: document/scientific-paper,application/pdf,application/epub+zip,text/html,application/x-vnd.Be-bookmark
       target_types: entity/x-vnd.sen-labs.entity.reference
 
   SourceInstitution:

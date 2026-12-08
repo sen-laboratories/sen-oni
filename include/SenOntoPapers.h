@@ -119,6 +119,8 @@ namespace mime {
 inline constexpr char kDocument[] = "document";
 /** Scientific Paper: A scientific paper (article, preprint, chapter) that has a DOI. */
 inline constexpr char kScientificPaper[] = "document/scientific-paper";
+/** Abstract: The abstract of a work, as a text of its own. */
+inline constexpr char kAbstract[] = "document/abstract";
 /** Reference: A scholarly work (an article, a preprint, a chapter, a book) as a whole, apart from the files it is published as. */
 inline constexpr char kReference[] = "entity/x-vnd.sen-labs.entity.reference";
 /** Citation: a work cites another one (CiTO cites); the citation can say where in the cited work (page, section) and why. */

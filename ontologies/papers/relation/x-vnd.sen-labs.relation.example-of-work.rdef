@@ -43,6 +43,7 @@ resource(6, "SEN:REL:CONFIG") message(233) {
 	"SEN:sourceTypes" = "application/pdf",
 	"SEN:sourceTypes" = "application/epub+zip",
 	"SEN:sourceTypes" = "text/html",
+	"SEN:sourceTypes" = "application/x-vnd.Be-bookmark",
 	"SEN:targetTypes" = "entity/x-vnd.sen-labs.entity.reference",
 	"SEN:inverse" = message('SCrd') {
 		"SEN:REL:Label" = "published as"

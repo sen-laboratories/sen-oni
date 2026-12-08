@@ -162,6 +162,7 @@ resource(6, "SEN:REL:CONFIG") message(233) {
 	"SEN:sourceTypes" = "document/",
 	"SEN:sourceTypes" = "application/pdf",
 	"SEN:sourceTypes" = "application/epub+zip",
+	"SEN:excludeSourceTypes" = "document/abstract",
 	"SEN:targetTypes" = "entity/x-vnd.sen-labs.entity.reference",
 	"SEN:targetTypes" = "entity/x-vnd.sen-labs.entity.book",
 	"SEN:targetTypes" = "entity/x-vnd.sen-labs.entity.movie",
@@ -171,6 +172,7 @@ resource(6, "SEN:REL:CONFIG") message(233) {
 	"SEN:targetTypes" = "document/",
 	"SEN:targetTypes" = "application/pdf",
 	"SEN:targetTypes" = "application/epub+zip",
+	"SEN:excludeTargetTypes" = "document/abstract",
 	"SEN:inverse" = message('SCrd') {
 		"SEN:REL:Label" = "cited by"
 	}

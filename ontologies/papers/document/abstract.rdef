@@ -1,0 +1,22 @@
+// Generated from schema/sen-papers.yaml by oni_gen.py: do not edit.
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
+
+resource(0, "META:TYPE") "document/abstract";
+resource(1, "META:L:DESC") #'MLDC' "The abstract of a work, as a text of its own.";
+resource(2, "META:S:DESC") #'MSDC' "Abstract";
+resource(3, "META:ATTR_INFO") message(233) {
+	"attr:name" = "dc:language",
+	"attr:public_name" = "Language",
+	"attr:type" = 'CSTR',
+	"attr:viewable" = false,
+	"attr:editable" = true,
+	"SEN:searchable" = false,
+	"SEN:is_list" = true,
+	"SEN:list_separator" = ",",
+	"attr:width" = 80,
+	"attr:alignment" = 0,
+	"attr:display_as" = "",
+	"SEN:description" = "The language of the work, as a code (en, de).",
+	"type" = "document/abstract"
+};
