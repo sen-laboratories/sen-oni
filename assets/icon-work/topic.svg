@@ -3,8 +3,8 @@
     
     <linearGradient id="topBezel" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#fffcf7" />
-      <stop offset="60%" stop-color="#f2e6d2" />
-      <stop offset="100%" stop-color="#d9c4a3" />
+      <stop offset="60%" stop-color="#f0e2ca" />
+      <stop offset="100%" stop-color="#d4be9c" />
     </linearGradient>
     <linearGradient id="topRim" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#d4be9e" />
@@ -13,10 +13,11 @@
     </linearGradient>
 
     
-    <linearGradient id="topDial" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#2b6b7a" />
-      <stop offset="100%" stop-color="#17424f" />
-    </linearGradient>
+    <radialGradient id="topDial" cx="42%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="68%" stop-color="#f7f2e8" />
+      <stop offset="100%" stop-color="#e2eceb" />
+    </radialGradient>
 
     
     <linearGradient id="topNorth" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -24,8 +25,8 @@
       <stop offset="100%" stop-color="#b84a27" />
     </linearGradient>
     <linearGradient id="topSouth" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fffcf7" />
-      <stop offset="100%" stop-color="#dfd0b6" />
+      <stop offset="0%" stop-color="#358596" />
+      <stop offset="100%" stop-color="#174957" />
     </linearGradient>
 
     
@@ -37,36 +38,34 @@
   </defs>
 
   
-  <ellipse cx="33.5" cy="38.2" rx="23.5" ry="14.5" fill="#0b242c" opacity="0.16" />
+  <ellipse cx="33.5" cy="36.2" rx="23.2" ry="20.2" fill="#0b242c" opacity="0.15" />
 
   
-  <path d="M 8,30 L 8,35 A 23,14.5 0 0,0 54,35 L 54,30 Z" fill="url(#topRim)" stroke="#133a47" stroke-width="0.95" stroke-linejoin="round" />
+  <path d="M 8,30 L 8,33.5 A 23,20.5 0 0,0 54,33.5 L 54,30 Z" fill="url(#topRim)" stroke="#133a47" stroke-width="0.95" stroke-linejoin="round" />
 
   
-  <ellipse cx="31" cy="30" rx="23" ry="14.5" fill="url(#topBezel)" stroke="#133a47" stroke-width="0.95" />
+  <ellipse cx="31" cy="30" rx="23" ry="20.5" fill="url(#topBezel)" stroke="#133a47" stroke-width="0.95" />
 
   
-  <g fill="#8f785c">
-    <circle cx="45.2" cy="21.1" r="1.05" />
-    <circle cx="16.8" cy="38.9" r="1.05" />
-    <circle cx="45.2" cy="38.9" r="0.9" />
-    <circle cx="16.8" cy="21.1" r="0.9" />
+  <ellipse cx="31" cy="30" rx="18.2" ry="16.2" fill="url(#topDial)" stroke="#133a47" stroke-width="0.75" />
+
+  
+  <ellipse cx="31" cy="30" rx="13.8" ry="12.2" fill="none" stroke="#2b7a8c" stroke-width="0.55" opacity="0.28" />
+
+  
+  <g stroke="#174957" stroke-width="1.25" stroke-linecap="round">
+    <line x1="31" y1="15.2" x2="31" y2="18.0" />
+    <line x1="31" y1="42.0" x2="31" y2="44.8" />
+    <line x1="14.4" y1="30" x2="17.4" y2="30" />
+    <line x1="44.6" y1="30" x2="47.6" y2="30" />
   </g>
 
   
-  <ellipse cx="31" cy="30" rx="17.2" ry="10.8" fill="url(#topDial)" stroke="#133a47" stroke-width="0.75" />
   
-  <ellipse cx="31" cy="30" rx="12.4" ry="7.8" fill="none" stroke="#4de8d9" stroke-width="0.55" opacity="0.38" />
+  <polygon points="35.2,17.5 35.2,31.4 26.8,28.6" fill="url(#topNorth)" stroke="#133a47" stroke-width="0.8" stroke-linejoin="round" />
+  
+  <polygon points="26.8,42.5 35.2,31.4 26.8,28.6" fill="url(#topSouth)" stroke="#133a47" stroke-width="0.8" stroke-linejoin="round" />
 
   
-  
-  <polygon points="34.4,30 39.8,35.5 31,32.2 31,30" fill="#d9c6a8" stroke="#133a47" stroke-width="0.6" stroke-linejoin="round" />
-  <polygon points="27.6,30 22.2,24.5 31,27.8 31,30" fill="#f5ecd9" stroke="#133a47" stroke-width="0.6" stroke-linejoin="round" />
-  
-  <polygon points="31,32.2 18.8,37.7 27.6,30 31,30" fill="url(#topSouth)" stroke="#133a47" stroke-width="0.65" stroke-linejoin="round" />
-  
-  <polygon points="31,27.8 43.2,22.3 34.4,30 31,30" fill="url(#topNorth)" stroke="#133a47" stroke-width="0.65" stroke-linejoin="round" />
-
-  
-  <circle cx="31" cy="30" r="2.5" fill="url(#topNode)" stroke="#133a47" stroke-width="0.7" />
+  <circle cx="31" cy="30" r="2.6" fill="url(#topNode)" stroke="#133a47" stroke-width="0.75" />
 </svg>
