@@ -31,6 +31,16 @@ annotations:
   oni_schema_url: https://github.com/sen-laboratories/sen-oni/tree/main/schema/sen-core.yaml
 
 enums:
+  CompositionKind:
+    description: >-
+      The kinds of a composition that are read their own way (the property Kind of the relation Composition). A kind that is not here (a heading, an event) is only what the part is:
+      the relation reads contains and contained in.
+    permissible_values:
+      lists:
+        meaning: dcterms:references
+        description: "the whole names the part without holding it: a bibliography lists a work; seen from the work it is listed in the bibliography (dcterms:isReferencedBy)."
+        annotations:
+          inverse_label: listed in
   DescriptionKind:
     description: What a text is of what it describes (the property Kind of the relation Description).
     permissible_values:
@@ -552,6 +562,8 @@ classes:
       inverse_only: true
       label: contains
       inverse_label: contained in
+      # (a bibliography does not contain its works: it lists them, and they are listed in it)
+      kind_labels: CompositionKind
 
   DocumentReference:
     description: structural reference to a document outline element.

@@ -224,6 +224,7 @@ class MimeClass:
     description: str
     app: str = None
     extensions: str = None
+    sniffer_rule: str = None   # how Haiku knows a file of the type by what is in it (the extensions alone do not count for a text file: it is sniffed as text/plain)
     icon: str = None
     folder_icon: str = None
     plural: str = None      # the plural of the name of the type (`People`): the folder of the type in the Library of a context (sento SenLibrary.h); the base of translated lists
@@ -231,6 +232,18 @@ class MimeClass:
     config: dict = None
     overlay: bool = False   # a type of the system or of another program: only its attribute info is written (the description, the icon... stay as they are)
     relabel: bool = False   # an overlay that also gives the type its own short and long description (a label that tells it from a type of SEN)
+
+
+def kind_labels(sv, cls_name, enum_name):
+    """The kinds of a relation that are read their own way, as ((kind, label of the opposite direction), ...): the values of the enum that have the annotation `inverse_label`."""
+    enum = sv.get_enum(enum_name)
+    if enum is None:
+        raise SchemaError(f'class {cls_name}: kind_labels names an enum of the schema, {enum_name} is none')
+    labels = [(pv.title or key, str(annotation(pv, 'inverse_label', ''))) for key, pv in enum.permissible_values.items()]
+    labels = tuple((kind, inverse) for kind, inverse in labels if inverse)
+    if not labels:
+        raise SchemaError(f'class {cls_name}: no value of {enum_name} has the annotation inverse_label')
+    return labels
 
 
 def read_classes(sv, schema_dir):
@@ -252,7 +265,7 @@ def read_classes(sv, schema_dir):
         if mime.startswith('entity/') and not plural and not annotation(cls, 'overlay', False):
             raise SchemaError(f'class {cls_name}: an entity type needs its plural: slot_usage of the slot "plural" with ifabsent: string(People) (the slot is on the class Entity of sen-core)')
         mc = MimeClass(cls_name, mime, supertype, one_line(cls.title), one_line(cls.description),
-                       app=annotation(cls, 'app'), extensions=annotation(cls, 'extensions'),
+                       app=annotation(cls, 'app'), extensions=annotation(cls, 'extensions'), sniffer_rule=annotation(cls, 'sniffer_rule'),
                        icon=annotation(cls, 'icon'), folder_icon=annotation(cls, 'folder_icon'), plural=plural,
                        overlay=bool(annotation(cls, 'overlay', False)), relabel=bool(annotation(cls, 'relabel', False)))
         for icon in (mc.icon, mc.folder_icon):
@@ -261,6 +274,8 @@ def read_classes(sv, schema_dir):
         mc.attributes = [each for slot in (cls.slots or []) if not is_type_property(sv.get_slot(slot)) for each in expand(read_attribute(sv, slot))]
         flags = {key: annotation(cls, key) for key in ('bidir', 'dynamic', 'contained', 'remote', 'inverse_only', 'lazy', 'label', 'inverse_label', 'materialise_as',
                                                          'source_types', 'source_attributes', 'exclude_types', 'target_types', 'exclude_target_types', 'group')}
+        kinds = annotation(cls, 'kind_labels')
+        flags['kind_labels'] = kind_labels(sv, cls_name, str(kinds)) if kinds else None
         if any(value is not None for value in flags.values()):
             if not (mime.startswith('relation/') or mime == 'relation'):
                 raise SchemaError(f'class {cls_name}: relation flavors on a type that is not a relation')
@@ -311,6 +326,8 @@ def render_rdef(mc, schema_file, schema_dir):
         resource('"META:EXTENS") message {')
         out.append(',\n'.join(f'\t"extensions" = {rdef_string(e)}' for e in extensions))
         out.append('};')
+    if mc.sniffer_rule and not mc.overlay:
+        resource(f'"META:SNIFF_RULE") {rdef_string(one_line(mc.sniffer_rule))};')
     if mc.attributes:
         resource('"META:ATTR_INFO") message(233) {')
         body = []
@@ -372,6 +389,9 @@ def render_rdef(mc, schema_file, schema_dir):
             entries.append(f'\t"SEN:group" = {rdef_string(c["group"])}')
         if c['inverse_label']:
             entries.append("\t\"SEN:inverse\" = message('SCrd') {\n\t\t\"SEN:REL:Label\" = " + rdef_string(c['inverse_label']) + '\n\t}')
+        if c['kind_labels']:
+            inner = ',\n'.join(f'\t\t{rdef_string(kind)} = {rdef_string(inverse)}' for kind, inverse in c['kind_labels'])
+            entries.append("\t\"SEN:kindLabels\" = message('SCkl') {\n" + inner + '\n\t}')
         out.append(',\n'.join(entries))
         out.append('};')
     if mc.icon:

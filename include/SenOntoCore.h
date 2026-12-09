@@ -167,6 +167,11 @@ struct Value {
 	const char* text;
 	const char* wikidata;
 };
+/** The kinds of a composition that are read their own way (the property Kind of the relation Composition). A kind that is not here (a heading, an event) is only what the part is: the relation reads contains and contained in. */
+inline constexpr Value kCompositionKind[] = {
+	{"lists", "references"},
+};
+inline constexpr unsigned kCompositionKindCount = sizeof(kCompositionKind) / sizeof(kCompositionKind[0]);
 /** What a text is of what it describes (the property Kind of the relation Description). */
 inline constexpr Value kDescriptionKind[] = {
 	{"abstract", "abstract"},

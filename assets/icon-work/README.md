@@ -51,3 +51,8 @@ with arcs, which `topic.svg` has):
 | `context.svg` | `x-vnd.sen-labs.entity.context.hex` |
 | `topic.svg` | `x-vnd.sen-labs.entity.topic.hex` |
 | `label.svg` | `x-vnd.sen-labs.entity.label.hex` |
+
+## Bibliography (`bibliography.svg`)
+
+The logo of the Habibi plugin (`sensei/plugins/habibi/images/habibi-logo.svg`, the owner's drawing), also the icon of the semantic type Bibliography and of BibTeX files. Made with the
+same two commands into `schema/icons/document.bibliography.hex` (11 KB).

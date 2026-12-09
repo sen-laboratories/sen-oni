@@ -15,6 +15,9 @@ resource(4, "SEN:REL:CONFIG") message(233) {
 	},
 	"SEN:inverse" = message('SCrd') {
 		"SEN:REL:Label" = "contained in"
+	},
+	"SEN:kindLabels" = message('SCkl') {
+		"lists" = "listed in"
 	}
 };
 resource(5, "META:ICON") #'VICN' array {

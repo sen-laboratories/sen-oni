@@ -121,6 +121,10 @@ inline constexpr char kDocument[] = "document";
 inline constexpr char kScientificPaper[] = "document/scientific-paper";
 /** Abstract: The abstract of a work, as a text of its own. */
 inline constexpr char kAbstract[] = "document/abstract";
+/** Bibliography: A list of works with what is known of each, as a file of its own (a BibTeX file). */
+inline constexpr char kBibliography[] = "document/bibliography";
+/** BibTeX Bibliography: a bibliography in the BibTeX format */
+inline constexpr char kBibTexFile[] = "text/x-bibtex";
 /** Reference: A scholarly work (an article, a preprint, a chapter, a book) as a whole, apart from the files it is published as. */
 inline constexpr char kReference[] = "entity/x-vnd.sen-labs.entity.reference";
 /** Citation: a work cites another one (CiTO cites); the citation can say where in the cited work (page, section) and why. */

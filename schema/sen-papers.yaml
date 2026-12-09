@@ -20,6 +20,7 @@ prefixes:
   oa: http://www.w3.org/ns/oa#
   cito: http://purl.org/spar/cito/
   fabio: http://purl.org/spar/fabio/
+  biro: http://purl.org/spar/biro/
   be: https://www.haiku-os.org/ns/be#
 default_prefix: sen
 default_range: string
@@ -170,6 +171,30 @@ classes:
     class_uri: fabio:Abstract
     slots: [language]
     annotations: {mime: document/abstract}
+
+  Bibliography:
+    description: A list of works with what is known of each, as a file of its own (a BibTeX file).
+    comments:
+      - >-
+        It is the semantic type of the file (META:TYPE, the file keeps its own type: text/x-bibtex). The Habibi plugin of SENSEI gives the works that it lists as its contents
+        (the relation Composition, of the kind lists: dcterms:references); a work that is opened becomes a Reference.
+    title: Bibliography
+    is_a: Document
+    class_uri: biro:BibliographicCollection
+    annotations: {mime: document/bibliography, icon: document.bibliography}
+
+  # Haiku has no type for BibTeX files: this one, so that they are typed and Habibi is asked for them. The extension is not enough: a text file is sniffed as text/plain, so the
+  # rule looks for the start of an entry.
+  BibTexFile:
+    description: a bibliography in the BibTeX format
+    title: BibTeX Bibliography
+    annotations:
+      mime: text/x-bibtex
+      extensions: bib
+      sniffer_rule: >-
+        0.50 [0:1024]( -i "@article{" | "@inproceedings{" | "@book{" | "@incollection{" | "@inbook{" | "@proceedings{" | "@conference{" | "@misc{" |
+        "@phdthesis{" | "@mastersthesis{" | "@techreport{" | "@unpublished{" | "@online{" | "@manual{" | "@string{" )
+      icon: document.bibliography
 
   Reference:
     description: A scholarly work (an article, a preprint, a chapter, a book) as a whole, apart from the files it is published as.
