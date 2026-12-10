@@ -245,6 +245,8 @@ classes:
       icon: x-vnd.sen-labs.relation.example-of-work
       label: publication of
       inverse_label: published as
+      # (a Reference is read in a file that publishes it: what "Reveal target" of the file manager shows)
+      opens_source: true
       source_types: document/scientific-paper,application/pdf,application/epub+zip,text/html,application/x-vnd.Be-bookmark
       target_types: entity/x-vnd.sen-labs.entity.reference
 

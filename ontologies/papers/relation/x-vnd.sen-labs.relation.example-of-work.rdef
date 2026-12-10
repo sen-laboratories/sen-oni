@@ -36,6 +36,7 @@ resource(5, "SEN:ATTR:VALUES") message(233) {
 	}
 };
 resource(6, "SEN:REL:CONFIG") message(233) {
+	"SEN:opensSource" = true,
 	"SEN:relation" = message('SCrd') {
 		"SEN:REL:Label" = "publication of"
 	},

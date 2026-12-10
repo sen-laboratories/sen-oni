@@ -272,7 +272,7 @@ def read_classes(sv, schema_dir):
             if icon and not os.path.exists(os.path.join(schema_dir, 'icons', icon + '.hex')):
                 raise SchemaError(f'class {cls_name}: icon file icons/{icon}.hex does not exist')
         mc.attributes = [each for slot in (cls.slots or []) if not is_type_property(sv.get_slot(slot)) for each in expand(read_attribute(sv, slot))]
-        flags = {key: annotation(cls, key) for key in ('bidir', 'dynamic', 'contained', 'remote', 'inverse_only', 'lazy', 'label', 'inverse_label', 'materialise_as',
+        flags = {key: annotation(cls, key) for key in ('bidir', 'dynamic', 'contained', 'remote', 'inverse_only', 'lazy', 'label', 'inverse_label', 'materialise_as', 'opens_source',
                                                          'source_types', 'source_attributes', 'exclude_types', 'target_types', 'exclude_target_types', 'group')}
         kinds = annotation(cls, 'kind_labels')
         flags['kind_labels'] = kind_labels(sv, cls_name, str(kinds)) if kinds else None
@@ -379,6 +379,8 @@ def render_rdef(mc, schema_file, schema_dir):
             entries.append('\t"SEN:lazy" = true')
         if c['materialise_as']:
             entries.append(f'\t"SEN:materialiseAs" = {rdef_string(c["materialise_as"])}')
+        if c['opens_source']:
+            entries.append('\t"SEN:opensSource" = true')
         if c['label']:
             entries.append("\t\"SEN:relation\" = message('SCrd') {\n\t\t\"SEN:REL:Label\" = " + rdef_string(c['label']) + '\n\t}')
         for key, field in (('source_types', 'SEN:sourceTypes'), ('source_attributes', 'SEN:sourceAttributes'), ('exclude_types', 'SEN:excludeSourceTypes'),
