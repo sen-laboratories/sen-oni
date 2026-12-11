@@ -36,6 +36,8 @@ inline constexpr char kBookFormat[] = "schema:bookFormat";
 inline constexpr char kIsbn[] = "schema:isbn";
 /** How many pages the book has. */
 inline constexpr char kNumberOfPages[] = "schema:numberOfPages";
+/** Its pages elsewhere (OpenLibrary, Wikidata), as addresses. */
+inline constexpr char kSameAs[] = "schema:sameAs";
 /** The first words of the quote. */
 inline constexpr char kQuoteStart[] = "SEN:REL:textStart";
 /** The last words of the quote. */

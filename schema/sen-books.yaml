@@ -79,6 +79,11 @@ slots:
     slot_uri: schema:numberOfPages
     range: integer
     annotations: {attribute: "schema:numberOfPages", width: 30}
+  same_as:
+    description: Its pages elsewhere (OpenLibrary, Wikidata), as addresses.
+    title: Same As
+    slot_uri: schema:sameAs
+    annotations: {attribute: "schema:sameAs", is_list: true, viewable: false, width: 150}
   quote_start:
     description: The first words of the quote.
     title: Start Text
@@ -98,7 +103,7 @@ classes:
     description: describes a book entity
     title: Book
     is_a: Entity
-    slots: [isbn, subject, title, creator, language, publisher, date, book_class, book_format, number_of_pages]
+    slots: [isbn, subject, title, creator, language, publisher, date, book_class, book_format, number_of_pages, same_as]
     slot_usage: {plural: {ifabsent: "string(Books)"}}
     annotations: {mime: entity/x-vnd.sen-labs.entity.book, icon: Book}
 
