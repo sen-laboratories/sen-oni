@@ -3,7 +3,7 @@
 #
 # The umbrella of the creative works. Books, movies, papers and the other media have their ontologies, which stay as they are and need nothing from this one. This ontology adds what
 # lies between them (the relation Adaptation, which any work can have to any other) and the media that no other ontology has yet (plays and their stagings, music, radio plays,
-# games). It is optional: nothing else needs it, but the plugin Hashi (adaptations) does.
+# games, and the performances of plays). It is optional: nothing else needs it, but the plugin Hashi (adaptations) does.
 #
 # The mixin CreativeWorkMixin is the common trait of the works of this ontology (title, genre, date, language, where else it is known). It is a set of slots, no type: the media of
 # other ontologies keep their own slots, with the same attribute names (dc:title, schema:genre, schema:datePublished, schema:inLanguage, schema:sameAs), so that a column or a
@@ -129,6 +129,25 @@ slots:
     slot_uri: schema:composer
     annotations: {attribute: "schema:composer", is_list: true, viewable: false}
 
+  # ---- of a performance (the same attributes as an Event of the temporal ontology: a performance is found by its time like any event, and this ontology needs nothing from that one)
+  start_date:
+    description: When the performance starts.
+    title: Start
+    range: datetime
+    slot_uri: schema:startDate
+    annotations: {attribute: "schema:startDate", searchable: true, width: 120}
+  end_date:
+    description: When the performance ends.
+    title: End
+    range: datetime
+    slot_uri: schema:endDate
+    annotations: {attribute: "schema:endDate", searchable: true, width: 120}
+  location:
+    description: Where the performance takes place (the venue), as text. A place of the spatial ontology is linked as a relation.
+    title: Location
+    slot_uri: schema:location
+    annotations: {attribute: "schema:location", width: 160}
+
   # ---- the property of the relation Adaptation
   rel_adaptation_kind:
     description: How the work was adapted - a film or stage adaptation, a novelization, a radio play, a libretto, a game, a remake, a translation.
@@ -152,7 +171,7 @@ classes:
     class_uri: schema:Play
     slots: [author]
     slot_usage: {plural: {ifabsent: "string(Plays)"}}
-    annotations: {mime: entity/x-vnd.sen-labs.entity.play}
+    annotations: {mime: entity/x-vnd.sen-labs.entity.play, icon: x-vnd.sen-labs.entity.play}
   TheatricalProduction:
     description: a staging of a play, with its director, company and season. It is based on the play (the relation Adaptation, of the kind stage adaptation), and a performance of it is an event.
     title: Theatrical Production
@@ -161,7 +180,17 @@ classes:
     class_uri: drk:TheatricalProduction
     slots: [director, theater_company]
     slot_usage: {plural: {ifabsent: "string(Theatrical productions)"}}
-    annotations: {mime: entity/x-vnd.sen-labs.entity.theatrical-production}
+    annotations: {mime: entity/x-vnd.sen-labs.entity.theatrical-production, icon: x-vnd.sen-labs.entity.theatrical-production}
+  TheaterEvent:
+    description: >-
+      one performance of a play or a stage production, on a day, at a venue. It has the time attributes of an event (start, end, location) but is no Event of the temporal ontology, which this
+      one does not need; the play or production that it performs is linked with a relation
+    title: Theater Event
+    is_a: Entity
+    class_uri: schema:TheaterEvent
+    slots: [title, description, start_date, end_date, location, same_as]
+    slot_usage: {plural: {ifabsent: "string(Theater events)"}}
+    annotations: {mime: entity/x-vnd.sen-labs.entity.theater-event, icon: x-vnd.sen-labs.entity.theater-event}
   MusicComposition:
     description: a piece of music as a work (a recording or a score of it is a file)
     title: Music Composition
@@ -170,7 +199,7 @@ classes:
     class_uri: schema:MusicComposition
     slots: [composer]
     slot_usage: {plural: {ifabsent: "string(Music compositions)"}}
-    annotations: {mime: entity/x-vnd.sen-labs.entity.music-composition}
+    annotations: {mime: entity/x-vnd.sen-labs.entity.music-composition, icon: x-vnd.sen-labs.entity.creative-work}
   RadioPlay:
     description: a radio drama or an audio play
     title: Radio Play
@@ -178,7 +207,7 @@ classes:
     mixins: [CreativeWorkMixin]
     class_uri: schema:RadioEpisode
     slot_usage: {plural: {ifabsent: "string(Radio plays)"}}
-    annotations: {mime: entity/x-vnd.sen-labs.entity.radio-play}
+    annotations: {mime: entity/x-vnd.sen-labs.entity.radio-play, icon: x-vnd.sen-labs.entity.creative-work}
   VideoGame:
     description: a video game
     title: Video Game
@@ -186,7 +215,7 @@ classes:
     mixins: [CreativeWorkMixin]
     class_uri: schema:VideoGame
     slot_usage: {plural: {ifabsent: "string(Video games)"}}
-    annotations: {mime: entity/x-vnd.sen-labs.entity.video-game}
+    annotations: {mime: entity/x-vnd.sen-labs.entity.video-game, icon: x-vnd.sen-labs.entity.creative-work}
 
   Adaptation:
     description: >-

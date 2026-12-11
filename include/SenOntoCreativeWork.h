@@ -36,9 +36,32 @@ inline constexpr char kDirector[] = "schema:director";
 inline constexpr char kTheaterCompany[] = "schema:producer";
 /** The names of the composers when they are not entities of their own. */
 inline constexpr char kComposer[] = "schema:composer";
+/** When the performance starts. */
+inline constexpr char kStartDate[] = "schema:startDate";
+/** When the performance ends. */
+inline constexpr char kEndDate[] = "schema:endDate";
+/** Where the performance takes place (the venue), as text. A place of the spatial ontology is linked as a relation. */
+inline constexpr char kLocation[] = "schema:location";
 /** How the work was adapted - a film or stage adaptation, a novelization, a radio play, a libretto, a game, a remake, a translation. */
 inline constexpr char kRelAdaptationKind[] = "SEN:REL:Kind";
 }	// namespace attr
+
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wmultichar"
+
+/** An attribute that is queried and needs a BFS index on every volume (the type of the index is that of the attribute, a time is indexed as the integer that holds it: sen::IndexTypeOf() of SenAttributes.h). */
+struct Index {
+	const char* name;
+	uint32_t    type;
+};
+/** The indices of this ontology: created by the ontology installer and by the SEN server on every mounted volume. */
+inline constexpr Index kIndices[] = {
+	{attr::kStartDate, 'TIME'},
+	{attr::kEndDate, 'TIME'},
+};
+inline constexpr unsigned kIndexCount = sizeof(kIndices) / sizeof(kIndices[0]);
+
+#pragma GCC diagnostic pop
 
 namespace values {
 /** A common value: the text that is stored, and the Wikidata item that it stands for (empty if none). */
@@ -67,6 +90,8 @@ namespace mime {
 inline constexpr char kPlay[] = "entity/x-vnd.sen-labs.entity.play";
 /** Theatrical Production: a staging of a play, with its director, company and season. It is based on the play (the relation Adaptation, of the kind stage adaptation), and a performance of it is an event. */
 inline constexpr char kTheatricalProduction[] = "entity/x-vnd.sen-labs.entity.theatrical-production";
+/** Theater Event: one performance of a play or a stage production, on a day, at a venue. It has the time attributes of an event (start, end, location) but is no Event of the temporal ontology, which this one does not need; the play or production that it performs is linked with a relation */
+inline constexpr char kTheaterEvent[] = "entity/x-vnd.sen-labs.entity.theater-event";
 /** Music Composition: a piece of music as a work (a recording or a score of it is a file) */
 inline constexpr char kMusicComposition[] = "entity/x-vnd.sen-labs.entity.music-composition";
 /** Radio Play: a radio drama or an audio play */

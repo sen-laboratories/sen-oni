@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="SEN Creative Work Entity Icon">
+  <defs>
+    <linearGradient id="cwTeal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#87c7d2" />
+      <stop offset="100%" stop-color="#458592" />
+    </linearGradient>
+    <linearGradient id="cwIvory" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffdf9" />
+      <stop offset="68%" stop-color="#f5ede0" />
+      <stop offset="100%" stop-color="#ded0b8" />
+    </linearGradient>
+    <linearGradient id="cwTerra" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5a578" />
+      <stop offset="100%" stop-color="#c4562f" />
+    </linearGradient>
+    <radialGradient id="cwNode" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#c9fdf8" />
+      <stop offset="60%" stop-color="#56ebe0" />
+      <stop offset="100%" stop-color="#24ada4" />
+    </radialGradient>
+  </defs>
+
+  
+  <polygon points="10,43.5 24,51.2 40,43.5 54,50.5 57.5,48.5 41.5,40.5 25.5,47.8 13.5,41.5" fill="#173e4c" opacity="0.13" />
+
+  
+  <polygon points="10,19 24,26 24,49 10,42" fill="url(#cwTeal)" stroke="#1e515e" stroke-width="0.85" stroke-linejoin="round" />
+  <polygon points="12.4,22.8 21.6,27.4 21.6,45.2 12.4,40.6" fill="none" stroke="#dff5f7" stroke-width="0.6" opacity="0.65" />
+
+  
+  <polygon points="24,26 40,18 40,41 24,49" fill="url(#cwIvory)" stroke="#1e515e" stroke-width="0.9" stroke-linejoin="round" />
+  
+  <circle cx="32" cy="30.5" r="3.6" fill="url(#cwTerra)" opacity="0.88" />
+  <path d="M 26.2,39.8 Q 32.0,35.4 37.8,34.0" fill="none" stroke="#458592" stroke-width="0.9" stroke-linecap="round" />
+  <path d="M 26.2,43.2 Q 32.0,39.2 37.8,37.4" fill="none" stroke="#87c7d2" stroke-width="0.8" stroke-linecap="round" />
+
+  
+  <polygon points="40,18 54,25 54,48 40,41" fill="url(#cwTerra)" stroke="#5c2110" stroke-width="0.85" stroke-linejoin="round" />
+  <polygon points="42.4,21.8 51.6,26.4 51.6,44.2 42.4,39.6" fill="none" stroke="#fff4e6" stroke-width="0.6" opacity="0.6" />
+
+  
+  <polyline points="24,26 40,18" fill="none" stroke="#45dbd0" stroke-width="0.9" stroke-linecap="round" />
+  <circle cx="24" cy="26" r="1.8" fill="url(#cwNode)" stroke="#1e515e" stroke-width="0.65" />
+  <circle cx="40" cy="18" r="1.8" fill="url(#cwNode)" stroke="#1e515e" stroke-width="0.65" />
+</svg>

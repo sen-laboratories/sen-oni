@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="SEN Theater Event Ticket Icon">
+  <defs>
+    <linearGradient id="tevIvory" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffdf9" />
+      <stop offset="68%" stop-color="#f5ede0" />
+      <stop offset="100%" stop-color="#dfd0b8" />
+    </linearGradient>
+    <linearGradient id="tevStub" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7ec0cc" />
+      <stop offset="100%" stop-color="#3c7c8a" />
+    </linearGradient>
+    <linearGradient id="tevTerra" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f29b6e" />
+      <stop offset="100%" stop-color="#c2542d" />
+    </linearGradient>
+    <radialGradient id="tevNode" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#c9fdf8" />
+      <stop offset="60%" stop-color="#56ebe0" />
+      <stop offset="100%" stop-color="#24ada4" />
+    </radialGradient>
+  </defs>
+
+  
+  <polygon points="8,41.5 24,49.5 58,32.5 42,24.5" fill="#173e4c" opacity="0.14" />
+
+  
+  <polygon points="7,38 23,46 23,49 7,41" fill="#cbb69a" stroke="#1e515e" stroke-width="0.75" stroke-linejoin="round" />
+  <polygon points="23,46 46.8,34.1 46.8,37.1 23,49" fill="#b8a182" stroke="#1e515e" stroke-width="0.75" stroke-linejoin="round" />
+  <polygon points="46.8,34.1 57,29 57,32 46.8,37.1" fill="#2b616e" stroke="#1e515e" stroke-width="0.75" stroke-linejoin="round" />
+
+  
+  <path d="M 7,38 L 28.4,27.3 Q 31.2,28.5 30.8,26.1 L 46.8,34.1 Q 44.6,33.6 44.4,35.3 L 23,46 Z" fill="url(#tevIvory)" stroke="#1e515e" stroke-width="0.85" stroke-linejoin="round" />
+
+  
+  <path d="M 30.8,26.1 Q 33.0,26.6 33.2,24.9 L 41,21 L 57,29 L 49.2,32.9 Q 46.4,31.7 46.8,34.1 Z" fill="url(#tevStub)" stroke="#1e515e" stroke-width="0.85" stroke-linejoin="round" />
+
+  
+  <line x1="31.5" y1="26.5" x2="46.0" y2="33.7" stroke="#1e515e" stroke-width="0.75" stroke-dasharray="1.6 1.6" stroke-linecap="round" />
+
+  
+  <polygon points="11.2,35.9 14.8,34.1 30.8,42.1 27.2,43.9" fill="url(#tevTerra)" />
+
+  
+  <g stroke="#78929c" stroke-width="1.0" stroke-linecap="round">
+    <line x1="20.0" y1="34.2" x2="31.5" y2="39.9" />
+    <line x1="23.8" y1="32.3" x2="33.2" y2="37.0" />
+  </g>
+
+  
+  <g stroke="#fffdf9" stroke-width="0.9" stroke-linecap="round" opacity="0.8">
+    <line x1="39.5" y1="24.8" x2="49.5" y2="29.8" />
+    <line x1="42.5" y1="23.3" x2="50.5" y2="27.3" />
+  </g>
+
+  
+  <circle cx="30.8" cy="26.1" r="1.9" fill="url(#tevNode)" stroke="#1e515e" stroke-width="0.65" />
+</svg>

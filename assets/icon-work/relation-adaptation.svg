@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="SEN Adaptation Relation Icon">
+  <defs>
+    <linearGradient id="adpIvory" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffdf9" />
+      <stop offset="68%" stop-color="#f5ede0" />
+      <stop offset="100%" stop-color="#dfd0b8" />
+    </linearGradient>
+    <linearGradient id="adpTeal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7ec0cc" />
+      <stop offset="100%" stop-color="#3c7c8a" />
+    </linearGradient>
+    <linearGradient id="adpTerra" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f29b6e" />
+      <stop offset="100%" stop-color="#c2542d" />
+    </linearGradient>
+    <radialGradient id="adpNode" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#c9fdf8" />
+      <stop offset="60%" stop-color="#56ebe0" />
+      <stop offset="100%" stop-color="#24ada4" />
+    </radialGradient>
+  </defs>
+
+  
+  <polygon points="8,24.5 18,30 31,23.5 21,18" fill="#173e4c" opacity="0.12" />
+  <polygon points="27,46.5 42,54.5 58,46.5 43,38.5" fill="#173e4c" opacity="0.14" />
+
+  
+  <polygon points="8,19 18,24.5 18,28 8,22.5" fill="#d6c4a9" stroke="#1e515e" stroke-width="0.75" stroke-linejoin="round" />
+  <polygon points="18,24.5 30,18.5 30,22 18,28" fill="#bfa88a" stroke="#1e515e" stroke-width="0.75" stroke-linejoin="round" />
+  <polygon points="8,19 20,13 30,18.5 18,24.5" fill="url(#adpIvory)" stroke="#1e515e" stroke-width="0.8" stroke-linejoin="round" />
+  <g stroke="#78929c" stroke-width="0.9" stroke-linecap="round">
+    <line x1="14.2" y1="18.6" x2="21.5" y2="15.0" />
+    <line x1="17.2" y1="20.4" x2="23.2" y2="17.4" />
+  </g>
+
+  
+  <polygon points="28,41 42,48.5 42,52 28,44.5" fill="#35707d" stroke="#1e515e" stroke-width="0.75" stroke-linejoin="round" />
+  <polygon points="42,48.5 56,41.5 56,45 42,52" fill="#255561" stroke="#1e515e" stroke-width="0.75" stroke-linejoin="round" />
+  <polygon points="28,41 42,34 56,41.5 42,48.5" fill="url(#adpTeal)" stroke="#1e515e" stroke-width="0.85" stroke-linejoin="round" />
+  
+  <polygon points="35.2,41.2 42,37.8 48.8,41.4 42,44.8" fill="#fffdf9" stroke="#1e515e" stroke-width="0.6" stroke-linejoin="round" />
+  <polygon points="40.2,40.2 40.2,42.7 44.2,41.4" fill="url(#adpTerra)" />
+
+  
+  <path d="M 27.5,41.5 Q 15.5,41.5 14.5,29.5" fill="none" stroke="#45dbd0" stroke-width="1.05" stroke-linecap="round" />
+
+  
+  <path d="M 31.2,17.8 C 42.5,14.5 48.8,20.8 47.6,30.8" fill="none" stroke="#1e515e" stroke-width="2.7" stroke-linecap="round" />
+  <path d="M 31.2,17.8 C 42.5,14.5 48.8,20.8 47.6,30.8" fill="none" stroke="url(#adpTerra)" stroke-width="1.45" stroke-linecap="round" />
+  <polygon points="47.0,34.4 43.4,28.8 50.8,29.6" fill="url(#adpTerra)" stroke="#1e515e" stroke-width="0.75" stroke-linejoin="round" />
+
+  
+  <circle cx="30.0" cy="18.5" r="1.85" fill="url(#adpNode)" stroke="#1e515e" stroke-width="0.65" />
+  <circle cx="28.0" cy="41.0" r="1.85" fill="url(#adpNode)" stroke="#1e515e" stroke-width="0.65" />
+</svg>

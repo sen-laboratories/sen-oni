@@ -56,3 +56,16 @@ with arcs, which `topic.svg` has):
 
 The logo of the Habibi plugin (`sensei/plugins/habibi/images/habibi-logo.svg`, the owner's drawing), also the icon of the semantic type Bibliography and of BibTeX files. Made with the
 same two commands into `schema/icons/document.bibliography.hex` (11 KB).
+
+## Creative works (`entity-*.svg`, `relation-adaptation.svg`)
+
+The owner's drawings for the ontology `creative_work`, made into HVIF with the same two commands (`sento/tools/svg-prepare.py`, then `svg2hvif.py --rdef`; `svg-prepare.py` needs `shapely`, which the
+`.venv-linkml` of the repository has):
+
+| drawing | file in `schema/icons` | used by |
+| --- | --- | --- |
+| `entity-play.svg` | `x-vnd.sen-labs.entity.play.hex` | Play |
+| `entity-theatrical-production.svg` | `x-vnd.sen-labs.entity.theatrical-production.hex` | Theatrical Production |
+| `entity-theater-event.svg` | `x-vnd.sen-labs.entity.theater-event.hex` | Theater Event |
+| `relation-adaptation.svg` | `x-vnd.sen-labs.relation.adaptation.hex` | the relation Adaptation (replaces the earlier icon) |
+| `entity-creative-work.svg` | `x-vnd.sen-labs.entity.creative-work.hex` | Music Composition, Radio Play, Video Game (until they have icons of their own) |
