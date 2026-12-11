@@ -227,8 +227,6 @@ inline constexpr char kContribution[] = "relation/x-vnd.sen-labs.relation.contri
 inline constexpr char kReference[] = "relation/x-vnd.sen-labs.relation.reference";
 /** Description: a text (an abstract, a summary, a synopsis, a README) describes a thing; the kind says what the text is of it, the language that of the text. */
 inline constexpr char kDescription[] = "relation/x-vnd.sen-labs.relation.description";
-/** Adaptation: a work is based on another one (schema:isBasedOn): a movie on a novel or a play, a novel on a play, a series on a comic. The source is the work that adapts, the target the one it is based on. */
-inline constexpr char kAdaptation[] = "relation/x-vnd.sen-labs.relation.adaptation";
 /** Composition: relates a whole to its parts (a document and its sections, a calendar and its events). The relation has a nominal name; what a particular relation says is its label (contains, contained in). */
 inline constexpr char kContains[] = "relation/x-vnd.sen-labs.relation.contains";
 /** Document Reference: structural reference to a document outline element. */

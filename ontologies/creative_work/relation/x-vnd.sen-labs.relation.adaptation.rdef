@@ -1,12 +1,53 @@
-// Generated from schema/sen-core.yaml by oni_gen.py: do not edit.
+// Generated from schema/sen-creative-work.yaml by oni_gen.py: do not edit.
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "relation/x-vnd.sen-labs.relation.adaptation";
-resource(1, "META:L:DESC") #'MLDC' "a work is based on another one (schema:isBasedOn): a movie on a novel or a play, a novel on a play, a series on a comic. The source is the work that adapts, the target the one it is based on.";
+resource(1, "META:L:DESC") #'MLDC' "a work is based on another one (schema:isBasedOn): a movie on a novel or a play, a novel on a play, a series on a comic, a stage production on a play. The source is the work that adapts, the target the one it is based on.";
 resource(2, "META:S:DESC") #'MSDC' "Adaptation";
 resource(3, "META:PREF_APP") #'MSIG' "application/x-vnd.sen-plugin.sen-labs.work-navigator";
-resource(4, "SEN:REL:CONFIG") message(233) {
+resource(4, "META:ATTR_INFO") message(233) {
+	"attr:name" = "SEN:REL:Kind",
+	"attr:public_name" = "Kind",
+	"attr:type" = 'CSTR',
+	"attr:viewable" = true,
+	"attr:editable" = true,
+	"SEN:searchable" = false,
+	"SEN:is_list" = false,
+	"SEN:list_separator" = "",
+	"attr:width" = 120,
+	"attr:alignment" = 0,
+	"attr:display_as" = "",
+	"SEN:description" = "How the work was adapted - a film or stage adaptation, a novelization, a radio play, a libretto, a game, a remake, a translation.",
+	"type" = "relation/x-vnd.sen-labs.relation.adaptation"
+};
+resource(5, "SEN:ATTR:VALUES") message(233) {
+	"SEN:REL:Kind" = message('SAvl') {
+		"text" = "film adaptation",
+		"text" = "television adaptation",
+		"text" = "stage adaptation",
+		"text" = "novelization",
+		"text" = "comic adaptation",
+		"text" = "radio play",
+		"text" = "opera libretto",
+		"text" = "game adaptation",
+		"text" = "remake",
+		"text" = "translation",
+		"meaning" = "Q1257444",
+		"meaning" = "",
+		"meaning" = "",
+		"meaning" = "Q2421000",
+		"meaning" = "",
+		"meaning" = "",
+		"meaning" = "",
+		"meaning" = "",
+		"meaning" = "Q31235",
+		"meaning" = "",
+		"allow_custom" = true,
+		"allow_multiple" = false
+	}
+};
+resource(6, "SEN:REL:CONFIG") message(233) {
 	"SEN:lazy" = true,
 	"SEN:relation" = message('SCrd') {
 		"SEN:REL:Label" = "based on"
@@ -14,14 +55,24 @@ resource(4, "SEN:REL:CONFIG") message(233) {
 	"SEN:sourceTypes" = "entity/x-vnd.sen-labs.entity.book",
 	"SEN:sourceTypes" = "entity/x-vnd.sen-labs.entity.movie",
 	"SEN:sourceTypes" = "entity/x-vnd.sen-labs.entity.reference",
+	"SEN:sourceTypes" = "entity/x-vnd.sen-labs.entity.play",
+	"SEN:sourceTypes" = "entity/x-vnd.sen-labs.entity.theatrical-production",
+	"SEN:sourceTypes" = "entity/x-vnd.sen-labs.entity.music-composition",
+	"SEN:sourceTypes" = "entity/x-vnd.sen-labs.entity.radio-play",
+	"SEN:sourceTypes" = "entity/x-vnd.sen-labs.entity.video-game",
 	"SEN:targetTypes" = "entity/x-vnd.sen-labs.entity.book",
 	"SEN:targetTypes" = "entity/x-vnd.sen-labs.entity.movie",
 	"SEN:targetTypes" = "entity/x-vnd.sen-labs.entity.reference",
+	"SEN:targetTypes" = "entity/x-vnd.sen-labs.entity.play",
+	"SEN:targetTypes" = "entity/x-vnd.sen-labs.entity.theatrical-production",
+	"SEN:targetTypes" = "entity/x-vnd.sen-labs.entity.music-composition",
+	"SEN:targetTypes" = "entity/x-vnd.sen-labs.entity.radio-play",
+	"SEN:targetTypes" = "entity/x-vnd.sen-labs.entity.video-game",
 	"SEN:inverse" = message('SCrd') {
 		"SEN:REL:Label" = "adapted as"
 	}
 };
-resource(5, "META:ICON") #'VICN' array {
+resource(7, "META:ICON") #'VICN' array {
 	$"6E6369661301173E4C1C020006033BFEA73CDFAABCDFAA3BFEA749EC324965BA"
 	$"00FFF4CC8CFFF9E6FFFFFDF9020006023AAB8E3C05B1BC05B13AAB8E47C7D94A"
 	$"0402008CCAD4FF45859201245A68FF0118434DBD020006023AE05F3C06F9BC06"

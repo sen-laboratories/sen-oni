@@ -547,29 +547,6 @@ classes:
       inverse_uri: dcterms:description
       source_types: text/markdown,text/plain,text/html
 
-  Adaptation:
-    description: >-
-      a work is based on another one (schema:isBasedOn): a movie on a novel or a play, a novel on a play, a series on a comic. The source is the work that adapts, the target the one it is based on.
-    comments:
-      - >-
-        Between works of any medium, so the relation is of the core and no ontology of a medium owns it (Wikidata: based on, P144; BIBFRAME: derivative of). It is stored at the adapting work and
-        read as adapted as at the original. It is found lazily from an open source (the plugin Hashi asks Wikidata for the work, by the ids that the file already has: Wikidata,
-        TMDB, IMDb, OpenLibrary), never guessed from titles; a work that is not on the computer is a pending item and becomes a Book or a Movie (a play or a novel is a Book) when it is opened.
-    title: Adaptation
-    is_a: Relation
-    class_uri: schema:isBasedOn
-    annotations:
-      mime: relation/x-vnd.sen-labs.relation.adaptation
-      icon: x-vnd.sen-labs.relation.adaptation
-      app: application/x-vnd.sen-plugin.sen-labs.work-navigator
-      label: based on
-      inverse_label: adapted as
-      forward_uri: schema:isBasedOn
-      inverse_uri: bf:hasDerivative
-      lazy: true
-      source_types: entity/x-vnd.sen-labs.entity.book,entity/x-vnd.sen-labs.entity.movie,entity/x-vnd.sen-labs.entity.reference
-      target_types: entity/x-vnd.sen-labs.entity.book,entity/x-vnd.sen-labs.entity.movie,entity/x-vnd.sen-labs.entity.reference
-
   Contains:
     description: relates a whole to its parts (a document and its sections, a calendar and its events). The relation has a nominal name; what a particular relation says is its label (contains, contained in).
     title: Composition

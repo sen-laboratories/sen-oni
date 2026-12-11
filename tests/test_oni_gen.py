@@ -173,6 +173,29 @@ class ValidationTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as out:
             return oni_gen.generate(self.schema(body), out, None)
 
+    def test_a_mixin_gives_its_slots_to_the_classes_that_use_it_and_is_no_type(self):
+        files = self.generate('''
+            slots:
+              title: {title: Title, annotations: {attribute: "dc:title"}}
+              author: {title: Author, annotations: {attribute: "dc:creator", is_list: true}}
+            classes:
+              WorkMixin: {mixin: true, title: Work, slots: [title]}
+              A: {title: A, is_a: Entity, mixins: [WorkMixin], slot_usage: {plural: {ifabsent: "string(As)"}}, slots: [author], annotations: {mime: entity/x-a}}
+            ''')
+        rdefs = [text for path, text in files.items() if path.endswith('x-a.rdef')]
+        self.assertEqual(len(rdefs), 1)
+        self.assertIn('"dc:title"', rdefs[0])
+        self.assertIn('"dc:creator"', rdefs[0])
+        self.assertFalse([path for path in files if 'WorkMixin' in path or 'work' in os.path.basename(path).lower()])
+
+    def test_a_mixin_has_to_be_one(self):
+        with self.assertRaisesRegex(oni_gen.SchemaError, 'mixin'):
+            self.generate('''
+                classes:
+                  M: {title: M, is_a: Entity, slot_usage: {plural: {ifabsent: "string(Ms)"}}, annotations: {mime: entity/x-m}}
+                  A: {title: A, is_a: Entity, mixins: [M], slot_usage: {plural: {ifabsent: "string(As)"}}, annotations: {mime: entity/x-a}}
+                ''')
+
     def test_missing_mime_type(self):
         with self.assertRaisesRegex(oni_gen.SchemaError, 'mime'):
             self.generate('''

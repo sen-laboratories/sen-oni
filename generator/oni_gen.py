@@ -246,10 +246,27 @@ def kind_labels(sv, cls_name, enum_name):
     return labels
 
 
+def class_slots(sv, cls, path=()):
+    """The slots of a class, then those of its mixins (a mixin is a set of slots that several types share, without being a type: it has no MIME type of its own)."""
+    names = list(cls.slots or [])
+    for mixin_name in cls.mixins or []:
+        mixin = sv.get_class(mixin_name)
+        if mixin is None:
+            raise SchemaError(f'class {cls.name}: the mixin {mixin_name} is not in the schema')
+        if not mixin.mixin:
+            raise SchemaError(f'class {cls.name}: {mixin_name} is used as a mixin and has not "mixin: true"')
+        if mixin_name in path:
+            raise SchemaError(f'class {cls.name}: the mixin {mixin_name} uses itself')
+        names += [slot for slot in class_slots(sv, mixin, path + (mixin_name,)) if slot not in names]
+    return names
+
+
 def read_classes(sv, schema_dir):
     classes = []
     seen = {}
     for cls_name, cls in sv.schema.classes.items():
+        if cls.mixin:
+            continue
         mime = annotation(cls, 'mime')
         if not mime:
             raise SchemaError(f'class {cls_name} has no "mime" annotation (its MIME type)')
@@ -271,7 +288,7 @@ def read_classes(sv, schema_dir):
         for icon in (mc.icon, mc.folder_icon):
             if icon and not os.path.exists(os.path.join(schema_dir, 'icons', icon + '.hex')):
                 raise SchemaError(f'class {cls_name}: icon file icons/{icon}.hex does not exist')
-        mc.attributes = [each for slot in (cls.slots or []) if not is_type_property(sv.get_slot(slot)) for each in expand(read_attribute(sv, slot))]
+        mc.attributes = [each for slot in class_slots(sv, cls) if not is_type_property(sv.get_slot(slot)) for each in expand(read_attribute(sv, slot))]
         flags = {key: annotation(cls, key) for key in ('bidir', 'dynamic', 'contained', 'remote', 'inverse_only', 'lazy', 'label', 'inverse_label', 'materialise_as', 'opens_source',
                                                          'source_types', 'source_attributes', 'exclude_types', 'target_types', 'exclude_target_types', 'group')}
         kinds = annotation(cls, 'kind_labels')

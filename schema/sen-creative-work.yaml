@@ -1,0 +1,215 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
+#
+# The umbrella of the creative works. Books, movies, papers and the other media have their ontologies, which stay as they are and need nothing from this one. This ontology adds what
+# lies between them (the relation Adaptation, which any work can have to any other) and the media that no other ontology has yet (plays and their stagings, music, radio plays,
+# games). It is optional: nothing else needs it, but the plugin Hashi (adaptations) does.
+#
+# The mixin CreativeWorkMixin is the common trait of the works of this ontology (title, genre, date, language, where else it is known). It is a set of slots, no type: the media of
+# other ontologies keep their own slots, with the same attribute names (dc:title, schema:genre, schema:datePublished, schema:inLanguage, schema:sameAs), so that a column or a
+# query for the title or the genre finds a book, a movie and a play alike.
+id: https://sen-labs.org/ns/oni/creative_work
+name: sen_creative_work
+title: SEN Creative Work
+description: >-
+  Optional umbrella of the creative works: the relation Adaptation between works of any medium, and the plays, stage productions, music compositions, radio plays and games that
+  no other ontology has.
+version: 0.1.0
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  sen: https://sen-labs.org/ns/sen#
+  dc: http://purl.org/dc/elements/1.1/
+  dcterms: http://purl.org/dc/terms/
+  schema: https://schema.org/
+  drk: https://w3id.org/drk/ontology/
+  wd: http://www.wikidata.org/entity/
+  wdt: http://www.wikidata.org/prop/direct/
+  be: https://www.haiku-os.org/ns/be#
+default_prefix: sen
+default_range: string
+imports:
+  - linkml:types
+  - sen-core
+annotations:
+  oni_author: Gregor B. Rosenauer <gregor.rosenauer@gmail.com>
+  oni_stable: false
+  oni_schema_url: https://github.com/sen-laboratories/sen-oni/tree/main/schema/sen-creative-work.yaml
+
+enums:
+  AdaptationKind:
+    description: >-
+      How a work was adapted (the property Kind of the relation Adaptation; optional, and a kind that is not here can be typed). The kind says what the adapting work is of the original, so a
+      novel that a film is made into is a novelization. Where Wikidata has an item for the kind it is the meaning of the value.
+    permissible_values:
+      film_adaptation:
+        title: film adaptation
+        description: a film made from a novel, a play, a story or a comic
+        meaning: wd:Q1257444
+      television_adaptation:
+        title: television adaptation
+        description: a television film or series made from a work
+      stage_adaptation:
+        title: stage adaptation
+        description: a play or a musical made from a novel, a film or a story
+      novelization:
+        description: a novel written from a film, a series or a game
+        meaning: wd:Q2421000
+      comic_adaptation:
+        title: comic adaptation
+        description: a comic or a graphic novel made from a work
+      radio_play:
+        title: radio play
+        description: a radio drama or an audio play made from a work
+      opera_libretto:
+        title: opera libretto
+        description: an opera or its libretto made from a work
+      game_adaptation:
+        title: game adaptation
+        description: a game made from a work, or a work made from a game
+      remake:
+        description: a new version of an earlier film or series, with the same story
+        meaning: wd:Q31235
+      translation:
+        description: the work in another language
+
+slots:
+  # ---- what every creative work has (the same attributes as the books and movies: one name, one definition)
+  title:
+    description: The title of the work.
+    title: Title
+    slot_uri: dc:title
+    annotations: {attribute: "dc:title"}
+  description:
+    description: What the work is about.
+    title: Description
+    slot_uri: dc:description
+    annotations: {attribute: "dc:description", width: 200}
+  genre:
+    description: The genres of the work.
+    title: Genres
+    slot_uri: schema:genre
+    annotations: {attribute: "schema:genre", is_list: true}
+  date_published:
+    description: The date of the first publication or performance.
+    title: Published
+    slot_uri: schema:datePublished
+    range: date
+    annotations: {attribute: "schema:datePublished", width: 30}
+  in_language:
+    description: The languages of the work (the original one first), as language codes.
+    title: Languages
+    slot_uri: schema:inLanguage
+    annotations: {attribute: "schema:inLanguage", is_list: true, viewable: false}
+  same_as:
+    description: Where else the work is known (Wikidata, IMDb, TMDB, OpenLibrary), as a list of IRIs. The Wikidata item is what the plugin Hashi starts from.
+    title: Same As
+    slot_uri: schema:sameAs
+    annotations: {attribute: "schema:sameAs", is_list: true, viewable: false, width: 150}
+
+  # ---- of the media of this ontology (the people who made a work are people with a Contribution to it; the names are for when the entities are not made as files)
+  author:
+    description: The names of the authors of the play, when the people are not entities of their own.
+    title: Authors
+    slot_uri: schema:author
+    annotations: {attribute: "schema:author", is_list: true, viewable: false}
+  director:
+    description: The names of the directors when they are not entities of their own.
+    title: Directors
+    slot_uri: schema:director
+    annotations: {attribute: "schema:director", is_list: true, viewable: false}
+  theater_company:
+    description: The company that staged the production.
+    title: Theater Company
+    slot_uri: schema:producer
+    annotations: {attribute: "schema:producer"}
+  composer:
+    description: The names of the composers when they are not entities of their own.
+    title: Composers
+    slot_uri: schema:composer
+    annotations: {attribute: "schema:composer", is_list: true, viewable: false}
+
+  # ---- the property of the relation Adaptation
+  rel_adaptation_kind:
+    description: How the work was adapted - a film or stage adaptation, a novelization, a radio play, a libretto, a game, a remake, a translation.
+    title: Kind
+    range: AdaptationKind
+    annotations: {attribute: "SEN:REL:Kind", width: 120}
+
+classes:
+  CreativeWorkMixin:
+    description: The traits that the creative works of this ontology share. A set of slots, no type of its own.
+    title: Creative Work
+    mixin: true
+    class_uri: schema:CreativeWork
+    slots: [title, description, genre, date_published, in_language, same_as]
+
+  Play:
+    description: a play, the written dramatic work (a staging of it is a Theatrical Production)
+    title: Play
+    is_a: Entity
+    mixins: [CreativeWorkMixin]
+    class_uri: schema:Play
+    slots: [author]
+    slot_usage: {plural: {ifabsent: "string(Plays)"}}
+    annotations: {mime: entity/x-vnd.sen-labs.entity.play}
+  TheatricalProduction:
+    description: a staging of a play, with its director, company and season. It is based on the play (the relation Adaptation, of the kind stage adaptation), and a performance of it is an event.
+    title: Theatrical Production
+    is_a: Entity
+    mixins: [CreativeWorkMixin]
+    class_uri: drk:TheatricalProduction
+    slots: [director, theater_company]
+    slot_usage: {plural: {ifabsent: "string(Theatrical productions)"}}
+    annotations: {mime: entity/x-vnd.sen-labs.entity.theatrical-production}
+  MusicComposition:
+    description: a piece of music as a work (a recording or a score of it is a file)
+    title: Music Composition
+    is_a: Entity
+    mixins: [CreativeWorkMixin]
+    class_uri: schema:MusicComposition
+    slots: [composer]
+    slot_usage: {plural: {ifabsent: "string(Music compositions)"}}
+    annotations: {mime: entity/x-vnd.sen-labs.entity.music-composition}
+  RadioPlay:
+    description: a radio drama or an audio play
+    title: Radio Play
+    is_a: Entity
+    mixins: [CreativeWorkMixin]
+    class_uri: schema:RadioEpisode
+    slot_usage: {plural: {ifabsent: "string(Radio plays)"}}
+    annotations: {mime: entity/x-vnd.sen-labs.entity.radio-play}
+  VideoGame:
+    description: a video game
+    title: Video Game
+    is_a: Entity
+    mixins: [CreativeWorkMixin]
+    class_uri: schema:VideoGame
+    slot_usage: {plural: {ifabsent: "string(Video games)"}}
+    annotations: {mime: entity/x-vnd.sen-labs.entity.video-game}
+
+  Adaptation:
+    description: >-
+      a work is based on another one (schema:isBasedOn): a movie on a novel or a play, a novel on a play, a series on a comic, a stage production on a play. The source is the work that adapts,
+      the target the one it is based on.
+    comments:
+      - >-
+        Between works of any medium, so no ontology of a medium owns it (Wikidata: based on, P144; BIBFRAME: derivative of). It is stored at the adapting work and read as adapted as at
+        the original. It is found lazily from an open source (the plugin Hashi asks Wikidata for the work, by the ids that the file already has: Wikidata, TMDB, IMDb, OpenLibrary), never
+        guessed from titles; a work that is not on the computer is a pending item and becomes a Book or a Movie (a play or a novel is a Book) when it is opened. The types that it names
+        are those of the ontologies that are installed: a type that is not there is not offered.
+    title: Adaptation
+    is_a: Relation
+    class_uri: schema:isBasedOn
+    slots: [rel_adaptation_kind]
+    annotations:
+      mime: relation/x-vnd.sen-labs.relation.adaptation
+      icon: x-vnd.sen-labs.relation.adaptation
+      app: application/x-vnd.sen-plugin.sen-labs.work-navigator
+      label: based on
+      inverse_label: adapted as
+      forward_uri: schema:isBasedOn
+      inverse_uri: bf:hasDerivative
+      lazy: true
+      source_types: entity/x-vnd.sen-labs.entity.book,entity/x-vnd.sen-labs.entity.movie,entity/x-vnd.sen-labs.entity.reference,entity/x-vnd.sen-labs.entity.play,entity/x-vnd.sen-labs.entity.theatrical-production,entity/x-vnd.sen-labs.entity.music-composition,entity/x-vnd.sen-labs.entity.radio-play,entity/x-vnd.sen-labs.entity.video-game
+      target_types: entity/x-vnd.sen-labs.entity.book,entity/x-vnd.sen-labs.entity.movie,entity/x-vnd.sen-labs.entity.reference,entity/x-vnd.sen-labs.entity.play,entity/x-vnd.sen-labs.entity.theatrical-production,entity/x-vnd.sen-labs.entity.music-composition,entity/x-vnd.sen-labs.entity.radio-play,entity/x-vnd.sen-labs.entity.video-game
