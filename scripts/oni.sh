@@ -106,9 +106,10 @@ function set_attr()
 ATTR_TEMPLATE=SEN:onto:template
 TEMPLATES="$SETTINGS/Tracker/Tracker New Templates"
 
+# The name of the submenu: the name of the ontology as people read it (creative_work: "Creative work").
 function template_folder()
 {
-    local name=$1
+    local name=${1//_/ }
     echo "$TEMPLATES/$(echo "${name:0:1}" | tr '[:lower:]' '[:upper:]')${name:1}"
 }
 
