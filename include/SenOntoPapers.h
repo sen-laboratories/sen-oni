@@ -42,6 +42,8 @@ inline constexpr char kContentUrl[] = "schema:contentUrl";
 inline constexpr char kOaStatus[] = "SEN:oaStatus";
 /** How often the paper is cited. */
 inline constexpr char kCitationCount[] = "SEN:citationCount";
+/** How many pages the document has. */
+inline constexpr char kNumberOfPages[] = "schema:numberOfPages";
 /** The year of the work that a citation points to. */
 inline constexpr char kRelYear[] = "SEN:REL:year";
 /** The arXiv id of the paper, without the version (2106.01234; hep-th/9901001 for old ones). */

@@ -98,6 +98,12 @@ slots:
     title: Citations
     range: integer
     annotations: {attribute: "SEN:citationCount", editable: false, width: 50, alignment: 1}
+  number_of_pages:
+    description: How many pages the document has.
+    title: Pages
+    slot_uri: schema:numberOfPages
+    range: integer
+    annotations: {attribute: "schema:numberOfPages", editable: false, viewable: false, width: 30}
   rel_year:
     description: The year of the work that a citation points to.
     title: Year
@@ -156,7 +162,7 @@ classes:
         (PDF, EPUB).
     title: Scientific Paper
     is_a: Document
-    slots: [identifier, title, creator, date, venue, citation_count, oa_status, subject, publisher, language, kind, url, content_url]
+    slots: [identifier, title, creator, date, venue, citation_count, number_of_pages, oa_status, subject, publisher, language, kind, url, content_url]
     # (the icon is File_Text_Open.svg from https://github.com/darealshinji/haiku-icons, MIT license, see the README)
     annotations: {mime: document/scientific-paper, icon: document.scientific-paper}
 
@@ -205,7 +211,7 @@ classes:
     title: Reference
     is_a: Entity
     class_uri: fabio:Work
-    slots: [title, creator, date, identifier, arxiv_id, openalex_id, venue, kind, publisher, language, citation_count, oa_status, subject, url, content_url, bibliographic_citation]
+    slots: [title, creator, date, identifier, arxiv_id, openalex_id, venue, kind, publisher, language, citation_count, number_of_pages, oa_status, subject, url, content_url, bibliographic_citation]
     slot_usage: {plural: {ifabsent: "string(References)"}}
     # (the drawings of the icons of Reference, Citation and Publication: assets/icon-work, see its README)
     annotations: {mime: entity/x-vnd.sen-labs.entity.reference, icon: x-vnd.sen-labs.entity.reference}
