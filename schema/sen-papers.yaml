@@ -21,6 +21,7 @@ prefixes:
   cito: http://purl.org/spar/cito/
   fabio: http://purl.org/spar/fabio/
   biro: http://purl.org/spar/biro/
+  bibo: http://purl.org/ontology/bibo/
   be: https://www.haiku-os.org/ns/be#
 default_prefix: sen
 default_range: string
@@ -146,6 +147,22 @@ slots:
     range: VersionStage
     annotations: {attribute: "SEN:REL:versionStage", width: 110, allow_custom: false}
 
+  rel_notice_type:
+    description: What the publisher calls the notice (correction, erratum, addendum).
+    title: Kind of Notice
+    annotations: {attribute: "SEN:REL:noticeType", width: 130}
+  rel_notice_date:
+    description: Day of the notice.
+    title: Notice Date
+    range: date
+    annotations: {attribute: "SEN:REL:noticeDate", width: 100}
+  status:
+    description: What a later notice says of the work.
+    title: Status
+    slot_uri: bibo:status
+    range: WorkStatus
+    annotations: {attribute: "bibo:status", width: 90, searchable: true, allow_custom: false}
+
 classes:
   Document:
     description: Documents that SEN knows more about than their file format tells.
@@ -162,7 +179,7 @@ classes:
         (PDF, EPUB).
     title: Scientific Paper
     is_a: Document
-    slots: [identifier, title, creator, date, venue, citation_count, number_of_pages, oa_status, subject, publisher, language, kind, url, content_url]
+    slots: [identifier, title, creator, date, venue, citation_count, number_of_pages, oa_status, subject, publisher, language, kind, url, content_url, status]
     # (the icon is File_Text_Open.svg from https://github.com/darealshinji/haiku-icons, MIT license, see the README)
     annotations: {mime: document/scientific-paper, icon: document.scientific-paper}
 
@@ -211,7 +228,7 @@ classes:
     title: Reference
     is_a: Entity
     class_uri: fabio:Work
-    slots: [title, creator, date, identifier, arxiv_id, openalex_id, venue, kind, publisher, language, citation_count, number_of_pages, oa_status, subject, url, content_url, bibliographic_citation]
+    slots: [title, creator, date, identifier, arxiv_id, openalex_id, venue, kind, publisher, language, citation_count, number_of_pages, oa_status, subject, url, content_url, bibliographic_citation, status]
     slot_usage: {plural: {ifabsent: "string(References)"}}
     # (the drawings of the icons of Reference, Citation and Publication: assets/icon-work, see its README)
     annotations: {mime: entity/x-vnd.sen-labs.entity.reference, icon: x-vnd.sen-labs.entity.reference}
@@ -274,7 +291,77 @@ classes:
       source_types: entity/x-vnd.sen-labs.entity.reference,document/scientific-paper,application/pdf,application/epub+zip
       target_types: entity/x-vnd.sen-labs.entity.institution
 
+  Retraction:
+    description: a notice withdraws a work (CiTO retracts).
+    comments:
+      - >-
+        From the Reference of the notice to the Reference of the work that it retracts, as Crossref has it (also the findings of Retraction Watch). Paperboy makes it when it enriches
+        either of the two.
+    title: Retraction
+    is_a: Relation
+    class_uri: cito:retracts
+    slots: [rel_notice_date]
+    annotations:
+      mime: relation/x-vnd.sen-labs.relation.retracts
+      app: application/x-vnd.sen-plugin.sen-labs.reference-navigator
+      icon: x-vnd.sen-labs.relation.citation
+      label: retracts
+      inverse_label: retracted by
+      source_types: entity/x-vnd.sen-labs.entity.reference
+      target_types: entity/x-vnd.sen-labs.entity.reference
+
+  Revision:
+    description: a notice corrects or adds to a work (CiTO updates).
+    comments:
+      - >-
+        A correction, erratum, addendum or expression of concern: from the Reference of the notice to the Reference of the work. What the publisher calls it is in the relation.
+    title: Revision
+    is_a: Relation
+    class_uri: cito:updates
+    slots: [rel_notice_type, rel_notice_date]
+    annotations:
+      mime: relation/x-vnd.sen-labs.relation.updates
+      app: application/x-vnd.sen-plugin.sen-labs.reference-navigator
+      icon: x-vnd.sen-labs.relation.citation
+      label: updates
+      inverse_label: updated by
+      source_types: entity/x-vnd.sen-labs.entity.reference
+      target_types: entity/x-vnd.sen-labs.entity.reference
+
+  Supersession:
+    description: a work replaces an earlier one (a new version or edition of it).
+    comments:
+      - >-
+        Between two works that are published under their own identifiers. The preprint and the final PDF of one work are not this: they are two publications of one Reference.
+    title: Supersession
+    is_a: Relation
+    class_uri: dcterms:replaces
+    slots: [rel_notice_date]
+    annotations:
+      mime: relation/x-vnd.sen-labs.relation.supersedes
+      app: application/x-vnd.sen-plugin.sen-labs.reference-navigator
+      icon: x-vnd.sen-labs.relation.citation
+      label: supersedes
+      inverse_label: superseded by
+      source_types: entity/x-vnd.sen-labs.entity.reference
+      target_types: entity/x-vnd.sen-labs.entity.reference
+
 enums:
+  WorkStatus:
+    description: The state of a published work, when a later notice changed it. A work without it is as it was published.
+    permissible_values:
+      retracted:
+        title: retracted
+        description: the work was withdrawn
+      concern:
+        title: expression of concern
+        description: the publisher or a watchdog doubts the work
+      superseded:
+        title: superseded
+        description: a newer version or edition replaces the work
+      corrected:
+        title: corrected
+        description: a correction or erratum was published
   CitationIntent:
     description: Why a work cites another one, as terms of the Citation Typing Ontology (CiTO); the term is stored, its words are shown.
     permissible_values:

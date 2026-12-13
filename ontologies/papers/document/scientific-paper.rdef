@@ -20,6 +20,7 @@ resource(3, "META:ATTR_INFO") message(233) {
 	"attr:name" = "dc:type",
 	"attr:name" = "schema:url",
 	"attr:name" = "schema:contentUrl",
+	"attr:name" = "bibo:status",
 	"attr:public_name" = "DOI",
 	"attr:public_name" = "Title",
 	"attr:public_name" = "Authors",
@@ -34,6 +35,7 @@ resource(3, "META:ATTR_INFO") message(233) {
 	"attr:public_name" = "Kind of Work",
 	"attr:public_name" = "Source",
 	"attr:public_name" = "Full text",
+	"attr:public_name" = "Status",
 	"attr:type" = 'CSTR',
 	"attr:type" = 'CSTR',
 	"attr:type" = 'CSTR',
@@ -48,6 +50,7 @@ resource(3, "META:ATTR_INFO") message(233) {
 	"attr:type" = 'CSTR',
 	"attr:type" = 'CSTR',
 	"attr:type" = 'CSTR',
+	"attr:type" = 'CSTR',
 	"attr:viewable" = true,
 	"attr:viewable" = true,
 	"attr:viewable" = true,
@@ -62,6 +65,7 @@ resource(3, "META:ATTR_INFO") message(233) {
 	"attr:viewable" = false,
 	"attr:viewable" = false,
 	"attr:viewable" = false,
+	"attr:viewable" = true,
 	"attr:editable" = true,
 	"attr:editable" = true,
 	"attr:editable" = true,
@@ -70,6 +74,7 @@ resource(3, "META:ATTR_INFO") message(233) {
 	"attr:editable" = false,
 	"attr:editable" = false,
 	"attr:editable" = false,
+	"attr:editable" = true,
 	"attr:editable" = true,
 	"attr:editable" = true,
 	"attr:editable" = true,
@@ -90,6 +95,7 @@ resource(3, "META:ATTR_INFO") message(233) {
 	"SEN:searchable" = false,
 	"SEN:searchable" = false,
 	"SEN:searchable" = false,
+	"SEN:searchable" = true,
 	"SEN:is_list" = false,
 	"SEN:is_list" = false,
 	"SEN:is_list" = true,
@@ -104,6 +110,7 @@ resource(3, "META:ATTR_INFO") message(233) {
 	"SEN:is_list" = false,
 	"SEN:is_list" = false,
 	"SEN:is_list" = false,
+	"SEN:is_list" = false,
 	"SEN:list_separator" = "",
 	"SEN:list_separator" = "",
 	"SEN:list_separator" = ",",
@@ -115,6 +122,7 @@ resource(3, "META:ATTR_INFO") message(233) {
 	"SEN:list_separator" = ",",
 	"SEN:list_separator" = ",",
 	"SEN:list_separator" = ",",
+	"SEN:list_separator" = "",
 	"SEN:list_separator" = "",
 	"SEN:list_separator" = "",
 	"SEN:list_separator" = "",
@@ -132,6 +140,7 @@ resource(3, "META:ATTR_INFO") message(233) {
 	"attr:width" = 108,
 	"attr:width" = 160,
 	"attr:width" = 160,
+	"attr:width" = 90,
 	"attr:alignment" = 0,
 	"attr:alignment" = 0,
 	"attr:alignment" = 0,
@@ -146,10 +155,12 @@ resource(3, "META:ATTR_INFO") message(233) {
 	"attr:alignment" = 0,
 	"attr:alignment" = 0,
 	"attr:alignment" = 0,
+	"attr:alignment" = 0,
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "date",
+	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
@@ -174,9 +185,24 @@ resource(3, "META:ATTR_INFO") message(233) {
 	"SEN:description" = "The kind of work (article, preprint, book-chapter, ...).",
 	"SEN:description" = "The page about the paper (abstract and other data), that of its DOI where it has one.",
 	"SEN:description" = "Direct link to a PDF of a free copy, the best one that there is.",
+	"SEN:description" = "What a later notice says of the work.",
 	"type" = "document/scientific-paper"
 };
-resource(4, "META:ICON") #'VICN' array {
+resource(4, "SEN:ATTR:VALUES") message(233) {
+	"bibo:status" = message('SAvl') {
+		"text" = "retracted",
+		"text" = "expression of concern",
+		"text" = "superseded",
+		"text" = "corrected",
+		"meaning" = "",
+		"meaning" = "",
+		"meaning" = "",
+		"meaning" = "",
+		"allow_custom" = false,
+		"allow_multiple" = false
+	}
+};
+resource(5, "META:ICON") #'VICN' array {
 	$"6E636966080401910401FF020102020000003CAA99BE491D0000004940004A30"
 	$"007DF1B706FFFFFFFCC0FF0200020338D28F3CD147BCD14738D28F4CD12846C6"
 	$"1400FFEFA5FFBDFFFCC0FFFFFFF890FF020012023A55C3BAC23D3AC23D3A55C3"

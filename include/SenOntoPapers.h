@@ -60,6 +60,12 @@ inline constexpr char kRelInfluential[] = "SEN:REL:influential";
 inline constexpr char kRelMarker[] = "SEN:REL:marker";
 /** Which version of the work the file is (preprint, accepted manuscript, version of record). */
 inline constexpr char kRelVersionStage[] = "SEN:REL:versionStage";
+/** What the publisher calls the notice (correction, erratum, addendum). */
+inline constexpr char kRelNoticeType[] = "SEN:REL:noticeType";
+/** Day of the notice. */
+inline constexpr char kRelNoticeDate[] = "SEN:REL:noticeDate";
+/** What a later notice says of the work. */
+inline constexpr char kStatus[] = "bibo:status";
 }	// namespace attr
 
 #pragma GCC diagnostic push
@@ -75,6 +81,7 @@ inline constexpr Index kIndices[] = {
 	{attr::kIdentifier, 'CSTR'},
 	{attr::kArxivId, 'CSTR'},
 	{attr::kOpenalexId, 'CSTR'},
+	{attr::kStatus, 'CSTR'},
 };
 inline constexpr unsigned kIndexCount = sizeof(kIndices) / sizeof(kIndices[0]);
 
@@ -86,6 +93,14 @@ struct Value {
 	const char* text;
 	const char* wikidata;
 };
+/** The state of a published work, when a later notice changed it. A work without it is as it was published. */
+inline constexpr Value kWorkStatus[] = {
+	{"retracted", ""},
+	{"expression of concern", ""},
+	{"superseded", ""},
+	{"corrected", ""},
+};
+inline constexpr unsigned kWorkStatusCount = sizeof(kWorkStatus) / sizeof(kWorkStatus[0]);
 /** Why a work cites another one, as terms of the Citation Typing Ontology (CiTO); the term is stored, its words are shown. */
 inline constexpr Value kCitationIntent[] = {
 	{"cites", ""},
@@ -135,6 +150,12 @@ inline constexpr char kCitation[] = "relation/x-vnd.sen-labs.relation.citation";
 inline constexpr char kPublication[] = "relation/x-vnd.sen-labs.relation.example-of-work";
 /** Source Institution: the institution that a paper comes from: where its authors worked on it, as the paper names it (schema:sourceOrganization, "the organization on whose behalf the creator was working"; bibliometrics says the institutional affiliation of a paper). The paper says it and holds it; the institution does not list its papers (thousands of them): they are found by query */
 inline constexpr char kSourceInstitution[] = "relation/x-vnd.sen-labs.relation.source-institution";
+/** Retraction: a notice withdraws a work (CiTO retracts). */
+inline constexpr char kRetraction[] = "relation/x-vnd.sen-labs.relation.retracts";
+/** Revision: a notice corrects or adds to a work (CiTO updates). */
+inline constexpr char kRevision[] = "relation/x-vnd.sen-labs.relation.updates";
+/** Supersession: a work replaces an earlier one (a new version or edition of it). */
+inline constexpr char kSupersession[] = "relation/x-vnd.sen-labs.relation.supersedes";
 }	// namespace mime
 
 }	// namespace papers
