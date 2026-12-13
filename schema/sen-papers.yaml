@@ -230,7 +230,7 @@ classes:
     class_uri: fabio:Work
     slots: [title, creator, date, identifier, arxiv_id, openalex_id, venue, kind, publisher, language, citation_count, number_of_pages, oa_status, subject, url, content_url, bibliographic_citation, status]
     slot_usage: {plural: {ifabsent: "string(References)"}}
-    # (the drawings of the icons of Reference, Citation and Publication: assets/icon-work, see its README)
+    # (the drawings of the icons of this ontology: ontologies/papers/images, see assets/icon-work/README.md)
     annotations: {mime: entity/x-vnd.sen-labs.entity.reference, icon: x-vnd.sen-labs.entity.reference}
 
   Citation:
@@ -304,7 +304,7 @@ classes:
     annotations:
       mime: relation/x-vnd.sen-labs.relation.retracts
       app: application/x-vnd.sen-plugin.sen-labs.reference-navigator
-      icon: x-vnd.sen-labs.relation.citation
+      icon: x-vnd.sen-labs.relation.retracts
       label: retracts
       inverse_label: retracted by
       source_types: entity/x-vnd.sen-labs.entity.reference
@@ -322,7 +322,7 @@ classes:
     annotations:
       mime: relation/x-vnd.sen-labs.relation.updates
       app: application/x-vnd.sen-plugin.sen-labs.reference-navigator
-      icon: x-vnd.sen-labs.relation.citation
+      icon: x-vnd.sen-labs.relation.updates
       label: updates
       inverse_label: updated by
       source_types: entity/x-vnd.sen-labs.entity.reference
@@ -340,7 +340,7 @@ classes:
     annotations:
       mime: relation/x-vnd.sen-labs.relation.supersedes
       app: application/x-vnd.sen-plugin.sen-labs.reference-navigator
-      icon: x-vnd.sen-labs.relation.citation
+      icon: x-vnd.sen-labs.relation.supersedes
       label: supersedes
       inverse_label: superseded by
       source_types: entity/x-vnd.sen-labs.entity.reference
