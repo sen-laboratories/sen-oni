@@ -62,7 +62,7 @@ classes:
     description: a dated note, for looking back, logging the day or planning
     comments:
       - >-
-        A Markdown file (text/markdown) with this semantic type (META:TYPE). It is made by the Daily Note item of the SEN menu from a template, and edited in Shoji or any
+        A Markdown file (text/markdown) with this semantic type (META:TYPE). It is made by the Add Journal Entry item of the SEN menu from a template, and edited in Shoji or any
         text editor.
     title: Journal Entry
     is_a: Entity

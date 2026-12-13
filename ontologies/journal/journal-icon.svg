@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="SEN Journal Entry Menu Icon">
+  <defs>
+    
+    <linearGradient id="jrnPage" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffdf9" />
+      <stop offset="68%" stop-color="#f5ede0" />
+      <stop offset="100%" stop-color="#dfd0b6" />
+    </linearGradient>
+    <linearGradient id="jrnFold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e8dcc8" />
+      <stop offset="100%" stop-color="#c2b094" />
+    </linearGradient>
+
+    
+    <linearGradient id="jrnTeal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#569aa8" />
+      <stop offset="100%" stop-color="#215664" />
+    </linearGradient>
+
+    
+    <linearGradient id="jrnTerra" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f29b6e" />
+      <stop offset="100%" stop-color="#b84a27" />
+    </linearGradient>
+
+    
+    <linearGradient id="jrnNib" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fae094" />
+      <stop offset="100%" stop-color="#c98228" />
+    </linearGradient>
+
+    
+    <radialGradient id="jrnNode" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#c9fdf8" />
+      <stop offset="60%" stop-color="#56ebe0" />
+      <stop offset="100%" stop-color="#24ada4" />
+    </radialGradient>
+  </defs>
+
+  
+  <polygon points="10,49 42,57 48,52.5 16,44.5" fill="#0b242c" opacity="0.16" />
+
+  
+  <polygon points="15.5,11.2 44.5,17.4 39.2,54.2 10.2,48.0" fill="#d4c2a5" stroke="#133a47" stroke-width="0.85" stroke-linejoin="round" />
+
+  
+  <polygon points="13,9 36.5,14.0 43.2,21.8 37.8,52.2 8.8,46.0" fill="url(#jrnPage)" stroke="#133a47" stroke-width="1.0" stroke-linejoin="round" />
+
+  
+  <polygon points="36.5,14.0 35.2,20.2 43.2,21.8" fill="url(#jrnFold)" stroke="#133a47" stroke-width="0.85" stroke-linejoin="round" />
+
+  
+  <polygon points="15.6,15.2 32.6,18.8 31.9,22.2 14.9,18.6" fill="url(#jrnTeal)" />
+
+  
+  <g stroke="#69828c" stroke-width="1.05" stroke-linecap="round">
+    <line x1="14.2" y1="25.0" x2="35.8" y2="29.6" />
+    <line x1="13.4" y1="29.6" x2="34.2" y2="34.0" />
+    <line x1="12.6" y1="34.2" x2="29.0" y2="37.7" />
+    <line x1="11.8" y1="38.8" x2="23.5" y2="41.3" />
+  </g>
+
+  
+  <path d="M 11.4,42.2 Q 16.5,41.8 20.5,43.4 Q 24.5,45.0 29.2,44.2" fill="none" stroke="#b84a27" stroke-width="1.25" stroke-linecap="round" />
+
+  
+  <line x1="13" y1="9" x2="36.5" y2="14.0" stroke="#45dbd0" stroke-width="0.85" opacity="0.85" />
+  <circle cx="13" cy="9" r="1.8" fill="url(#jrnNode)" stroke="#133a47" stroke-width="0.65" />
+  <circle cx="8.8" cy="46.0" r="1.7" fill="url(#jrnNode)" stroke="#133a47" stroke-width="0.65" />
+
+  
+  
+  
+  <g stroke="#133a47" stroke-linejoin="round" stroke-linecap="round">
+    
+    <polygon points="31.5,44.8 54.5,24.2 56.5,26.2 33.0,45.6" fill="#0b242c" opacity="0.14" stroke="none" />
+
+    
+    <polygon points="29.6,44.0 32.8,37.8 36.2,41.2" fill="url(#jrnNib)" stroke-width="0.85" />
+    <line x1="29.8" y1="43.8" x2="33.4" y2="40.2" stroke-width="0.65" />
+
+    
+    <polygon points="32.8,37.8 49.2,21.4 52.6,24.8 36.2,41.2" fill="url(#jrnTeal)" stroke-width="0.95" />
+
+    
+    <polygon points="48.2,22.4 49.6,21.0 53.0,24.4 51.6,25.8" fill="url(#jrnNib)" stroke-width="0.7" />
+    <path d="M 49.6,21.0 L 54.4,16.2 C 55.6,15.0 57.4,15.2 58.3,16.1 C 59.2,17.0 59.4,18.8 58.2,20.0 L 53.4,24.8 Z" fill="url(#jrnTerra)" stroke-width="0.95" />
+  </g>
+</svg>
