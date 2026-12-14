@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="SEN Radio Play Entity Icon">
+  <defs>
+    <linearGradient id="radTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffdf9" />
+      <stop offset="70%" stop-color="#f5ede0" />
+      <stop offset="100%" stop-color="#e3d5be" />
+    </linearGradient>
+    <linearGradient id="radFront" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7efe2" />
+      <stop offset="100%" stop-color="#dccbb0" />
+    </linearGradient>
+    <linearGradient id="radSide" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d4c0a1" />
+      <stop offset="100%" stop-color="#b59d7c" />
+    </linearGradient>
+    <linearGradient id="radScreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#87c7d2" />
+      <stop offset="100%" stop-color="#3c7c8a" />
+    </linearGradient>
+    <linearGradient id="radTerra" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f29b6e" />
+      <stop offset="100%" stop-color="#c2542d" />
+    </linearGradient>
+    <radialGradient id="radNode" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#c9fdf8" />
+      <stop offset="60%" stop-color="#56ebe0" />
+      <stop offset="100%" stop-color="#24ada4" />
+    </radialGradient>
+  </defs>
+
+  
+  <polygon points="8,44.5 36,58.5 54,49.5 26,35.5" fill="#173e4c" opacity="0.14" />
+
+  
+  <line x1="36.0" y1="22.8" x2="46.0" y2="10.2" stroke="#1e515e" stroke-width="1.1" stroke-linecap="round" />
+  <circle cx="46.0" cy="10.2" r="1.45" fill="url(#radTerra)" stroke="#1e515e" stroke-width="0.6" />
+
+  
+  
+  <polygon points="8,25 24,17 52,31 36,39" fill="url(#radTop)" stroke="#1e515e" stroke-width="0.85" stroke-linejoin="round" />
+  
+  <polygon points="8,25 36,39 36,55 8,41" fill="url(#radFront)" stroke="#1e515e" stroke-width="0.85" stroke-linejoin="round" />
+  
+  <polygon points="36,39 52,31 52,47 36,55" fill="url(#radSide)" stroke="#1e515e" stroke-width="0.85" stroke-linejoin="round" />
+
+  
+  <polygon points="10.6,29.2 27.6,37.7 27.6,48.5 10.6,40.0" fill="url(#radScreen)" stroke="#1e515e" stroke-width="0.75" stroke-linejoin="round" />
+
+  
+  <g transform="matrix(0.894 0.447 0 1 18.8 38.6)">
+    
+    <path d="M -5.8,4.2 L -5.8,1.8 C -5.8,-1.8 -3.8,-4.2 -0.8,-4.2 C 1.2,-4.2 2.4,-2.8 2.6,-1.2 L 3.8,0.1 L 2.5,0.7 L 2.6,1.6 L 1.4,2.0 L 2.4,2.8 C 1.8,3.8 0.5,4.2 -1.0,4.2 Z" fill="#fffdf9" stroke="#1e515e" stroke-width="0.55" stroke-linejoin="round" />
+    
+    <circle cx="0.6" cy="-1.5" r="0.55" fill="#1e515e" />
+    
+    <path d="M 4.4,0.4 Q 5.5,1.4 4.4,2.4" fill="none" stroke="#fff4cc" stroke-width="0.8" stroke-linecap="round" />
+    <path d="M 6.0,-0.4 Q 7.7,1.4 6.0,3.2" fill="none" stroke="#c9fdf8" stroke-width="0.75" stroke-linecap="round" />
+  </g>
+
+  
+  <ellipse cx="31.8" cy="42.4" rx="1.65" ry="2.0" transform="rotate(-22 31.8 42.4)" fill="url(#radTerra)" stroke="#1e515e" stroke-width="0.6" />
+  <ellipse cx="31.8" cy="48.2" rx="1.65" ry="2.0" transform="rotate(-22 31.8 48.2)" fill="url(#radTerra)" stroke="#1e515e" stroke-width="0.6" />
+
+  
+  <polyline points="8,25 24,17 52,31 36,39 8,25" fill="none" stroke="#45dbd0" stroke-width="0.65" opacity="0.65" />
+
+  
+  <g fill="url(#radNode)" stroke="#1e515e" stroke-width="0.6">
+    <circle cx="24" cy="17" r="1.6" />
+    <circle cx="8" cy="25" r="1.6" />
+    <circle cx="52" cy="31" r="1.6" />
+    <circle cx="36" cy="39" r="1.75" />
+    <circle cx="8" cy="41" r="1.6" />
+    <circle cx="36" cy="55" r="1.75" />
+    <circle cx="52" cy="47" r="1.6" />
+  </g>
+</svg>

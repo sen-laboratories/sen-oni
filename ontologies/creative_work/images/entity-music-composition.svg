@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="SEN Music Composition Entity Icon">
+  <defs>
+    <linearGradient id="musPaper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffdf9" />
+      <stop offset="68%" stop-color="#f5ede0" />
+      <stop offset="100%" stop-color="#dfd0b8" />
+    </linearGradient>
+    <linearGradient id="musTeal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7ec0cc" />
+      <stop offset="100%" stop-color="#3c7c8a" />
+    </linearGradient>
+    
+    <radialGradient id="musNode" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#e4fcf9" />
+      <stop offset="58%" stop-color="#90ded7" />
+      <stop offset="100%" stop-color="#52b5ad" />
+    </radialGradient>
+  </defs>
+
+  
+  <polygon points="12.5,50 44.5,57.5 50.5,53 18.5,45.5" fill="#173e4c" opacity="0.14" />
+
+  
+  <polygon points="18.0,10.8 48.0,17.2 42.4,54.2 12.4,47.8" fill="#d9c8ae" stroke="#1e515e" stroke-width="0.75" stroke-linejoin="round" />
+
+  
+  <polygon points="15.2,8.5 46.2,15.0 40.6,52.0 9.6,45.5" fill="url(#musPaper)" stroke="#1e515e" stroke-width="0.85" stroke-linejoin="round" />
+
+  
+  <polygon points="17.8,11.8 42.0,16.9 41.6,19.3 17.4,14.2" fill="url(#musTeal)" />
+
+  
+  <g stroke="#7c96a0" stroke-width="0.7" stroke-linecap="round" opacity="0.8">
+    <line x1="15.6" y1="22.0" x2="41.6" y2="27.5" />
+    <line x1="15.0" y1="25.8" x2="41.0" y2="31.3" />
+    <line x1="14.4" y1="29.6" x2="40.4" y2="35.1" />
+    <line x1="13.8" y1="33.4" x2="39.8" y2="38.9" />
+    <line x1="13.2" y1="37.2" x2="39.2" y2="42.7" />
+  </g>
+
+  
+  <path d="M 19.0,37.4 Q 26.2,46.8 35.3,44.7" fill="none" stroke="#6ce6dc" stroke-width="2.0" stroke-linecap="round" opacity="0.28" />
+  <path d="M 19.0,37.4 Q 26.2,46.8 35.3,44.7" fill="none" stroke="#3ebfb6" stroke-width="0.9" stroke-linecap="round" />
+
+  
+  <g fill="none" stroke="#f0885a" stroke-width="1.2" stroke-linecap="round">
+    <line x1="21.1" y1="34.9" x2="22.6" y2="24.9" />
+    <line x1="29.5" y1="32.75" x2="31.0" y2="22.75" />
+    <line x1="37.4" y1="42.3" x2="38.9" y2="32.3" />
+  </g>
+
+  
+  <polyline points="22.6,24.9 31.0,22.75 38.9,32.3" fill="none" stroke="#78f2e7" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.30" />
+  <polyline points="22.6,24.9 31.0,22.75 38.9,32.3" fill="none" stroke="#4de3d7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.52" />
+  <polyline points="22.6,24.9 31.0,22.75 38.9,32.3" fill="none" stroke="#2fb8ae" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" />
+
+  
+  <g fill="#d4fcf8" opacity="0.85">
+    <circle cx="22.6" cy="24.9" r="0.65" />
+    <circle cx="31.0" cy="22.75" r="0.7" />
+    <circle cx="38.9" cy="32.3" r="0.65" />
+  </g>
+
+  
+  <g fill="url(#musNode)" stroke="#3a6d7a" stroke-width="0.62">
+    <circle cx="19.0" cy="34.5" r="2.45" />
+    <circle cx="27.4" cy="32.35" r="2.55" />
+    <circle cx="35.3" cy="41.9" r="2.45" />
+  </g>
+</svg>
