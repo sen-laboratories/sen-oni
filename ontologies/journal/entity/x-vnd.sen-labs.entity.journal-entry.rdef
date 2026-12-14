@@ -64,7 +64,7 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"SEN:description" = "The title of the entry.",
 	"SEN:description" = "The day that the entry is about, which may be in the past or the future.",
-	"SEN:description" = "Whether the entry looks back, logs the day or plans.",
+	"SEN:description" = "Whether the entry looks back, logs the day, plans or keeps a spark.",
 	"SEN:description" = "Tags, separated by commas; each becomes a label of the entry.",
 	"SEN:description" = "The template that the entry was made from.",
 	"type" = "entity/x-vnd.sen-labs.entity.journal-entry"
@@ -74,6 +74,8 @@ resource(5, "SEN:ATTR:VALUES") message(233) {
 		"text" = "log",
 		"text" = "reflection",
 		"text" = "plan",
+		"text" = "spark",
+		"meaning" = "",
 		"meaning" = "",
 		"meaning" = "",
 		"meaning" = "",

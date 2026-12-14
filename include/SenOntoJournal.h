@@ -20,7 +20,7 @@ namespace attr {
 inline constexpr char kTitle[] = "dc:title";
 /** The day that the entry is about, which may be in the past or the future. */
 inline constexpr char kDate[] = "dc:date";
-/** Whether the entry looks back, logs the day or plans. */
+/** Whether the entry looks back, logs the day, plans or keeps a spark. */
 inline constexpr char kEntryKind[] = "SEN:entryKind";
 /** Tags, separated by commas; each becomes a label of the entry. */
 inline constexpr char kSubject[] = "dc:subject";
@@ -39,6 +39,7 @@ inline constexpr Value kEntryKind[] = {
 	{"log", ""},
 	{"reflection", ""},
 	{"plan", ""},
+	{"spark", ""},
 };
 inline constexpr unsigned kEntryKindCount = sizeof(kEntryKind) / sizeof(kEntryKind[0]);
 }	// namespace values

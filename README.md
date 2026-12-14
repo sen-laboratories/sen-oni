@@ -75,6 +75,9 @@ To build the packages on Haiku (`make` first, the packages are written to the re
 `ONTOLOGY_REVISION` is the revision of the ontology packages (`REVISION` if it is not set). An ontology that changed alone can have a revision of its own: list it in `package/ontology-revisions` (name and revision; it counts
 when it is higher than the general one), so that `pkgman` updates that package without a new revision of all of them.
 
+The optional package `journal_fonts` has free fonts for the text of journal entries (the styles of the journal templates name some of them). The fonts are not kept in
+this repository: download the families, then run `sh package/journal-fonts/package.sh <folder with them>` on Haiku.
+
 ## The people ontology
 
 `people` (`schema/sen-people.yaml`) has the entities **Person**, **Account**, **Organization** and **Institution** (attributes of FOAF and schema.org: name, first and last name, nickname (`META:nickname`, shared with the Contact of People: a short name), e-mail,

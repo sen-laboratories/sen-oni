@@ -42,7 +42,7 @@ slots:
     range: date
     annotations: {attribute: "dc:date", width: 100}
   entry_kind:
-    description: Whether the entry looks back, logs the day or plans.
+    description: Whether the entry looks back, logs the day, plans or keeps a spark.
     title: Kind
     range: EntryKind
     annotations: {attribute: "SEN:entryKind", width: 80, allow_custom: false}
@@ -81,3 +81,5 @@ enums:
         description: Looking back.
       plan:
         description: What is to come.
+      spark:
+        description: A creative thought, hypothesis, or emerging connection.

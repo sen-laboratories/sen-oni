@@ -4,6 +4,8 @@ date: "{{date:YYYY-MM-DD}}"
 kind: reflection
 tags: journal, reflection
 description: "Best for end-of-day review, retrospective entries on past days, or slowing down to notice patterns and lessons (inspired by free Markdown reflection templates such as Pensio's daily reflection and Glyphmark's personal journal)."
+file_name: "{{date}} ({{kind}})"
+style: { font: "Courier Prime", size: 13 }
 prov:used: "https://pensio.app/templates/daily-reflection"
 ---
 
