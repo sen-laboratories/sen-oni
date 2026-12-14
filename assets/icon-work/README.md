@@ -7,6 +7,11 @@
 Where it is used: the notification of `sen_oni` (`scripts/oni.sh`, the command `notify`, group SEN) passes `--icon`, which takes a file: `assets/images/oni.png` (64 px, rendered from `oni-flat.svg`; the
 package installs it as `data/sen_oni/oni.png`). The MIME-type tool (`sen_mime`) shows nothing itself.
 
+## Where the drawings are
+
+The drawings of the types of the ontologies `papers` and `creative_work` are with their ontology, in `ontologies/<name>/images` (they are not part of the packages). The commands below
+are run in that folder, the hex files are in `schema/icons`.
+
 ## Institution (`institution.svg`)
 
 `institution.svg` is the drawing of the icon of the entity type Institution (a building with columns, a clock in the pediment, the network of the relations as nodes and lines: 64x64 units, gradients, strokes,
@@ -22,9 +27,9 @@ The drawing is by Gregor B. Rosenauer, made with Google Gemini (Neon) as co-auth
 
 ## Reference, Citation, Publication, Affiliation
 
-`reference.svg` (a catalogue card with the nodes of a graph, the entity type Reference), `citation.svg` (two papers, an arrow from one to the other and quotation marks, the relation
+In `ontologies/papers/images`: `reference.svg` (a catalogue card with the nodes of a graph, the entity type Reference), `citation.svg` (two papers, an arrow from one to the other and quotation marks, the relation
 Citation), `publication.svg` (a card and the paper that publishes it, the relation Publication) and `affiliation.svg` (a person and the building of an institution, the relation
-Affiliation) are one set in one style, the owner's drawings (also in `sensei/plugins/paperboy/images`). `citation.svg` here differs from the original for small sizes: the drawing fills
+Affiliation) are one set in one style, the owner's drawings. `citation.svg` here differs from the original for small sizes: the drawing fills
 the canvas with heavier outlines, the quotation marks are larger, the text lines and soft shadows are gone. They have polygons, lines, strokes and gradients of the bounding box, so
 `sento/tools/svg-prepare.py` (needs `shapely`) makes each one that `svg2hvif.py` reads:
 
@@ -39,6 +44,16 @@ the canvas with heavier outlines, the quotation marks are larger, the text lines
 | `affiliation.svg` | `x-vnd.sen-labs.relation.person.affiliation.hex` | 7.8 KB |
 
 Checked with Haiku's renderer at 16, 32, 64 and 128 px.
+
+## Retraction, Revision, Supersession (`paper-*.svg`)
+
+The owner's drawings in `ontologies/papers/images` for the relations between works and their notices, made with the same two commands:
+
+| drawing | file in `schema/icons` | size |
+| --- | --- | --- |
+| `paper-retraction.svg` | `x-vnd.sen-labs.relation.retracts.hex` | 10 KB |
+| `paper-revision.svg` | `x-vnd.sen-labs.relation.updates.hex` | 6 KB |
+| `paper-supersession.svg` | `x-vnd.sen-labs.relation.supersedes.hex` | 6 KB |
 
 ## Context, Topic, Label
 

@@ -71,6 +71,12 @@ for folder in ontologies/*/; do
 			addattr -t mime BEOS:TYPE text/markdown "$target/templates/$(basename "$template")"
 		done
 	fi
+	# pictures that programs lay over or beside the objects of the ontology (the stamp of a retracted work: Shoji); the drawings are in the source only
+	for picture in "$folder"images/*.png; do
+		[ -f "$picture" ] || continue
+		mkdir -p "$target/images"
+		cp "$picture" "$target/images/"
+	done
 	[ -f "$folder/README.md" ] && cp "$folder/README.md" $STAGE/$name/documentation/packages/sen_ontology_$name/
 	# the notices and licenses of works of others that the ontology contains (icons): <name>.COPYING
 	cp "$folder"/*.COPYING $STAGE/$name/documentation/packages/sen_ontology_$name/ 2>/dev/null || true

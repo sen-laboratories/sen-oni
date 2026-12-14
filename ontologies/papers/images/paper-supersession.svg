@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="SEN Supersession Relation Icon">
+  <defs>
+    
+    <linearGradient id="supOldest" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e3cba0" />
+      <stop offset="65%" stop-color="#c9ab7c" />
+      <stop offset="100%" stop-color="#a68658" />
+    </linearGradient>
+
+    
+    <linearGradient id="supMid" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5ead4" />
+      <stop offset="68%" stop-color="#e3d2b4" />
+      <stop offset="100%" stop-color="#c9b28e" />
+    </linearGradient>
+
+    
+    <linearGradient id="supFresh" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="58%" stop-color="#f7fcfc" />
+      <stop offset="100%" stop-color="#e4f0ef" />
+    </linearGradient>
+
+    
+    <linearGradient id="supSheen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92" />
+      <stop offset="55%" stop-color="#d4f7f5" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.0" />
+    </linearGradient>
+
+    
+    <linearGradient id="supTeal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#569aa8" />
+      <stop offset="100%" stop-color="#246170" />
+    </linearGradient>
+    <linearGradient id="supTerra" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f29b6e" />
+      <stop offset="100%" stop-color="#b84a27" />
+    </linearGradient>
+
+    
+    <linearGradient id="supSpark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffbe0" />
+      <stop offset="100%" stop-color="#f2b830" />
+    </linearGradient>
+    <radialGradient id="supNode" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#c9fdf8" />
+      <stop offset="60%" stop-color="#56ebe0" />
+      <stop offset="100%" stop-color="#24ada4" />
+    </radialGradient>
+  </defs>
+
+  
+  <polygon points="11,47.5 34,59.5 57,46.5 34,35" fill="#0b242c" opacity="0.18" />
+
+  
+  
+  
+  <path d="M 11.5,43.0 Q 22.0,50.5 33.2,54.0 Q 44.5,48.8 54.6,40.5 L 33.0,31.2 Z" fill="url(#supOldest)" stroke="#133a47" stroke-width="0.95" stroke-linejoin="round" />
+  <path d="M 48.0,45.5 Q 52.0,43.2 54.6,40.5 L 50.8,41.6 Z" fill="#99794d" stroke="#133a47" stroke-width="0.65" stroke-linejoin="round" />
+
+  
+  
+  
+  <path d="M 11.5,34.2 Q 22.5,41.2 33.2,45.2 Q 43.8,39.8 53.6,32.6 L 32.0,22.8 Z" fill="url(#supMid)" stroke="#133a47" stroke-width="0.95" stroke-linejoin="round" />
+
+  
+  <polygon points="12.5,26.4 33.2,37.8 52.2,26.4 31.8,15.4" fill="#0b242c" opacity="0.11" />
+
+  
+  
+  
+  <polygon points="11.5,24.8 31.3,13.4 48.2,22.3 53.0,24.8 33.2,36.2" fill="url(#supFresh)" stroke="#133a47" stroke-width="0.9" stroke-linejoin="round" />
+
+  
+  <polygon points="21.5,19.1 27.6,15.6 42.4,30.9 36.3,34.4" fill="url(#supSheen)" />
+
+  
+  <polygon points="48.2,22.3 46.8,26.1 53.0,24.8" fill="#d7e6e6" stroke="#133a47" stroke-width="0.7" stroke-linejoin="round" />
+
+  
+  <polygon points="26.5,18.2 38.8,24.6 36.2,26.1 23.9,19.7" fill="url(#supTeal)" />
+  <g stroke="#5b7680" stroke-width="0.95" stroke-linecap="round">
+    <line x1="21.4" y1="22.4" x2="34.2" y2="29.1" />
+    <line x1="18.6" y1="24.2" x2="29.8" y2="30.0" />
+  </g>
+
+  
+  <g fill="url(#supSpark)" stroke="#b86b1e" stroke-width="0.6" stroke-linejoin="round">
+    <path d="M 48.5,8.8 L 49.5,12.2 L 52.9,13.2 L 49.5,14.2 L 48.5,17.6 L 47.5,14.2 L 44.1,13.2 L 47.5,12.2 Z" />
+    <path d="M 16.5,10.5 L 17.2,12.9 L 19.6,13.6 L 17.2,14.3 L 16.5,16.7 L 15.8,14.3 L 13.4,13.6 L 15.8,12.9 Z" />
+    <circle cx="55.2" cy="18.5" r="1.35" />
+  </g>
+
+  
+  <circle cx="31.3" cy="13.4" r="1.8" fill="url(#supNode)" stroke="#133a47" stroke-width="0.65" />
+  <circle cx="54.2" cy="40.8" r="1.8" fill="url(#supNode)" stroke="#133a47" stroke-width="0.65" />
+
+  
+  
+  
+  <g>
+    <path d="M 8.2,43.0 C 3.8,36.8 4.4,29.6 9.4,26.6" fill="none" stroke="#133a47" stroke-width="2.9" stroke-linecap="round" />
+    <path d="M 8.2,43.0 C 3.8,36.8 4.4,29.6 9.4,26.6" fill="none" stroke="url(#supTerra)" stroke-width="1.55" stroke-linecap="round" />
+    <polygon points="13.0,24.8 7.0,24.2 10.2,29.8" fill="url(#supTerra)" stroke="#133a47" stroke-width="0.8" stroke-linejoin="round" />
+  </g>
+</svg>
