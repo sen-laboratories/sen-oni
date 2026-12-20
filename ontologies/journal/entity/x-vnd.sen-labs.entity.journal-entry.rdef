@@ -79,6 +79,10 @@ resource(5, "SEN:ATTR:VALUES") message(233) {
 		"meaning" = "",
 		"meaning" = "",
 		"meaning" = "",
+		"description" = "What happens, written down as it does.",
+		"description" = "Looking back.",
+		"description" = "What is to come.",
+		"description" = "A creative thought, hypothesis, or emerging connection.",
 		"allow_custom" = false,
 		"allow_multiple" = false
 	}

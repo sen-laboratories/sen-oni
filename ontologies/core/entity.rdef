@@ -261,6 +261,9 @@ resource(6, "SEN:ATTR:VALUES") message(233) {
 		"value" = "public",
 		"value" = "restricted",
 		"value" = "private",
+		"description" = "Normal. Shown in the graph and the flythrough, offered in suggestions and links, and looked up online for more information.",
+		"description" = "Kept in your own graph, but never looked up online, and left out of exports unless you ask for them.",
+		"description" = "Hidden from the flythrough, suggestions and links, never looked up online, and left out of exports. The graph shows it only when you ask.",
 		"allow_custom" = false,
 		"allow_multiple" = false
 	}

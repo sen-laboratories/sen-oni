@@ -43,6 +43,16 @@ resource(5, "SEN:ATTR:VALUES") message(233) {
 		"meaning" = "",
 		"meaning" = "Q31235",
 		"meaning" = "",
+		"description" = "a film made from a novel, a play, a story or a comic",
+		"description" = "a television film or series made from a work",
+		"description" = "a play or a musical made from a novel, a film or a story",
+		"description" = "a novel written from a film, a series or a game",
+		"description" = "a comic or a graphic novel made from a work",
+		"description" = "a radio drama or an audio play made from a work",
+		"description" = "an opera or its libretto made from a work",
+		"description" = "a game made from a work, or a work made from a game",
+		"description" = "a new version of an earlier film or series, with the same story",
+		"description" = "the work in another language",
 		"allow_custom" = true,
 		"allow_multiple" = false
 	}

@@ -198,6 +198,10 @@ resource(4, "SEN:ATTR:VALUES") message(233) {
 		"meaning" = "",
 		"meaning" = "",
 		"meaning" = "",
+		"description" = "the work was withdrawn",
+		"description" = "the publisher or a watchdog doubts the work",
+		"description" = "a newer version or edition replaces the work",
+		"description" = "a correction or erratum was published",
 		"allow_custom" = false,
 		"allow_multiple" = false
 	}

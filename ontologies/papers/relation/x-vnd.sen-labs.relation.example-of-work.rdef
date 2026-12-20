@@ -31,6 +31,10 @@ resource(5, "SEN:ATTR:VALUES") message(233) {
 		"meaning" = "",
 		"meaning" = "",
 		"meaning" = "",
+		"description" = "a version before peer review (arXiv)",
+		"description" = "the version accepted after peer review, before the publisher's layout",
+		"description" = "the version that the publisher published",
+		"description" = "a correction of the published version",
 		"allow_custom" = false,
 		"allow_multiple" = false
 	}

@@ -233,6 +233,15 @@ resource(5, "SEN:ATTR:VALUES") message(233) {
 		"meaning" = "",
 		"meaning" = "",
 		"meaning" = "",
+		"description" = "a university or a school",
+		"description" = "a research facility (an observatory, a laboratory, a research center)",
+		"description" = "an agency or a department of a government",
+		"description" = "a nonprofit organization (a foundation, a society)",
+		"description" = "a company",
+		"description" = "a hospital or another institution of healthcare",
+		"description" = "an organization that funds research",
+		"description" = "an archive, a library or a museum",
+		"description" = "any other kind",
 		"allow_custom" = false,
 		"allow_multiple" = true
 	}

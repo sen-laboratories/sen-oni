@@ -45,6 +45,11 @@ resource(5, "SEN:ATTR:VALUES") message(233) {
 		"meaning" = "",
 		"meaning" = "",
 		"meaning" = "",
+		"description" = "the formal scholarly abstract of a paper or publication",
+		"description" = "a general summary or overview",
+		"description" = "the contents, part by part",
+		"description" = "a narrative synopsis or blurb (a book, a film)",
+		"description" = "the technical overview or documentation of a project",
 		"allow_custom" = true,
 		"allow_multiple" = false
 	}

@@ -77,6 +77,7 @@ class Attribute:
     alignment: int = 0
     display_as: str = ''
     description: str = ''
+    descriptions: tuple = ()   # what each value of `values` means, in a sentence (the description of the value in the schema); empty if none of them has one
     values: tuple = ()   # the common values of an attribute whose range is an enum of the schema: ((text, meaning, stored), ...), see enum_values()
     allow_multiple: bool = False   # several of the values at once (annotation allow_multiple: true); no attribute uses it yet, the control offers it for later
     allow_custom: bool = True   # other text than the common values is allowed too (annotation allow_custom: false makes the list the only choice)
@@ -101,6 +102,12 @@ def enum_values(enum):
         meaning = str(pv.meaning).split(':', 1)[-1] if getattr(pv, 'meaning', None) and str(pv.meaning).startswith('wd:') else ''
         values.append((text, meaning, str(annotation(pv, 'value', '') or '')))
     return tuple(values)
+
+
+def enum_descriptions(enum):
+    """The description of each value of an enum (a short sentence for the help of a choice), in the order of enum_values(); () if no value has one"""
+    texts = tuple(one_line(getattr(pv, 'description', None) or '') for pv in enum.permissible_values.values())
+    return texts if any(texts) else ()
 
 
 def camel(name):
@@ -149,7 +156,7 @@ def read_attribute(sv, slot_name):
         width=column_width(int(annotation(slot, 'width', 60)), slot.title),
         alignment=int(annotation(slot, 'alignment', 0)), display_as=str(annotation(slot, 'display_as', 'date' if range_name == 'date' else '')),
         description=one_line(slot.description), chunks=int(annotation(slot, 'chunks', 1)),
-        values=enum_values(enum) if enum is not None else (), allow_custom=bool(annotation(slot, 'allow_custom', True)), allow_multiple=bool(annotation(slot, 'allow_multiple', False)))
+        values=enum_values(enum) if enum is not None else (), descriptions=enum_descriptions(enum) if enum is not None else (), allow_custom=bool(annotation(slot, 'allow_custom', True)), allow_multiple=bool(annotation(slot, 'allow_multiple', False)))
 
 
 LIST_SEPARATOR_DEFAULT = ','   # (Haiku's People keeps the groups of a person in META:group like this)
@@ -375,6 +382,7 @@ def render_rdef(mc, schema_file, schema_dir):
                 inner = ([f'\t\t"text" = {rdef_string(t)}' for t, m, v in a.values] + [f'\t\t"meaning" = {rdef_string(m)}' for t, m, v in a.values]
                          # (what is stored in place of the text, for all values or none: see sento SenAttrValues.h)
                          + ([f'\t\t"value" = {rdef_string(v or t)}' for t, m, v in a.values] if any(v for t, m, v in a.values) else [])
+                         + [f'\t\t"description" = {rdef_string(d)}' for d in a.descriptions]
                          + [f'\t\t"allow_custom" = {boolean(a.allow_custom)}', f'\t\t"allow_multiple" = {boolean(a.allow_multiple)}'])
                 entries.append(f"\t{rdef_string(a.name)} = message('SAvl') {{\n" + ',\n'.join(inner) + '\n\t}')
             out.append(',\n'.join(entries))

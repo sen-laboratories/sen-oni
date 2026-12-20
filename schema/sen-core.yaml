@@ -50,17 +50,17 @@ enums:
       public:
         title: Public
         meaning: euvoc_ar:PUBLIC
-        description: "Normal visibility; participates in suggestions, linking, enrichment, and graph."
+        description: "Normal. Shown in the graph and the flythrough, offered in suggestions and links, and looked up online for more information."
         annotations: {value: public}
       restricted:
         title: Restricted
         meaning: euvoc_ar:RESTRICTED
-        description: "Limited handling (e.g., local graph only, no external enrichment)."
+        description: "Kept in your own graph, but never looked up online, and left out of exports unless you ask for them."
         annotations: {value: restricted}
       private:
         title: Private
         meaning: euvoc_ar:NON_PUBLIC
-        description: "Marked private; excluded from suggestions, auto-linking, enrichment, and graph/flow."
+        description: "Hidden from the flythrough, suggestions and links, never looked up online, and left out of exports. The graph shows it only when you ask."
         annotations: {value: private}
   DescriptionKind:
     description: What a text is of what it describes (the property Kind of the relation Description).
