@@ -128,6 +128,18 @@ class GeneratorTest(unittest.TestCase):
         # the attribute is text (the enum is no type of its own)
         self.assertIn('"SEN:eventType"', rdef)
 
+    def test_access_rights_are_on_every_supertype(self):
+        # the three access levels (terms of the access rights vocabulary of the EU) are an attribute of all the supertypes, and a term of another vocabulary is no Wikidata item
+        for rdef in ('core/entity.rdef', 'core/classification.rdef', 'core/relation.rdef', 'core/meta.rdef', 'papers/document.rdef'):
+            self.assertIn('"dcterms:accessRights"', read(os.path.join(ROOT, 'ontologies', rdef)), rdef)
+        entity = read(os.path.join(ROOT, 'ontologies', 'core', 'entity.rdef'))
+        self.assertIn('"text" = "Private"', entity)
+        self.assertIn('"value" = "private"', entity)
+        self.assertNotIn('NON_PUBLIC', entity)
+        header = read(os.path.join(ROOT, 'include', 'SenOntoCore.h'))
+        self.assertIn('kAccessRights[] = "dcterms:accessRights"', header)
+        self.assertIn('{"Restricted", ""},', header)
+
     def test_relation_types_have_the_relation_supertype(self):
         for schema in SCHEMAS:
             sv = SchemaView(schema)

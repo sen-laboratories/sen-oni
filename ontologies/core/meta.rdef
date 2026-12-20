@@ -6,3 +6,33 @@ resource(0, "BEOS:TYPE") #'MIMS' "application/x-vnd.Be-meta-mime";
 resource(1, "META:TYPE") "meta";
 resource(2, "META:L:DESC") #'MLDC' "Describes what other types consist of, e.g. the attributes of a MIME type.";
 resource(3, "META:S:DESC") #'MSDC' "SEN Meta";
+resource(4, "META:ATTR_INFO") message(233) {
+	"attr:name" = "dcterms:accessRights",
+	"attr:public_name" = "Access Rights",
+	"attr:type" = 'CSTR',
+	"attr:viewable" = true,
+	"attr:editable" = true,
+	"SEN:searchable" = false,
+	"SEN:is_list" = false,
+	"SEN:list_separator" = "",
+	"attr:width" = 115,
+	"attr:alignment" = 0,
+	"attr:display_as" = "",
+	"SEN:description" = "Who may get at the thing and what may be done with it (public, restricted, private); without it the thing is public.",
+	"type" = "meta"
+};
+resource(5, "SEN:ATTR:VALUES") message(233) {
+	"dcterms:accessRights" = message('SAvl') {
+		"text" = "Public",
+		"text" = "Restricted",
+		"text" = "Private",
+		"meaning" = "",
+		"meaning" = "",
+		"meaning" = "",
+		"value" = "public",
+		"value" = "restricted",
+		"value" = "private",
+		"allow_custom" = false,
+		"allow_multiple" = false
+	}
+};

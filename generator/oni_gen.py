@@ -97,7 +97,8 @@ def enum_values(enum):
     values = []
     for key, pv in enum.permissible_values.items():
         text = getattr(pv, 'title', None) or humanize(str(key))
-        meaning = str(pv.meaning).split(':', 1)[-1] if getattr(pv, 'meaning', None) else ''
+        # (only a Wikidata item is a meaning here: the term of another vocabulary, e.g. an access right of the EU, is not one)
+        meaning = str(pv.meaning).split(':', 1)[-1] if getattr(pv, 'meaning', None) and str(pv.meaning).startswith('wd:') else ''
         values.append((text, meaning, str(annotation(pv, 'value', '') or '')))
     return tuple(values)
 

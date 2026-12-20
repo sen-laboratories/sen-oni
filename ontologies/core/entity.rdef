@@ -27,6 +27,7 @@ resource(5, "META:ATTR_INFO") message(233) {
 	"attr:name" = "SEN:META:7",
 	"attr:name" = "META:TYPE",
 	"attr:name" = "SEN:fictional",
+	"attr:name" = "dcterms:accessRights",
 	"attr:public_name" = "SEN ID",
 	"attr:public_name" = "SEN Target IDs",
 	"attr:public_name" = "SEN Target IDs (2)",
@@ -46,6 +47,7 @@ resource(5, "META:ATTR_INFO") message(233) {
 	"attr:public_name" = "SEN Meta IDs (8)",
 	"attr:public_name" = "Semantic Type",
 	"attr:public_name" = "Fictional",
+	"attr:public_name" = "Access Rights",
 	"attr:type" = 'CSTR',
 	"attr:type" = 'CSTR',
 	"attr:type" = 'CSTR',
@@ -65,6 +67,7 @@ resource(5, "META:ATTR_INFO") message(233) {
 	"attr:type" = 'CSTR',
 	"attr:type" = 'CSTR',
 	"attr:type" = 'BOOL',
+	"attr:type" = 'CSTR',
 	"attr:viewable" = false,
 	"attr:viewable" = false,
 	"attr:viewable" = false,
@@ -82,6 +85,7 @@ resource(5, "META:ATTR_INFO") message(233) {
 	"attr:viewable" = false,
 	"attr:viewable" = false,
 	"attr:viewable" = false,
+	"attr:viewable" = true,
 	"attr:viewable" = true,
 	"attr:viewable" = true,
 	"attr:editable" = false,
@@ -103,6 +107,7 @@ resource(5, "META:ATTR_INFO") message(233) {
 	"attr:editable" = false,
 	"attr:editable" = false,
 	"attr:editable" = true,
+	"attr:editable" = true,
 	"SEN:searchable" = true,
 	"SEN:searchable" = true,
 	"SEN:searchable" = true,
@@ -121,6 +126,7 @@ resource(5, "META:ATTR_INFO") message(233) {
 	"SEN:searchable" = true,
 	"SEN:searchable" = true,
 	"SEN:searchable" = true,
+	"SEN:searchable" = false,
 	"SEN:searchable" = false,
 	"SEN:is_list" = false,
 	"SEN:is_list" = false,
@@ -141,6 +147,8 @@ resource(5, "META:ATTR_INFO") message(233) {
 	"SEN:is_list" = false,
 	"SEN:is_list" = false,
 	"SEN:is_list" = false,
+	"SEN:is_list" = false,
+	"SEN:list_separator" = "",
 	"SEN:list_separator" = "",
 	"SEN:list_separator" = "",
 	"SEN:list_separator" = "",
@@ -179,6 +187,7 @@ resource(5, "META:ATTR_INFO") message(233) {
 	"attr:width" = 108,
 	"attr:width" = 115,
 	"attr:width" = 87,
+	"attr:width" = 115,
 	"attr:alignment" = 0,
 	"attr:alignment" = 0,
 	"attr:alignment" = 0,
@@ -198,6 +207,8 @@ resource(5, "META:ATTR_INFO") message(233) {
 	"attr:alignment" = 0,
 	"attr:alignment" = 0,
 	"attr:alignment" = 0,
+	"attr:alignment" = 0,
+	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
@@ -236,9 +247,25 @@ resource(5, "META:ATTR_INFO") message(233) {
 	"SEN:description" = "IDs of the targets of the meta relations (classification and context) of the object.",
 	"SEN:description" = "The semantic type of the file (document/scientific-paper), set by identify plugins.",
 	"SEN:description" = "The entity is fictional.",
+	"SEN:description" = "Who may get at the thing and what may be done with it (public, restricted, private); without it the thing is public.",
 	"type" = "entity"
 };
-resource(6, "META:ICON") #'VICN' array {
+resource(6, "SEN:ATTR:VALUES") message(233) {
+	"dcterms:accessRights" = message('SAvl') {
+		"text" = "Public",
+		"text" = "Restricted",
+		"text" = "Private",
+		"meaning" = "",
+		"meaning" = "",
+		"meaning" = "",
+		"value" = "public",
+		"value" = "restricted",
+		"value" = "private",
+		"allow_custom" = false,
+		"allow_multiple" = false
+	}
+};
+resource(7, "META:ICON") #'VICN' array {
 	$"6E636966050500020006023B55F13C5CD2BE755C3D78974A454E48FFCB00D3F5"
 	$"91FF05C080020006023CD471BA2F923B0FF33DF6F048DA184417BB00E5FFB3FF"
 	$"FF8282020006023C318B3A487CBD09B43EEB2D4B485C48176F00DE4E4EFF0537"

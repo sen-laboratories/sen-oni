@@ -20,6 +20,7 @@ prefixes:
   oa: http://www.w3.org/ns/oa#
   prov: http://www.w3.org/ns/prov#
   be: https://www.haiku-os.org/ns/be#
+  euvoc_ar: http://publications.europa.eu/resource/authority/access-right/
 default_prefix: sen
 default_range: string
 imports:
@@ -41,6 +42,26 @@ enums:
         description: "the whole names the part without holding it: a bibliography lists a work; seen from the work it is listed in the bibliography (dcterms:isReferencedBy)."
         annotations:
           inverse_label: listed in
+  AccessRight:
+    description: >-
+      Who may get at a thing and what may be done with it, as terms of the access rights vocabulary of the EU (the property dcterms:accessRights). It is a privacy setting, not
+      security: Haiku is a single user system, so the level only keeps things out of shared views and exchanged data, and out of the services that look things up elsewhere.
+    permissible_values:
+      public:
+        title: Public
+        meaning: euvoc_ar:PUBLIC
+        description: "Normal visibility; participates in suggestions, linking, enrichment, and graph."
+        annotations: {value: public}
+      restricted:
+        title: Restricted
+        meaning: euvoc_ar:RESTRICTED
+        description: "Limited handling (e.g., local graph only, no external enrichment)."
+        annotations: {value: restricted}
+      private:
+        title: Private
+        meaning: euvoc_ar:NON_PUBLIC
+        description: "Marked private; excluded from suggestions, auto-linking, enrichment, and graph/flow."
+        annotations: {value: private}
   DescriptionKind:
     description: What a text is of what it describes (the property Kind of the relation Description).
     permissible_values:
@@ -104,6 +125,18 @@ slots:
     title: Fictional
     range: boolean
     annotations: {attribute: "SEN:fictional"}
+
+  access_rights:
+    description: Who may get at the thing and what may be done with it (public, restricted, private); without it the thing is public.
+    comments:
+      - >-
+        On the supertypes of everything that SEN makes or links: entities, classifications, relations, documents and meta types. A thing without the attribute is public. The values are terms of
+        the access rights vocabulary of the EU (public = PUBLIC, restricted = RESTRICTED, private = NON_PUBLIC, the term for what is not public for reasons of privacy). A privacy setting, not security.
+    title: Access Rights
+    slot_uri: dcterms:accessRights
+    range: AccessRight
+    ifabsent: string(public)
+    annotations: {attribute: "dcterms:accessRights", width: 80, allow_custom: false}
 
   sticky:
     description: New objects are put into this classification automatically (sticky).
@@ -404,7 +437,7 @@ classes:
     description: A semantic entity representing anything.
     title: Abstract Entity
     abstract: true
-    slots: [sen_id, sen_to, sen_meta, semantic_type, fictional, plural]
+    slots: [sen_id, sen_to, sen_meta, semantic_type, fictional, plural, access_rights]
     annotations:
       mime: entity
       supertype: true
@@ -415,7 +448,7 @@ classes:
     description: Used for labelling and grouping entities in SEN.
     title: Classification
     abstract: true
-    slots: [sticky]
+    slots: [sticky, access_rights]
     annotations:
       mime: classification
       supertype: true
@@ -426,7 +459,7 @@ classes:
     description: a semantic relationship between files and entities in SEN.
     title: SEN Relation
     abstract: true
-    slots: [rel_source, rel_target, rel_source_ref, rel_target_ref, rel_id, rel_label, rel_kind, rel_desc, rel_role, rel_confidence, rel_provenance, rel_type, rel_readonly, rel_missing]
+    slots: [rel_source, rel_target, rel_source_ref, rel_target_ref, rel_id, rel_label, rel_kind, rel_desc, rel_role, rel_confidence, rel_provenance, rel_type, rel_readonly, rel_missing, access_rights]
     annotations:
       mime: relation
       supertype: true
@@ -437,6 +470,7 @@ classes:
     description: Describes what other types consist of, e.g. the attributes of a MIME type.
     title: SEN Meta
     abstract: true
+    slots: [access_rights]
     annotations:
       mime: meta
       supertype: true

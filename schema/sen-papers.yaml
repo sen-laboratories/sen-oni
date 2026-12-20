@@ -168,6 +168,7 @@ classes:
     description: Documents that SEN knows more about than their file format tells.
     title: Document
     abstract: true
+    slots: [access_rights]
     annotations: {mime: document, supertype: true}
 
   # (neither a paper nor a Reference has the abstract as attribute: it is a text of its own, linked by the relation Description of the core)

@@ -26,6 +26,8 @@ inline constexpr char kSenMeta[] = "SEN:META";
 inline constexpr char kSemanticType[] = "META:TYPE";
 /** The entity is fictional. */
 inline constexpr char kFictional[] = "SEN:fictional";
+/** Who may get at the thing and what may be done with it (public, restricted, private); without it the thing is public. */
+inline constexpr char kAccessRights[] = "dcterms:accessRights";
 /** New objects are put into this classification automatically (sticky). */
 inline constexpr char kSticky[] = "SEN:sticky";
 /** ID of the source of the relation. */
@@ -169,14 +171,21 @@ struct Value {
 };
 /** The kinds of a composition that are read their own way (the property Kind of the relation Composition). A kind that is not here (a heading, an event) is only what the part is: the relation reads contains and contained in. */
 inline constexpr Value kCompositionKind[] = {
-	{"lists", "references"},
+	{"lists", ""},
 };
 inline constexpr unsigned kCompositionKindCount = sizeof(kCompositionKind) / sizeof(kCompositionKind[0]);
+/** Who may get at a thing and what may be done with it, as terms of the access rights vocabulary of the EU (the property dcterms:accessRights). It is a privacy setting, not security: Haiku is a single user system, so the level only keeps things out of shared views and exchanged data, and out of the services that look things up elsewhere. */
+inline constexpr Value kAccessRight[] = {
+	{"Public", ""},
+	{"Restricted", ""},
+	{"Private", ""},
+};
+inline constexpr unsigned kAccessRightCount = sizeof(kAccessRight) / sizeof(kAccessRight[0]);
 /** What a text is of what it describes (the property Kind of the relation Description). */
 inline constexpr Value kDescriptionKind[] = {
-	{"abstract", "abstract"},
+	{"abstract", ""},
 	{"summary", ""},
-	{"table of contents", "tableOfContents"},
+	{"table of contents", ""},
 	{"synopsis", ""},
 	{"readme", ""},
 };

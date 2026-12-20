@@ -21,6 +21,7 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:name" = "SEN:relationType",
 	"attr:name" = "SEN:REL:readonly",
 	"attr:name" = "SEN:REL:missing",
+	"attr:name" = "dcterms:accessRights",
 	"attr:public_name" = "Source ID",
 	"attr:public_name" = "Target ID",
 	"attr:public_name" = "Source Ref",
@@ -35,6 +36,7 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:public_name" = "Relation Type",
 	"attr:public_name" = "Read-only",
 	"attr:public_name" = "Target missing",
+	"attr:public_name" = "Access Rights",
 	"attr:type" = 'CSTR',
 	"attr:type" = 'CSTR',
 	"attr:type" = 'RREF',
@@ -49,6 +51,7 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:type" = 'CSTR',
 	"attr:type" = 'BOOL',
 	"attr:type" = 'BOOL',
+	"attr:type" = 'CSTR',
 	"attr:viewable" = false,
 	"attr:viewable" = false,
 	"attr:viewable" = false,
@@ -63,6 +66,7 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:viewable" = false,
 	"attr:viewable" = true,
 	"attr:viewable" = false,
+	"attr:viewable" = true,
 	"attr:editable" = false,
 	"attr:editable" = false,
 	"attr:editable" = false,
@@ -77,6 +81,8 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:editable" = false,
 	"attr:editable" = false,
 	"attr:editable" = false,
+	"attr:editable" = true,
+	"SEN:searchable" = false,
 	"SEN:searchable" = false,
 	"SEN:searchable" = false,
 	"SEN:searchable" = false,
@@ -105,6 +111,8 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"SEN:is_list" = false,
 	"SEN:is_list" = false,
 	"SEN:is_list" = false,
+	"SEN:is_list" = false,
+	"SEN:list_separator" = "",
 	"SEN:list_separator" = "",
 	"SEN:list_separator" = "",
 	"SEN:list_separator" = "",
@@ -133,6 +141,7 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:width" = 115,
 	"attr:width" = 87,
 	"attr:width" = 122,
+	"attr:width" = 115,
 	"attr:alignment" = 0,
 	"attr:alignment" = 0,
 	"attr:alignment" = 0,
@@ -147,6 +156,8 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:alignment" = 0,
 	"attr:alignment" = 0,
 	"attr:alignment" = 0,
+	"attr:alignment" = 0,
+	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
@@ -175,12 +186,28 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"SEN:description" = "The type of the relation where it differs from the one of its folder.",
 	"SEN:description" = "The relation cannot be changed or removed by users.",
 	"SEN:description" = "The target of the relation does not exist (any more).",
+	"SEN:description" = "Who may get at the thing and what may be done with it (public, restricted, private); without it the thing is public.",
 	"type" = "relation"
 };
-resource(5, "SEN:REL:CONFIG") message(233) {
+resource(5, "SEN:ATTR:VALUES") message(233) {
+	"dcterms:accessRights" = message('SAvl') {
+		"text" = "Public",
+		"text" = "Restricted",
+		"text" = "Private",
+		"meaning" = "",
+		"meaning" = "",
+		"meaning" = "",
+		"value" = "public",
+		"value" = "restricted",
+		"value" = "private",
+		"allow_custom" = false,
+		"allow_multiple" = false
+	}
+};
+resource(6, "SEN:REL:CONFIG") message(233) {
 	"SEN:bidir" = true
 };
-resource(6, "META:ICON") #'VICN' array {
+resource(7, "META:ICON") #'VICN' array {
 	$"6E636966060500020006023B7DA8BABA2A3CB2743D73CA4786E04984C100FFEC"
 	$"4BFFF0A506020006023AF09B3071D1B2419A3CB69F497B2A49590F00FFFFFFFF"
 	$"FFF28902000602387D5937D1D7BBB5BC3C6B074AAA364A348800F99B05FFFCB2"
