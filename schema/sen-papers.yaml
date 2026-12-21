@@ -169,7 +169,7 @@ classes:
     title: Document
     abstract: true
     slots: [access_rights]
-    annotations: {mime: document, supertype: true}
+    annotations: {mime: document, supertype: true, icon: document}
 
   # (neither a paper nor a Reference has the abstract as attribute: it is a text of its own, linked by the relation Description of the core)
   ScientificPaper:

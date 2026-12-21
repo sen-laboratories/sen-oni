@@ -84,3 +84,7 @@ The owner's drawings for the ontology `creative_work`, made into HVIF with the s
 | `entity-theater-event.svg` | `x-vnd.sen-labs.entity.theater-event.hex` | Theater Event |
 | `relation-adaptation.svg` | `x-vnd.sen-labs.relation.adaptation.hex` | the relation Adaptation (replaces the earlier icon) |
 | `entity-creative-work.svg` | `x-vnd.sen-labs.entity.creative-work.hex` | Music Composition, Radio Play, Video Game (until they have icons of their own) |
+
+## Document (`document.svg`)
+
+The owner's drawing of the supertype `document` (a sheet of paper with a yellow one behind it), made into HVIF with the same two commands: `schema/icons/document.hex` (1.8 KB), used by the type `document` itself (`icon: document` in `sen-papers.yaml`); the types below it that have no icon of their own show it as well.
