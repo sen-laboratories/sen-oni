@@ -8,14 +8,16 @@ file_name: "Thought {{date}}"
 style: { font: "Patrick Hand", size: 16 }
 prov:used: "https://glyphmark.com/templates/personal-journal"
 ---
-
 # Thought {{date}}
 
 ## Spark / Question
+
 - 
 
 ## Freewriting
+
 Write without editing—follow the thread, metaphors, or half-formed connections.
 
 ## Connections to Explore
+
 - 

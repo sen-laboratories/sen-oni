@@ -8,15 +8,17 @@ file_name: "Reflection {{date}}"
 style: { font: "Courier Prime", size: 13 }
 prov:used: "https://pensio.app/templates/daily-reflection"
 ---
-
 # Reflection {{date}}
 
 ## Looking Back
+
 - What went well or felt meaningful?
 - What friction or surprise showed up?
 
 ## What I Noticed / Learned
+
 - 
 
 ## Carry Forward
+
 - 

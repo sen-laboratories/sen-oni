@@ -8,14 +8,16 @@ file_name: "Log {{date}}"
 style: { font: "IBM Plex Sans", size: 13 }
 prov:used: "https://github.com/obsidianmd/obsidian-releases"
 ---
-
 # Log {{date}}
 
 ## What Happened
+
 - 
 
 ## Key Decisions & Artifacts
+
 - 
 
 ## Open Threads / Follow-Ups
+
 - [ ] 
