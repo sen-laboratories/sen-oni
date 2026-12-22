@@ -34,8 +34,9 @@ fi
 SETTINGS=$(finddir B_USER_SETTINGS_DIRECTORY)
 SEN_CONFIG_ONTO=$SETTINGS/sen/ontologies
 # What is installed from where is in the placeholder of the ontology (with the attributes of the ontology): SEN:onto:source is the folder,
-# SEN:onto:sum tells when it changed (and is only there when the installation was complete), the MIME types that the ontology provides
-# are the targets of its relations (sen_mime provides).
+# SEN:onto:sum tells when it changed (and is only set when the installation was complete, else it is missing or empty), the MIME types that the
+# ontology provides are the targets of its relations (sen_mime provides). (An attribute is overwritten, not removed: rmattr fails on recent Haiku,
+# "Invalid Argument".)
 ATTR_SOURCE=SEN:onto:source
 ATTR_SUM=SEN:onto:sum
 
@@ -281,7 +282,7 @@ function install_ontology()
     fi
     resattr -o $sen_onto_path "$descriptor_rsrc" || return 1
     # (complete again when everything below has worked)
-    rmattr $ATTR_SUM "$sen_onto_path" 2>/dev/null || true
+    set_attr $ATTR_SUM "$sen_onto_path" ""
     set_attr $ATTR_SOURCE "$sen_onto_path" "$folder"
 
     # the ontology provides its MIME types: navigate from the ontology to a type (and open it in FileTypes). This needs the SEN
@@ -325,7 +326,7 @@ function install_ontology()
         done <<< "$old_types"
     fi
 
-    # complete: without the sum (no server, so no relations) the next update installs the ontology again
+    # complete: with an empty sum (no server, so no relations) the next update installs the ontology again
     if [ $related = 1 ]; then
         set_attr $ATTR_SUM "$sen_onto_path" "$sum"
     else
@@ -376,9 +377,9 @@ function remove_ontology()
         return 1
     fi
     echo removing ontology $ontology_name...
-    # (an interrupted removal - the server restarts while packages are updated - must not look complete: without the sum the next update installs the
+    # (an interrupted removal - the server restarts while packages are updated - must not look complete: with an empty sum the next update installs the
     # ontology again if its package is there, and finishes the removal if it is not)
-    rmattr $ATTR_SUM "$placeholder" 2>/dev/null || true
+    set_attr $ATTR_SUM "$placeholder" ""
 
     local mime_type types
     types=$("$SEN_MIME" provides "$placeholder" 2>/dev/null || true)
@@ -392,8 +393,9 @@ function remove_ontology()
 }
 
 # The file manager saves the columns of a folder when it has shown it and does not use the defaults after that: the folder of the ontologies would keep
-# the columns of an older version (without the attributes of the type of an ontology). The columns are removed once for each version of the layout.
-ONTOLOGY_VIEW_VERSION=3
+# the columns of an older version (without the attributes of the type of an ontology). The saved columns are discarded once for each version of the layout:
+# the file manager reads them only as raw data, so overwritten with an empty string they count as none and the defaults are used.
+ONTOLOGY_VIEW_VERSION=4
 
 function reset_folder_view()
 {
@@ -402,7 +404,7 @@ function reset_folder_view()
     [ "$current" = "$ONTOLOGY_VIEW_VERSION" ] && return 0
     local attribute
     for attribute in _trk/columns_le _trk/columns; do
-        rmattr "$attribute" "$SEN_CONFIG_ONTO" 2>/dev/null || true
+        addattr -t string "$attribute" "" "$SEN_CONFIG_ONTO" 2>/dev/null || true
     done
     addattr -t string SEN:view:version "$ONTOLOGY_VIEW_VERSION" "$SEN_CONFIG_ONTO" 2>/dev/null || true
 }
