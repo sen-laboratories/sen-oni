@@ -55,12 +55,12 @@ enums:
       restricted:
         title: Restricted
         meaning: euvoc_ar:RESTRICTED
-        description: "Kept in your own graph, but never looked up online, and left out of exports unless you ask for them."
+        description: "Kept in your own graph, and left out of exports unless you ask for them."
         annotations: {value: restricted}
       private:
         title: Private
         meaning: euvoc_ar:NON_PUBLIC
-        description: "Hidden from the flythrough, suggestions and links, never looked up online, and left out of exports. The graph shows it only when you ask."
+        description: "Hidden from the flythrough. The graph shows it, and exports include it, only when you ask."
         annotations: {value: private}
   DescriptionKind:
     description: What a text is of what it describes (the property Kind of the relation Description).

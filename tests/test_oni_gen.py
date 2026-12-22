@@ -137,7 +137,7 @@ class GeneratorTest(unittest.TestCase):
         self.assertIn('"value" = "private"', entity)
         self.assertNotIn('NON_PUBLIC', entity)
         # what each level means, for the dialog that sets it (the description of the value in the schema)
-        self.assertIn('"description" = "Kept in your own graph, but never looked up online', entity)
+        self.assertIn('"description" = "Kept in your own graph, and left out of exports', entity)
         header = read(os.path.join(ROOT, 'include', 'SenOntoCore.h'))
         self.assertIn('kAccessRights[] = "dcterms:accessRights"', header)
         self.assertIn('{"Restricted", ""},', header)
