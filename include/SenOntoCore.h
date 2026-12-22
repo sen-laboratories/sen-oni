@@ -174,7 +174,7 @@ inline constexpr Value kCompositionKind[] = {
 	{"lists", ""},
 };
 inline constexpr unsigned kCompositionKindCount = sizeof(kCompositionKind) / sizeof(kCompositionKind[0]);
-/** Who may get at a thing and what may be done with it, as terms of the access rights vocabulary of the EU (the property dcterms:accessRights). It is a privacy setting, not security: Haiku is a single user system, so the level only keeps things out of shared views and exchanged data, and out of the services that look things up elsewhere. */
+/** Who may get at a thing and what may be done with it, as terms of the access rights vocabulary of the EU (the property dcterms:accessRights). It is a privacy setting, not security: Haiku is a single user system, so the level only affects what views show and what is exported. Online lookups, suggestions and links do not act on it yet. */
 inline constexpr Value kAccessRight[] = {
 	{"Public", ""},
 	{"Restricted", ""},
