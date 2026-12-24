@@ -60,8 +60,12 @@ inline constexpr char kRelDesc[] = "SEN:REL:Desc";
 inline constexpr char kRelRole[] = "SEN:REL:Role";
 /** How sure the maker of the relation is that it is right, from 0 to 1. */
 inline constexpr char kRelConfidence[] = "SEN:REL:Confidence";
-/** Who made the relation: a program's signature or the IRI of its source. */
-inline constexpr char kRelProvenance[] = "prov:wasAttributedTo";
+/** The program that made the relation (its signature). */
+inline constexpr char kRelProvenance[] = "pav:importedBy";
+/** The web address of the source that the relation was taken from. */
+inline constexpr char kRelOrigin[] = "pav:importedFrom";
+/** When the program that made the relation wrote it last. */
+inline constexpr char kRelRefreshed[] = "pav:lastRefreshedOn";
 /** The character that an actor plays (a Contribution with the role Actor). */
 inline constexpr char kRelCharacter[] = "schema:characterName";
 /** The place among the others with the same role (the billing order of the cast), counted from 1. */

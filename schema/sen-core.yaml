@@ -19,6 +19,7 @@ prefixes:
   schema: https://schema.org/
   oa: http://www.w3.org/ns/oa#
   prov: http://www.w3.org/ns/prov#
+  pav: http://purl.org/pav/
   be: https://www.haiku-os.org/ns/be#
   euvoc_ar: http://publications.europa.eu/resource/authority/access-right/
 default_prefix: sen
@@ -229,15 +230,33 @@ slots:
     range: float
     annotations: {attribute: "SEN:REL:Confidence", width: 70}
   rel_provenance:
-    description: 'Who made the relation: a program''s signature or the IRI of its source.'
+    description: 'The program that made the relation (its signature).'
     comments:
       - >-
-        Who or what made the relation, as the signature of the application or plugin (application/x-vnd.sen-plugin.sen-labs.movie-enricher), or as the IRI of
-        the source that it was taken from (https://www.wikidata.org/wiki/Property:P131 for the places that Wikidata says contain a place); the server sets it
-        from the sender of the request, so every relation has it. A relation that is made again by another program keeps the one that made it first.
+        The signature of the application or plugin that made the relation (application/x-vnd.sen-plugin.sen-labs.movie-enricher); the server sets it from the
+        sender of the request, so every relation has it. A relation that is made again by another program keeps the one that made it first. The same property
+        says on a file which program wrote its metadata (technical provenance).
     title: Provenance
-    slot_uri: prov:wasAttributedTo
-    annotations: {attribute: "prov:wasAttributedTo", editable: false, width: 160}
+    slot_uri: pav:importedBy
+    annotations: {attribute: "pav:importedBy", editable: false, width: 160}
+  rel_origin:
+    description: 'The web address of the source that the relation was taken from.'
+    comments:
+      - >-
+        Where what the relation says comes from, if that is a source outside of this computer (https://www.wikidata.org/wiki/Property:P131 for the places that
+        Wikidata says contain a place). Which program made the relation is its provenance (pav:importedBy).
+    title: Origin
+    slot_uri: pav:importedFrom
+    annotations: {attribute: "pav:importedFrom", editable: false, width: 160}
+  rel_refreshed:
+    description: 'When the program that made the relation wrote it last.'
+    comments:
+      - >-
+        Set by the server whenever the relation is made or changed; it is not part of what makes two relations the same.
+    title: Updated
+    slot_uri: pav:lastRefreshedOn
+    range: datetime
+    annotations: {attribute: "pav:lastRefreshedOn", editable: false, width: 120}
   rel_character:
     description: The character that an actor plays (a Contribution with the role Actor).
     title: Character
@@ -459,7 +478,7 @@ classes:
     description: a semantic relationship between files and entities in SEN.
     title: SEN Relation
     abstract: true
-    slots: [rel_source, rel_target, rel_source_ref, rel_target_ref, rel_id, rel_label, rel_kind, rel_desc, rel_role, rel_confidence, rel_provenance, rel_type, rel_readonly, rel_missing, access_rights]
+    slots: [rel_source, rel_target, rel_source_ref, rel_target_ref, rel_id, rel_label, rel_kind, rel_desc, rel_role, rel_confidence, rel_provenance, rel_origin, rel_refreshed, rel_type, rel_readonly, rel_missing, access_rights]
     annotations:
       mime: relation
       supertype: true
