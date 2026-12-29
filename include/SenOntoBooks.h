@@ -16,33 +16,33 @@ namespace onto {
 namespace books {
 
 namespace attr {
-/** The title of the book. */
+/** Title of the book. */
 inline constexpr char kTitle[] = "dc:title";
-/** The authors. */
+/** Authors of the book. */
 inline constexpr char kCreator[] = "dc:creator";
-/** What the book is about, as keywords. */
+/** Topics or keywords describing what the book is about. */
 inline constexpr char kSubject[] = "dc:subject";
-/** The languages of the text, as codes (en, de). */
+/** Languages of the text, as language codes (e.g., en, de). */
 inline constexpr char kLanguage[] = "dc:language";
-/** Who published the edition. */
+/** Publisher of this edition. */
 inline constexpr char kPublisher[] = "dc:publisher";
-/** Date of publication of the edition. */
+/** Publication date of this edition. */
 inline constexpr char kDate[] = "dc:date";
-/** Classification code of the library (Dewey, LoC, ...). */
+/** Library classification code (Dewey, LoC, etc.). */
 inline constexpr char kBookClass[] = "SEN:classification";
-/** The kind of book (hardcover, paperback, e-book). */
+/** Book format (hardcover, paperback, e-book). */
 inline constexpr char kBookFormat[] = "schema:bookFormat";
-/** The ISBN of the edition. */
+/** ISBN of this edition. */
 inline constexpr char kIsbn[] = "schema:isbn";
-/** How many pages the book has. */
+/** Total number of pages. */
 inline constexpr char kNumberOfPages[] = "schema:numberOfPages";
-/** Its pages elsewhere (OpenLibrary, Wikidata), as addresses. */
+/** Links to this book on external sites (OpenLibrary, Wikidata). */
 inline constexpr char kSameAs[] = "schema:sameAs";
-/** The first words of the quote. */
+/** Opening words of the quote. */
 inline constexpr char kQuoteStart[] = "SEN:REL:textStart";
-/** The last words of the quote. */
+/** Closing words of the quote. */
 inline constexpr char kQuoteEnd[] = "SEN:REL:textEnd";
-/** Where in the book the quote is from. */
+/** Where in the book the quote comes from. */
 inline constexpr char kQuoteSource[] = "dc:source";
 }	// namespace attr
 
@@ -63,11 +63,11 @@ inline constexpr unsigned kIndexCount = sizeof(kIndices) / sizeof(kIndices[0]);
 #pragma GCC diagnostic pop
 
 namespace mime {
-/** Book: describes a book entity */
+/** Book: A book entity. */
 inline constexpr char kBook[] = "entity/x-vnd.sen-labs.entity.book";
-/** Authorship: authorship of a particular work */
+/** Authorship: Authorship of a work. */
 inline constexpr char kAuthorship[] = "relation/x-vnd.sen-labs.relation.authorship";
-/** Book Quote: quotes some text in a book */
+/** Book Quote: A quote referencing a passage in a book. */
 inline constexpr char kBookQuote[] = "relation/x-vnd.sen-labs.relation.book.quote";
 }	// namespace mime
 

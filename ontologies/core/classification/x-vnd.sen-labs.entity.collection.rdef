@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "classification/x-vnd.sen-labs.entity.collection";
-resource(1, "META:L:DESC") #'MLDC' "a group of entities";
+resource(1, "META:L:DESC") #'MLDC' "A curated group of entities.";
 resource(2, "META:S:DESC") #'MSDC' "Collection";
 resource(3, "META:ICON") #'VICN' array {
 	$"6E636966090301000002000602B87FA13B71ABBBC2A0B8BA5D4AD8A2499B1D00"

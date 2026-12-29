@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "entity/x-vnd.sen-labs.entity.journal-entry";
-resource(1, "META:L:DESC") #'MLDC' "a dated note, for looking back, logging the day or planning";
+resource(1, "META:L:DESC") #'MLDC' "A dated Markdown note for reflecting, logging, planning, or capturing ideas.";
 resource(2, "META:S:DESC") #'MSDC' "Journal Entry";
 resource(3, "SEN:PLURAL") "Journal";
 resource(4, "META:ATTR_INFO") message(233) {
@@ -62,11 +62,11 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
-	"SEN:description" = "The title of the entry.",
-	"SEN:description" = "The day that the entry is about, which may be in the past or the future.",
-	"SEN:description" = "Whether the entry looks back, logs the day, plans or keeps a spark.",
-	"SEN:description" = "Tags, separated by commas; each becomes a label of the entry.",
-	"SEN:description" = "The template that the entry was made from.",
+	"SEN:description" = "Title of the journal entry.",
+	"SEN:description" = "Date the entry is about (past, present, or future).",
+	"SEN:description" = "Purpose of the entry: reflection, log, plan, or spark.",
+	"SEN:description" = "Comma-separated tags; each can become a Label for the entry.",
+	"SEN:description" = "Template used to create this entry.",
 	"type" = "entity/x-vnd.sen-labs.entity.journal-entry"
 };
 resource(5, "SEN:ATTR:VALUES") message(233) {
@@ -79,9 +79,9 @@ resource(5, "SEN:ATTR:VALUES") message(233) {
 		"meaning" = "",
 		"meaning" = "",
 		"meaning" = "",
-		"description" = "What happens, written down as it does.",
-		"description" = "Looking back.",
-		"description" = "What is to come.",
+		"description" = "Events and notes recorded as they happen.",
+		"description" = "Looking back and reflecting.",
+		"description" = "Goals and plans for what's ahead.",
 		"description" = "A creative thought, hypothesis, or emerging connection.",
 		"allow_custom" = false,
 		"allow_multiple" = false

@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "classification/x-vnd.sen-labs.entity.topic";
-resource(1, "META:L:DESC") #'MLDC' "a subject or theme associated with an entity";
+resource(1, "META:L:DESC") #'MLDC' "A subject or theme associated with an entity.";
 resource(2, "META:S:DESC") #'MSDC' "Topic";
 resource(3, "META:ICON") #'VICN' array {
 	$"6E6369660A010B242C26020006033D82000000000000003D820049D49549961D"

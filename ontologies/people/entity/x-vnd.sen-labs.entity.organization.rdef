@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "entity/x-vnd.sen-labs.entity.organization";
-resource(1, "META:L:DESC") #'MLDC' "a company, club or other named group of people (a university is an Institution)";
+resource(1, "META:L:DESC") #'MLDC' "A company, club, or named group of people (for universities and research bodies, use Institution).";
 resource(2, "META:S:DESC") #'MSDC' "Organization";
 resource(3, "SEN:PLURAL") "Organizations";
 resource(4, "META:ATTR_INFO") message(233) {
@@ -13,7 +13,7 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:name" = "foaf:homepage",
 	"attr:name" = "dc:description",
 	"attr:public_name" = "Full Name",
-	"attr:public_name" = "E-mail",
+	"attr:public_name" = "Email",
 	"attr:public_name" = "Phone",
 	"attr:public_name" = "Homepage",
 	"attr:public_name" = "Description",
@@ -62,11 +62,11 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
-	"SEN:description" = "The name written in full, with a title or suffix (Dr. Ada Lovelace).",
-	"SEN:description" = "The e-mail address.",
-	"SEN:description" = "The telephone number, with the country code if it is abroad (+43 1 234 5678).",
-	"SEN:description" = "The address of the own web page (https://example.org).",
-	"SEN:description" = "What there is to say about it, in a few sentences.",
+	"SEN:description" = "Full name, including any title or suffix (e.g., Dr. Ada Lovelace).",
+	"SEN:description" = "Email address.",
+	"SEN:description" = "Phone number, with country code if international (e.g., +43 1 234 5678).",
+	"SEN:description" = "Personal website URL (e.g., https://example.org).",
+	"SEN:description" = "Short bio or description.",
 	"type" = "entity/x-vnd.sen-labs.entity.organization"
 };
 resource(5, "META:ICON") #'VICN' array {

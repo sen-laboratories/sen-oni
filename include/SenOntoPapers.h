@@ -16,55 +16,55 @@ namespace onto {
 namespace papers {
 
 namespace attr {
-/** The DOI of the paper, bare and lower case (10.1038/nature14539). */
+/** Bare lowercase DOI of the paper (e.g., 10.1038/nature14539). */
 inline constexpr char kIdentifier[] = "dc:identifier";
-/** The title of the work. */
+/** Title of the work. */
 inline constexpr char kTitle[] = "dc:title";
-/** The names of the authors, separated by commas. */
+/** Comma-separated author names. */
 inline constexpr char kCreator[] = "dc:creator";
-/** Keywords, separated by commas. */
+/** Comma-separated keywords. */
 inline constexpr char kSubject[] = "dc:subject";
-/** Who published the work. */
+/** Publisher of the work. */
 inline constexpr char kPublisher[] = "dc:publisher";
-/** The language of the work, as a code (en, de). */
+/** Language of the work, as a language code (e.g., en, de). */
 inline constexpr char kLanguage[] = "dc:language";
-/** Day of publication. */
+/** Publication date. */
 inline constexpr char kDate[] = "dc:date";
-/** The kind of work (article, preprint, book-chapter, ...). */
+/** Kind of work (article, preprint, book-chapter, etc.). */
 inline constexpr char kKind[] = "dc:type";
-/** The journal, conference or repository that the paper was published in. */
+/** Journal, conference, or repository where the paper was published. */
 inline constexpr char kVenue[] = "dcterms:isPartOf";
-/** The page about the paper (abstract and other data), that of its DOI where it has one. */
+/** Landing page for the paper (usually its DOI page). */
 inline constexpr char kUrl[] = "schema:url";
-/** Direct link to a PDF of a free copy, the best one that there is. */
+/** Direct link to the best available free PDF copy. */
 inline constexpr char kContentUrl[] = "schema:contentUrl";
-/** How freely the paper can be read (gold, green, hybrid, bronze, diamond or closed). */
+/** Open-access status (gold, green, hybrid, bronze, diamond, or closed). */
 inline constexpr char kOaStatus[] = "SEN:oaStatus";
-/** How often the paper is cited. */
+/** Number of times this paper has been cited. */
 inline constexpr char kCitationCount[] = "SEN:citationCount";
-/** How many pages the document has. */
+/** Number of pages in the document. */
 inline constexpr char kNumberOfPages[] = "schema:numberOfPages";
-/** The year of the work that a citation points to. */
+/** Publication year of the cited work. */
 inline constexpr char kRelYear[] = "SEN:REL:year";
-/** The arXiv id of the paper, without the version (2106.01234; hep-th/9901001 for old ones). */
+/** arXiv identifier without version suffix (e.g., 2106.01234 or hep-th/9901001). */
 inline constexpr char kArxivId[] = "SEN:arxivId";
-/** The OpenAlex id of the work (W2741809807). */
+/** OpenAlex work ID (e.g., W2741809807). */
 inline constexpr char kOpenalexId[] = "SEN:openAlexId";
-/** The work as a reference list cites it, as text. */
+/** Formatted bibliographic citation as plain text. */
 inline constexpr char kBibliographicCitation[] = "dcterms:bibliographicCitation";
-/** Why the work is cited (CiTO), e.g. uses method in, obtains background from. */
+/** Reason the work is cited (CiTO), e.g., uses method in or obtains background from. */
 inline constexpr char kRelIntent[] = "SEN:REL:Intent";
-/** Semantic Scholar counts the citation as influential for the citing work. */
+/** Marked by Semantic Scholar as an influential citation. */
 inline constexpr char kRelInfluential[] = "SEN:REL:influential";
-/** How the text marks the citation ([12], Vaswani2017). */
+/** In-text citation marker (e.g., [12] or Vaswani2017). */
 inline constexpr char kRelMarker[] = "SEN:REL:marker";
-/** Which version of the work the file is (preprint, accepted manuscript, version of record). */
+/** Publication stage of the file (preprint, accepted manuscript, version of record). */
 inline constexpr char kRelVersionStage[] = "SEN:REL:versionStage";
-/** What the publisher calls the notice (correction, erratum, addendum). */
+/** Publisher's label for the notice (e.g., correction, erratum, addendum). */
 inline constexpr char kRelNoticeType[] = "SEN:REL:noticeType";
-/** Day of the notice. */
+/** Date of the notice. */
 inline constexpr char kRelNoticeDate[] = "SEN:REL:noticeDate";
-/** What a later notice says of the work. */
+/** Current status from a subsequent notice (e.g., retracted, corrected). */
 inline constexpr char kStatus[] = "bibo:status";
 }	// namespace attr
 
@@ -93,7 +93,7 @@ struct Value {
 	const char* text;
 	const char* wikidata;
 };
-/** The state of a published work, when a later notice changed it. A work without it is as it was published. */
+/** Status of a published work when altered by a later notice. Empty means unchanged since publication. */
 inline constexpr Value kWorkStatus[] = {
 	{"retracted", ""},
 	{"expression of concern", ""},
@@ -101,7 +101,7 @@ inline constexpr Value kWorkStatus[] = {
 	{"corrected", ""},
 };
 inline constexpr unsigned kWorkStatusCount = sizeof(kWorkStatus) / sizeof(kWorkStatus[0]);
-/** Why a work cites another one, as terms of the Citation Typing Ontology (CiTO); the term is stored, its words are shown. */
+/** Reason one work cites another, using Citation Typing Ontology (CiTO) terms. */
 inline constexpr Value kCitationIntent[] = {
 	{"cites", ""},
 	{"cites as evidence", ""},
@@ -121,7 +121,7 @@ inline constexpr Value kCitationIntent[] = {
 	{"reviews", ""},
 };
 inline constexpr unsigned kCitationIntentCount = sizeof(kCitationIntent) / sizeof(kCitationIntent[0]);
-/** Which version of a work a file is (the stages of OpenAlex and of the publishers). */
+/** Publication stage of a file (following OpenAlex and publisher conventions). */
 inline constexpr Value kVersionStage[] = {
 	{"preprint", ""},
 	{"accepted manuscript", ""},
@@ -132,29 +132,29 @@ inline constexpr unsigned kVersionStageCount = sizeof(kVersionStage) / sizeof(kV
 }	// namespace values
 
 namespace mime {
-/** Document: Documents that SEN knows more about than their file format tells. */
+/** Document: Documents enriched with semantic metadata beyond their file format. */
 inline constexpr char kDocument[] = "document";
-/** Scientific Paper: A scientific paper (article, preprint, chapter) that has a DOI. */
+/** Scientific Paper: A scientific paper (article, preprint, or chapter) with a DOI. */
 inline constexpr char kScientificPaper[] = "document/scientific-paper";
-/** Abstract: The abstract of a work, as a text of its own. */
+/** Abstract: Standalone text file holding the abstract of a work. */
 inline constexpr char kAbstract[] = "document/abstract";
-/** Bibliography: A list of works with what is known of each, as a file of its own (a BibTeX file). */
+/** Bibliography: A bibliography file listing works and their metadata (such as a BibTeX file). */
 inline constexpr char kBibliography[] = "document/bibliography";
-/** BibTeX Bibliography: a bibliography in the BibTeX format */
+/** BibTeX Bibliography: A bibliography in BibTeX format. */
 inline constexpr char kBibTexFile[] = "text/x-bibtex";
-/** Reference: A scholarly work (an article, a preprint, a chapter, a book) as a whole, apart from the files it is published as. */
+/** Reference: A scholarly work (article, preprint, chapter, book) as an abstract entity, independent of individual files. */
 inline constexpr char kReference[] = "entity/x-vnd.sen-labs.entity.reference";
-/** Citation: a work cites another one (CiTO cites); the citation can say where in the cited work (page, section) and why. */
+/** Citation: One work cites another (CiTO cites), optionally noting page, section, and citation intent. */
 inline constexpr char kCitation[] = "relation/x-vnd.sen-labs.relation.citation";
-/** Publication: a file is a publication of a work (schema:exampleOfWork), in one version (preprint, accepted manuscript, version of record). */
+/** Publication: Links a file to the scholarly work it publishes (schema:exampleOfWork), with version stage. */
 inline constexpr char kPublication[] = "relation/x-vnd.sen-labs.relation.example-of-work";
-/** Source Institution: the institution that a paper comes from: where its authors worked on it, as the paper names it (schema:sourceOrganization, "the organization on whose behalf the creator was working"; bibliometrics says the institutional affiliation of a paper). The paper says it and holds it; the institution does not list its papers (thousands of them): they are found by query */
+/** Source Institution: Institution where the authors conducted the work (schema:sourceOrganization). Stored on the paper; an institution's papers are found via query. */
 inline constexpr char kSourceInstitution[] = "relation/x-vnd.sen-labs.relation.source-institution";
-/** Retraction: a notice withdraws a work (CiTO retracts). */
+/** Retraction: A notice retracting a published work (CiTO retracts). */
 inline constexpr char kRetraction[] = "relation/x-vnd.sen-labs.relation.retracts";
-/** Revision: a notice corrects or adds to a work (CiTO updates). */
+/** Revision: A notice correcting or updating a published work (CiTO updates). */
 inline constexpr char kRevision[] = "relation/x-vnd.sen-labs.relation.updates";
-/** Supersession: a work replaces an earlier one (a new version or edition of it). */
+/** Supersession: A newer work or edition replacing an earlier one. */
 inline constexpr char kSupersession[] = "relation/x-vnd.sen-labs.relation.supersedes";
 }	// namespace mime
 

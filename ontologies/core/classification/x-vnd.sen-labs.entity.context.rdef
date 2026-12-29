@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "classification/x-vnd.sen-labs.entity.context";
-resource(1, "META:L:DESC") #'MLDC' "top-level container for grouping things";
+resource(1, "META:L:DESC") #'MLDC' "Top-level container for grouping related work and items.";
 resource(2, "META:S:DESC") #'MSDC' "Context";
 resource(3, "META:ICON") #'VICN' array {
 	$"6E63696612010B242C29020006023B2C9E0000000000003B2C9E4868794A9930"

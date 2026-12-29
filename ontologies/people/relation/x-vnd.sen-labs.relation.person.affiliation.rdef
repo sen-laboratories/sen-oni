@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "relation/x-vnd.sen-labs.relation.person.affiliation";
-resource(1, "META:L:DESC") #'MLDC' "a person is affiliated with an institution for a time (the institution that a researcher names on a paper, a position, a visit): since when and until when (empty while it goes on), and in which role (Postdoctoral Researcher, Professor, Visiting Scholar). Employment is the job, Membership the belonging; this is what a paper says";
+resource(1, "META:L:DESC") #'MLDC' "A researcher's affiliation with an institution (as named on papers, positions, or visits), including role and dates.";
 resource(2, "META:S:DESC") #'MSDC' "Affiliation";
 resource(3, "META:PREF_APP") #'MSIG' "application/x-vnd.sen-plugin.sen-labs.personal-relation-navigator";
 resource(4, "META:ATTR_INFO") message(233) {
@@ -51,10 +51,10 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "date",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
-	"SEN:description" = "When the relationship began.",
-	"SEN:description" = "When the relationship ended; empty while it goes on.",
-	"SEN:description" = "The role in the relation, such as editor or professor.",
-	"SEN:description" = "What there is to say about the relationship.",
+	"SEN:description" = "When the relationship started.",
+	"SEN:description" = "When the relationship ended (leave blank if ongoing).",
+	"SEN:description" = "Role in the relation (e.g., editor, professor).",
+	"SEN:description" = "Notes about the relationship.",
 	"type" = "relation/x-vnd.sen-labs.relation.person.affiliation"
 };
 resource(5, "SEN:REL:CONFIG") message(233) {

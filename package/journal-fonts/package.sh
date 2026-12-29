@@ -5,7 +5,7 @@
 # Makes the optional package journal_fonts: free fonts for the text of journal entries (the styles of the templates name them; the settings of the journal offer them first).
 #   sh package.sh <folder with the downloaded font families>
 # The fonts are not kept in this repository. Only static fonts (app_server cannot draw variable ones), of each family the regular, italic, bold and bold italic,
-# and its licence (all under the SIL Open Font License 1.1). REVISION overrides the revision (default 1). Run on Haiku.
+# and its license (all under the SIL Open Font License 1.1). REVISION overrides the revision (default 1). Run on Haiku.
 set -e
 here=$(cd "$(dirname "$0")" && pwd)
 source=$1
@@ -20,7 +20,7 @@ mkdir -p "$fonts" "$docs"
 # <folder of the family> <name of its files>
 while read -r folder name; do
 	dir=$(find "$source" -type d -name "$folder" | head -n1)
-	[ -n "$dir" ] && [ -f "$dir/OFL.txt" ] || { echo "$folder: not found, or without its licence (OFL.txt)" >&2; exit 1; }
+	[ -n "$dir" ] && [ -f "$dir/OFL.txt" ] || { echo "$folder: not found, or without its license (OFL.txt)" >&2; exit 1; }
 	found=0
 	for style in Regular Italic Bold BoldItalic; do
 		file=$(find "$dir" -type f \( -name "$name-$style.ttf" -o -name "$name-$style.otf" \) | head -n1)
@@ -52,7 +52,7 @@ description		"Free typewriter, handwriting and sans serif fonts for the text of 
 packager		"$(sed -n 's/^packager[[:space:]]*"\(.*\)"/\1/p' "$here/../PackageInfo.oni.in")"
 vendor			"SEN Labs e.U."
 licenses		{ "SIL Open Font License v1.1" }
-copyrights		{ "The authors of the fonts (see their licences)" }
+copyrights		{ "The authors of the fonts (see their licenses)" }
 provides		{ journal_fonts = $VERSION }
 urls			{ "https://github.com/sen-laboratories/sen-oni" }
 INFO

@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "text/x-source-code";
-resource(1, "META:L:DESC") #'MLDC' "Source code in any programming language.";
+resource(1, "META:L:DESC") #'MLDC' "Source code file in any programming language.";
 resource(2, "META:S:DESC") #'MSDC' "Source Code";
 resource(3, "META:EXTENS") message {
 	"extensions" = "asm",

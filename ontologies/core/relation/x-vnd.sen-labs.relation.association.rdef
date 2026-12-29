@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "relation/x-vnd.sen-labs.relation.association";
-resource(1, "META:L:DESC") #'MLDC' "special relation used for classification.";
+resource(1, "META:L:DESC") #'MLDC' "Special relation linking items to a classification or context.";
 resource(2, "META:S:DESC") #'MSDC' "Association";
 resource(3, "SEN:REL:CONFIG") message(233) {
 	"SEN:bidir" = false,

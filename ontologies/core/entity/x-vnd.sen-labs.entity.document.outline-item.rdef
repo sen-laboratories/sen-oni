@@ -3,6 +3,6 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "entity/x-vnd.sen-labs.entity.document.outline-item";
-resource(1, "META:L:DESC") #'MLDC' "a structural component in a document, e.g. bookmark or label.";
+resource(1, "META:L:DESC") #'MLDC' "A structural element inside a document (such as a heading or bookmark).";
 resource(2, "META:S:DESC") #'MSDC' "Document Outline";
 resource(3, "SEN:PLURAL") "Document Outlines";

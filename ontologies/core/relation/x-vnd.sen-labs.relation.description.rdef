@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "relation/x-vnd.sen-labs.relation.description";
-resource(1, "META:L:DESC") #'MLDC' "a text (an abstract, a summary, a synopsis, a README) describes a thing; the kind says what the text is of it, the language that of the text.";
+resource(1, "META:L:DESC") #'MLDC' "Links a descriptive text (abstract, summary, synopsis, README) to the item it describes, with kind and language.";
 resource(2, "META:S:DESC") #'MSDC' "Description";
 resource(3, "META:PREF_APP") #'MSIG' "application/x-vnd.sen-plugin.sen-labs.reference-navigator";
 resource(4, "META:ATTR_INFO") message(233) {
@@ -29,8 +29,8 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:alignment" = 0,
 	"attr:display_as" = "",
 	"attr:display_as" = "",
-	"SEN:description" = "What the text is - an abstract, a summary, a synopsis, a table of contents or a README.",
-	"SEN:description" = "The language of the text, as a language tag (en, de).",
+	"SEN:description" = "Kind of descriptive text (abstract, summary, synopsis, table of contents, or README).",
+	"SEN:description" = "Language of the text, as a language tag (e.g., en, de).",
 	"type" = "relation/x-vnd.sen-labs.relation.description"
 };
 resource(5, "SEN:ATTR:VALUES") message(233) {
@@ -45,11 +45,11 @@ resource(5, "SEN:ATTR:VALUES") message(233) {
 		"meaning" = "",
 		"meaning" = "",
 		"meaning" = "",
-		"description" = "the formal scholarly abstract of a paper or publication",
-		"description" = "a general summary or overview",
-		"description" = "the contents, part by part",
-		"description" = "a narrative synopsis or blurb (a book, a film)",
-		"description" = "the technical overview or documentation of a project",
+		"description" = "A formal scholarly abstract of a paper or publication.",
+		"description" = "A general summary or overview.",
+		"description" = "A part-by-part table of contents.",
+		"description" = "A narrative synopsis or blurb (e.g., for a book or movie).",
+		"description" = "Technical overview or project documentation.",
 		"allow_custom" = true,
 		"allow_multiple" = false
 	}

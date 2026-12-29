@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "relation/x-vnd.sen-labs.relation.spatial.touch";
-resource(1, "META:L:DESC") #'MLDC' "the borders of two places meet and the places do not overlap (RCC-8 EC), like two neighbouring countries";
+resource(1, "META:L:DESC") #'MLDC' "Borders touch without overlapping (RCC-8 EC), like two neighboring countries.";
 resource(2, "META:S:DESC") #'MSDC' "Touch";
 resource(3, "META:PREF_APP") #'MSIG' "application/x-vnd.sen-plugin.sen-labs.spatial-navigator";
 resource(4, "META:ATTR_INFO") message(233) {
@@ -29,8 +29,8 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:alignment" = 0,
 	"attr:display_as" = "",
 	"attr:display_as" = "",
-	"SEN:description" = "What kind of relation it is, in a word or two.",
-	"SEN:description" = "The RCC-8 code of the relation (NTPP, TPP, EC, PO, EQ, DC...).",
+	"SEN:description" = "Short word or phrase specifying the kind of relation.",
+	"SEN:description" = "RCC-8 spatial relation code (NTPP, TPP, EC, PO, EQ, DC, etc.).",
 	"type" = "relation/x-vnd.sen-labs.relation.spatial.touch"
 };
 resource(5, "SEN:REL:CONFIG") message(233) {

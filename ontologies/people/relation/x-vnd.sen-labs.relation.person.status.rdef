@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "relation/x-vnd.sen-labs.relation.person.status";
-resource(1, "META:L:DESC") #'MLDC' "recent status messages and microfeed posts of a person";
+resource(1, "META:L:DESC") #'MLDC' "Recent status updates and microfeed posts from a person.";
 resource(2, "META:S:DESC") #'MSDC' "Status";
 resource(3, "META:PREF_APP") #'MSIG' "application/x-vnd.sen-plugin.sen-labs.personal-relation-navigator";
 resource(4, "SEN:REL:CONFIG") message(233) {

@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "relation/x-vnd.sen-labs.relation.source-institution";
-resource(1, "META:L:DESC") #'MLDC' "the institution that a paper comes from: where its authors worked on it, as the paper names it (schema:sourceOrganization, \"the organization on whose behalf the creator was working\"; bibliometrics says the institutional affiliation of a paper). The paper says it and holds it; the institution does not list its papers (thousands of them): they are found by query";
+resource(1, "META:L:DESC") #'MLDC' "Institution where the authors conducted the work (schema:sourceOrganization). Stored on the paper; an institution's papers are found via query.";
 resource(2, "META:S:DESC") #'MSDC' "Source Institution";
 resource(3, "META:PREF_APP") #'MSIG' "application/x-vnd.sen-plugin.sen-labs.personal-relation-navigator";
 resource(4, "SEN:REL:CONFIG") message(233) {

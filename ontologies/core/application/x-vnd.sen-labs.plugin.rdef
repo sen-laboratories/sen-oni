@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "application/x-vnd.sen-labs.plugin";
-resource(1, "META:L:DESC") #'MLDC' "a SEN plugin for handling various semantic tasks on entities or relations.";
+resource(1, "META:L:DESC") #'MLDC' "A SEN plugin for semantic extraction, enrichment, identification, navigation, or search.";
 resource(2, "META:S:DESC") #'MSDC' "SEN Plugin";
 resource(3, "META:ATTR_INFO") message(233) {
 	"attr:name" = "SEN:plugin:version",
@@ -94,14 +94,14 @@ resource(3, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
-	"SEN:description" = "The version of the plugin (that of its application resource).",
-	"SEN:description" = "What the plugin does (extract, enrich, identify, navigate, search).",
-	"SEN:description" = "Whether the plugin extracts relations from files.",
-	"SEN:description" = "Whether the plugin adds data to files.",
-	"SEN:description" = "Whether the plugin tells what a file is.",
-	"SEN:description" = "Whether the plugin finds and opens related places.",
-	"SEN:description" = "Whether the plugin searches.",
-	"SEN:description" = "Whether the plugin has settings for the settings window.",
+	"SEN:description" = "Plugin version (from its application resources).",
+	"SEN:description" = "Capabilities supported by this plugin (extract, enrich, identify, navigate, search).",
+	"SEN:description" = "Whether this plugin extracts relations from files.",
+	"SEN:description" = "Whether this plugin enriches files with metadata.",
+	"SEN:description" = "Whether this plugin identifies semantic file types.",
+	"SEN:description" = "Whether this plugin resolves and opens related targets.",
+	"SEN:description" = "Whether this plugin supports search.",
+	"SEN:description" = "Whether this plugin provides a settings panel in SEN Settings.",
 	"type" = "application/x-vnd.sen-labs.plugin"
 };
 resource(4, "META:ICON") #'VICN' array {

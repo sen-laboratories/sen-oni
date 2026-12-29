@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "entity/x-vnd.sen-labs.entity.calendar";
-resource(1, "META:L:DESC") #'MLDC' "a calendar: the umbrella for the events that a calendar file holds (an export, a subscription, a shared calendar). Its time is the time that its events cover. A file with a single event is that event";
+resource(1, "META:L:DESC") #'MLDC' "A calendar grouping multiple events (such as an export or shared calendar). Single-event files are treated directly as Events.";
 resource(2, "META:S:DESC") #'MSDC' "Calendar";
 resource(3, "SEN:PLURAL") "Calendars";
 resource(4, "META:ATTR_INFO") message(233) {
@@ -73,12 +73,12 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
-	"SEN:description" = "The name of the event.",
-	"SEN:description" = "What there is to say about the event.",
-	"SEN:description" = "The web page of the event (URL of the calendar file).",
-	"SEN:description" = "How many events a calendar holds.",
-	"SEN:description" = "When the event starts.",
-	"SEN:description" = "When the event ends.",
+	"SEN:description" = "Title of the event.",
+	"SEN:description" = "Notes or description for the event.",
+	"SEN:description" = "Event web page URL.",
+	"SEN:description" = "Number of events in the calendar.",
+	"SEN:description" = "Start date and time.",
+	"SEN:description" = "End date and time.",
 	"type" = "entity/x-vnd.sen-labs.entity.calendar"
 };
 resource(5, "META:ICON") #'VICN' array {

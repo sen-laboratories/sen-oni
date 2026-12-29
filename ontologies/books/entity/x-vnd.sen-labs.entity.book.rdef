@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "entity/x-vnd.sen-labs.entity.book";
-resource(1, "META:L:DESC") #'MLDC' "describes a book entity";
+resource(1, "META:L:DESC") #'MLDC' "A book entity.";
 resource(2, "META:S:DESC") #'MSDC' "Book";
 resource(3, "SEN:PLURAL") "Books";
 resource(4, "META:ATTR_INFO") message(233) {
@@ -128,17 +128,17 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
-	"SEN:description" = "The ISBN of the edition.",
-	"SEN:description" = "What the book is about, as keywords.",
-	"SEN:description" = "The title of the book.",
-	"SEN:description" = "The authors.",
-	"SEN:description" = "The languages of the text, as codes (en, de).",
-	"SEN:description" = "Who published the edition.",
-	"SEN:description" = "Date of publication of the edition.",
-	"SEN:description" = "Classification code of the library (Dewey, LoC, ...).",
-	"SEN:description" = "The kind of book (hardcover, paperback, e-book).",
-	"SEN:description" = "How many pages the book has.",
-	"SEN:description" = "Its pages elsewhere (OpenLibrary, Wikidata), as addresses.",
+	"SEN:description" = "ISBN of this edition.",
+	"SEN:description" = "Topics or keywords describing what the book is about.",
+	"SEN:description" = "Title of the book.",
+	"SEN:description" = "Authors of the book.",
+	"SEN:description" = "Languages of the text, as language codes (e.g., en, de).",
+	"SEN:description" = "Publisher of this edition.",
+	"SEN:description" = "Publication date of this edition.",
+	"SEN:description" = "Library classification code (Dewey, LoC, etc.).",
+	"SEN:description" = "Book format (hardcover, paperback, e-book).",
+	"SEN:description" = "Total number of pages.",
+	"SEN:description" = "Links to this book on external sites (OpenLibrary, Wikidata).",
 	"type" = "entity/x-vnd.sen-labs.entity.book"
 };
 resource(5, "META:ICON") #'VICN' array {

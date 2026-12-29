@@ -20,7 +20,7 @@
 id: https://sen-labs.org/ns/oni/spatial
 name: sen_spatial
 title: SEN Spatial
-description: This ontology defines places and locations, and the spatial relations between them (equal, within, covered by, touch, overlap).
+description: Defines places, locations, and spatial relations between them (equal, within, covered by, touch, overlap).
 version: 0.1.0
 license: MIT
 prefixes:
@@ -43,22 +43,22 @@ annotations:
 slots:
   # ---- what a place is (schema.org Place)
   title:
-    description: The name of the place or location.
+    description: Name of the place or location.
     title: Title
     slot_uri: dc:title
     annotations: {attribute: "dc:title", width: 150}
   alternate_name:
-    description: The other names of the place (in other languages, older names), as a list.
+    description: Alternative, historical, or foreign-language names.
     title: Other Names
     slot_uri: schema:alternateName
     annotations: {attribute: "schema:alternateName", is_list: true, viewable: false, width: 150}
   description:
-    description: What there is to say about the place.
+    description: Short description of the place.
     title: Description
     slot_uri: dc:description
     annotations: {attribute: "dc:description", width: 200}
   place_type:
-    description: What kind of place it is, in a word (city, place of worship).
+    description: Short label for the kind of place (e.g., city, café, place of worship).
     comments:
       - >-
         What kind of place it is, in a word (the name of its type): place of worship, city, country, district. It is what is shown; the IRI of the type is in
@@ -66,7 +66,7 @@ slots:
     title: Place Type
     annotations: {attribute: "SEN:placeType", width: 110}
   place_type_uri:
-    description: The kind of place as an IRI (an OpenStreetMap tag or a Wikidata class).
+    description: IRI identifying the kind of place (OpenStreetMap tag or Wikidata class).
     comments:
       - >-
         What kind of place it is, as an IRI: the tag of OpenStreetMap that the place was found with
@@ -77,72 +77,72 @@ slots:
     slot_uri: schema:additionalType
     annotations: {attribute: "schema:additionalType", viewable: false, width: 150}
   url:
-    description: The web site of the place.
-    title: Web Site
+    description: Official website of the place.
+    title: Website
     slot_uri: schema:url
     annotations: {attribute: "schema:url", viewable: false, width: 150}
   same_as:
-    description: Where else the place is known (Wikidata, OpenStreetMap, GeoNames...).
+    description: External links for this place (Wikidata, OpenStreetMap, GeoNames, etc.).
     title: Same As
     slot_uri: schema:sameAs
     annotations: {attribute: "schema:sameAs", is_list: true, viewable: false, width: 150}
   image:
-    description: The page of the picture of the place (photo, coat of arms, flag or map).
+    description: Source page for the place's image (photo, coat of arms, flag, or map).
     title: Picture
     slot_uri: schema:image
     annotations: {attribute: "schema:image", viewable: false, width: 150}
   image_license:
-    description: The license of the picture.
+    description: License of the image.
     title: Picture License
     slot_uri: schema:license
     annotations: {attribute: "schema:license", viewable: false, width: 100}
   image_credit:
-    description: Who made the picture, as its license asks to say.
+    description: Attribution credit required by the image's license.
     title: Picture Credit
     slot_uri: schema:creditText
     annotations: {attribute: "schema:creditText", viewable: false, width: 150}
 
   # ---- where it is (the footprint: schema.org GeoCoordinates and PostalAddress, GeoSPARQL Geometry)
   latitude:
-    description: The latitude in degrees (WGS 84), north is positive.
+    description: Latitude in decimal degrees (WGS 84; positive north).
     title: Latitude
     range: double
     slot_uri: schema:latitude
     annotations: {attribute: "schema:latitude", searchable: true, width: 80}
   longitude:
-    description: The longitude in degrees (WGS 84), east is positive.
+    description: Longitude in decimal degrees (WGS 84; positive east).
     title: Longitude
     range: double
     slot_uri: schema:longitude
     annotations: {attribute: "schema:longitude", searchable: true, width: 80}
   elevation:
-    description: The height above sea level in metres.
+    description: Elevation above sea level in meters.
     title: Elevation
     range: double
     slot_uri: schema:elevation
     annotations: {attribute: "schema:elevation", viewable: false, width: 70}
   box_south:
-    description: The south edge of the bounding box, in degrees of latitude.
+    description: Southern edge of the bounding box (latitude).
     title: Box South
     range: double
     annotations: {attribute: "SEN:boxSouth", searchable: true, viewable: false, width: 70}
   box_north:
-    description: The north edge of the bounding box in degrees of latitude.
+    description: Northern edge of the bounding box (latitude).
     title: Box North
     range: double
     annotations: {attribute: "SEN:boxNorth", viewable: false, width: 70}
   box_west:
-    description: The west edge of the bounding box in degrees of longitude.
+    description: Western edge of the bounding box (longitude).
     title: Box West
     range: double
     annotations: {attribute: "SEN:boxWest", viewable: false, width: 70}
   box_east:
-    description: The east edge of the bounding box in degrees of longitude.
+    description: Eastern edge of the bounding box (longitude).
     title: Box East
     range: double
     annotations: {attribute: "SEN:boxEast", viewable: false, width: 70}
   geometry:
-    description: The simplified boundary of the place as Well-Known Text.
+    description: Simplified boundary geometry in Well-Known Text (WKT) format.
     comments:
       - >-
         The boundary of the place as Well-Known Text (POLYGON or MULTIPOLYGON, WGS 84, longitude first), simplified: it is meant to tell where places are in
@@ -151,38 +151,38 @@ slots:
     slot_uri: geo:asWKT
     annotations: {attribute: "geo:asWKT", viewable: false, editable: false, width: 100}
   address:
-    description: The postal address in one line.
+    description: Single-line postal address.
     title: Address
     slot_uri: schema:address
     annotations: {attribute: "schema:address", width: 220}
   postal_code:
-    description: The postal code of the address.
+    description: Postal or ZIP code.
     title: Postal Code
     slot_uri: schema:postalCode
     annotations: {attribute: "schema:postalCode", width: 70}
   locality:
-    description: The city, town or village.
+    description: City, town, or village.
     title: City
     slot_uri: schema:addressLocality
     annotations: {attribute: "schema:addressLocality", width: 110}
   region:
-    description: The state or province.
+    description: State, province, or region.
     title: Region
     slot_uri: schema:addressRegion
     annotations: {attribute: "schema:addressRegion", width: 110}
   country:
-    description: The country, as its two-letter code (ISO 3166-1).
+    description: Two-letter country code (ISO 3166-1).
     title: Country
     slot_uri: schema:addressCountry
     annotations: {attribute: "schema:addressCountry", width: 60}
 
   # ---- what a relation has
   rel_note:
-    description: What there is to say about the relation (where in the place, how it is located).
+    description: Note about this spatial relation.
     title: Note
     annotations: {attribute: "SEN:REL:note", width: 160}
   rcc8:
-    description: The RCC-8 code of the relation (NTPP, TPP, EC, PO, EQ, DC...).
+    description: RCC-8 spatial relation code (NTPP, TPP, EC, PO, EQ, DC, etc.).
     comments:
       - >-
         The code of the relation in the Region Connection Calculus (RCC-8), as the comparison of the shapes of the two places gave it: NTPP (within, not
@@ -191,7 +191,7 @@ slots:
     title: RCC-8
     annotations: {attribute: "SEN:REL:Rcc8", viewable: false, width: 70}
   distance:
-    description: The distance to the place the relation is opened at, in metres.
+    description: Distance from the reference place, in meters.
     title: Distance (m)
     range: integer
     annotations: {attribute: "SEN:REL:Distance", editable: false, width: 80}
@@ -199,8 +199,7 @@ slots:
 classes:
   Place:
     description: >-
-      a place: a named thing with an identity, a meaning or a function (a city, a building, a café, a mountain), the same place even when its boundary shifts or its
-      coordinates are not known
+      A named place with its own identity or purpose (city, building, café, mountain), even without exact coordinates.
     title: Place
     is_a: Entity
     class_uri: schema:Place
@@ -210,8 +209,7 @@ classes:
 
   Location:
     description: >-
-      a location: where something is on Earth (a point, a bounding box, a polygon, a postal address), without more identity than that: the position of a photo,
-      a waypoint, a meeting point
+      A geographic position on Earth (point, bounding box, polygon, or address) without a named identity — e.g., where a photo was taken.
     title: Location
     is_a: Entity
     class_uri: dcterms:Location
@@ -222,9 +220,7 @@ classes:
   # A file (or any entity) is near a place or location. It is stored, since nothing could tell it by itself; Spaces makes it when it has looked up a Location or a photo.
   LocatedNear:
     description: >-
-      a file or an entity is located near a place or a location (where a photo was taken, what a paper is about, where an event is): a place can be a building or an address, and there can be
-      several near one position. It is stored: you make it, or Spaces does when it has looked up a Location or a photo by its position or its address (the place that was found, and the places that
-      are near it).
+      Links a file or entity to a nearby place or location (such as where a photo was taken or an event takes place). Created manually or by Spaces.
     title: Located Near
     is_a: Relation
     class_uri: dcterms:spatial
@@ -241,9 +237,7 @@ classes:
   # What is near a place: the named things of OpenStreetMap (Overpass API), asked for when the relation is opened.
   Nearby:
     description: >-
-      the named things that are near a place or around a location: what OpenStreetMap knows there (shops, cafés, sights, stops; not the roads and the borders), the notable ones and the
-      nearest first. Each has its distance from the place (in metres) and what it is as the label. It is not stored: it is asked of the Overpass API when it is opened, and a place is made
-      in the Library for each thing that is not there yet.
+      Notable points of interest near a place (shops, cafés, sights, transit stops) fetched on demand from OpenStreetMap's Overpass API, with distance in meters.
     title: Nearby
     is_a: Relation
     slots: [distance]
@@ -263,7 +257,7 @@ classes:
 
   # ---- the topological relations (RCC-8), worked out when asked
   Within:
-    description: the place lies inside the other one, without touching its border (RCC-8 NTPP); seen from the other one it contains the place
+    description: Lies completely inside another place without touching its border (RCC-8 NTPP); inversely, contains.
     title: Within
     is_a: Relation
     slots: [rel_kind, rcc8]
@@ -282,7 +276,7 @@ classes:
       target_types: entity/x-vnd.sen-labs.entity.place,entity/x-vnd.sen-labs.entity.location
 
   CoveredBy:
-    description: the place lies inside the other one and touches its border (RCC-8 TPP); seen from the other one it covers the place
+    description: Lies inside another place and touches its border (RCC-8 TPP); inversely, covers.
     title: Covered By
     is_a: Relation
     slots: [rel_kind, rcc8]
@@ -301,7 +295,7 @@ classes:
       target_types: entity/x-vnd.sen-labs.entity.place,entity/x-vnd.sen-labs.entity.location
 
   Touch:
-    description: the borders of two places meet and the places do not overlap (RCC-8 EC), like two neighbouring countries
+    description: Borders touch without overlapping (RCC-8 EC), like two neighboring countries.
     title: Touch
     is_a: Relation
     slots: [rel_kind, rcc8]
@@ -320,7 +314,7 @@ classes:
       target_types: entity/x-vnd.sen-labs.entity.place,entity/x-vnd.sen-labs.entity.location
 
   Overlap:
-    description: two places have a part in common and each has a part of its own (RCC-8 PO), like an island in two districts
+    description: Two places partially overlap while each retains area outside the other (RCC-8 PO).
     title: Overlap
     is_a: Relation
     slots: [rel_kind, rcc8]
@@ -339,7 +333,7 @@ classes:
       target_types: entity/x-vnd.sen-labs.entity.place,entity/x-vnd.sen-labs.entity.location
 
   Equal:
-    description: two places cover exactly the same area (RCC-8 EQ), like two files for the same parcel
+    description: Two places cover the exact same area (RCC-8 EQ).
     title: Equal
     is_a: Relation
     slots: [rel_kind, rcc8]

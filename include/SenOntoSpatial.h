@@ -16,57 +16,57 @@ namespace onto {
 namespace spatial {
 
 namespace attr {
-/** The name of the place or location. */
+/** Name of the place or location. */
 inline constexpr char kTitle[] = "dc:title";
-/** The other names of the place (in other languages, older names), as a list. */
+/** Alternative, historical, or foreign-language names. */
 inline constexpr char kAlternateName[] = "schema:alternateName";
-/** What there is to say about the place. */
+/** Short description of the place. */
 inline constexpr char kDescription[] = "dc:description";
-/** What kind of place it is, in a word (city, place of worship). */
+/** Short label for the kind of place (e.g., city, café, place of worship). */
 inline constexpr char kPlaceType[] = "SEN:placeType";
-/** The kind of place as an IRI (an OpenStreetMap tag or a Wikidata class). */
+/** IRI identifying the kind of place (OpenStreetMap tag or Wikidata class). */
 inline constexpr char kPlaceTypeUri[] = "schema:additionalType";
-/** The web site of the place. */
+/** Official website of the place. */
 inline constexpr char kUrl[] = "schema:url";
-/** Where else the place is known (Wikidata, OpenStreetMap, GeoNames...). */
+/** External links for this place (Wikidata, OpenStreetMap, GeoNames, etc.). */
 inline constexpr char kSameAs[] = "schema:sameAs";
-/** The page of the picture of the place (photo, coat of arms, flag or map). */
+/** Source page for the place's image (photo, coat of arms, flag, or map). */
 inline constexpr char kImage[] = "schema:image";
-/** The license of the picture. */
+/** License of the image. */
 inline constexpr char kImageLicense[] = "schema:license";
-/** Who made the picture, as its license asks to say. */
+/** Attribution credit required by the image's license. */
 inline constexpr char kImageCredit[] = "schema:creditText";
-/** The latitude in degrees (WGS 84), north is positive. */
+/** Latitude in decimal degrees (WGS 84; positive north). */
 inline constexpr char kLatitude[] = "schema:latitude";
-/** The longitude in degrees (WGS 84), east is positive. */
+/** Longitude in decimal degrees (WGS 84; positive east). */
 inline constexpr char kLongitude[] = "schema:longitude";
-/** The height above sea level in metres. */
+/** Elevation above sea level in meters. */
 inline constexpr char kElevation[] = "schema:elevation";
-/** The south edge of the bounding box, in degrees of latitude. */
+/** Southern edge of the bounding box (latitude). */
 inline constexpr char kBoxSouth[] = "SEN:boxSouth";
-/** The north edge of the bounding box in degrees of latitude. */
+/** Northern edge of the bounding box (latitude). */
 inline constexpr char kBoxNorth[] = "SEN:boxNorth";
-/** The west edge of the bounding box in degrees of longitude. */
+/** Western edge of the bounding box (longitude). */
 inline constexpr char kBoxWest[] = "SEN:boxWest";
-/** The east edge of the bounding box in degrees of longitude. */
+/** Eastern edge of the bounding box (longitude). */
 inline constexpr char kBoxEast[] = "SEN:boxEast";
-/** The simplified boundary of the place as Well-Known Text. */
+/** Simplified boundary geometry in Well-Known Text (WKT) format. */
 inline constexpr char kGeometry[] = "geo:asWKT";
-/** The postal address in one line. */
+/** Single-line postal address. */
 inline constexpr char kAddress[] = "schema:address";
-/** The postal code of the address. */
+/** Postal or ZIP code. */
 inline constexpr char kPostalCode[] = "schema:postalCode";
-/** The city, town or village. */
+/** City, town, or village. */
 inline constexpr char kLocality[] = "schema:addressLocality";
-/** The state or province. */
+/** State, province, or region. */
 inline constexpr char kRegion[] = "schema:addressRegion";
-/** The country, as its two-letter code (ISO 3166-1). */
+/** Two-letter country code (ISO 3166-1). */
 inline constexpr char kCountry[] = "schema:addressCountry";
-/** What there is to say about the relation (where in the place, how it is located). */
+/** Note about this spatial relation. */
 inline constexpr char kRelNote[] = "SEN:REL:note";
-/** The RCC-8 code of the relation (NTPP, TPP, EC, PO, EQ, DC...). */
+/** RCC-8 spatial relation code (NTPP, TPP, EC, PO, EQ, DC, etc.). */
 inline constexpr char kRcc8[] = "SEN:REL:Rcc8";
-/** The distance to the place the relation is opened at, in metres. */
+/** Distance from the reference place, in meters. */
 inline constexpr char kDistance[] = "SEN:REL:Distance";
 }	// namespace attr
 
@@ -89,23 +89,23 @@ inline constexpr unsigned kIndexCount = sizeof(kIndices) / sizeof(kIndices[0]);
 #pragma GCC diagnostic pop
 
 namespace mime {
-/** Place: a place: a named thing with an identity, a meaning or a function (a city, a building, a café, a mountain), the same place even when its boundary shifts or its coordinates are not known */
+/** Place: A named place with its own identity or purpose (city, building, café, mountain), even without exact coordinates. */
 inline constexpr char kPlace[] = "entity/x-vnd.sen-labs.entity.place";
-/** Location: a location: where something is on Earth (a point, a bounding box, a polygon, a postal address), without more identity than that: the position of a photo, a waypoint, a meeting point */
+/** Location: A geographic position on Earth (point, bounding box, polygon, or address) without a named identity — e.g., where a photo was taken. */
 inline constexpr char kLocation[] = "entity/x-vnd.sen-labs.entity.location";
-/** Located Near: a file or an entity is located near a place or a location (where a photo was taken, what a paper is about, where an event is): a place can be a building or an address, and there can be several near one position. It is stored: you make it, or Spaces does when it has looked up a Location or a photo by its position or its address (the place that was found, and the places that are near it). */
+/** Located Near: Links a file or entity to a nearby place or location (such as where a photo was taken or an event takes place). Created manually or by Spaces. */
 inline constexpr char kLocatedNear[] = "relation/x-vnd.sen-labs.relation.spatial.located-near";
-/** Nearby: the named things that are near a place or around a location: what OpenStreetMap knows there (shops, cafés, sights, stops; not the roads and the borders), the notable ones and the nearest first. Each has its distance from the place (in metres) and what it is as the label. It is not stored: it is asked of the Overpass API when it is opened, and a place is made in the Library for each thing that is not there yet. */
+/** Nearby: Notable points of interest near a place (shops, cafés, sights, transit stops) fetched on demand from OpenStreetMap's Overpass API, with distance in meters. */
 inline constexpr char kNearby[] = "relation/x-vnd.sen-labs.relation.spatial.nearby";
-/** Within: the place lies inside the other one, without touching its border (RCC-8 NTPP); seen from the other one it contains the place */
+/** Within: Lies completely inside another place without touching its border (RCC-8 NTPP); inversely, contains. */
 inline constexpr char kWithin[] = "relation/x-vnd.sen-labs.relation.spatial.within";
-/** Covered By: the place lies inside the other one and touches its border (RCC-8 TPP); seen from the other one it covers the place */
+/** Covered By: Lies inside another place and touches its border (RCC-8 TPP); inversely, covers. */
 inline constexpr char kCoveredBy[] = "relation/x-vnd.sen-labs.relation.spatial.covered-by";
-/** Touch: the borders of two places meet and the places do not overlap (RCC-8 EC), like two neighbouring countries */
+/** Touch: Borders touch without overlapping (RCC-8 EC), like two neighboring countries. */
 inline constexpr char kTouch[] = "relation/x-vnd.sen-labs.relation.spatial.touch";
-/** Overlap: two places have a part in common and each has a part of its own (RCC-8 PO), like an island in two districts */
+/** Overlap: Two places partially overlap while each retains area outside the other (RCC-8 PO). */
 inline constexpr char kOverlap[] = "relation/x-vnd.sen-labs.relation.spatial.overlap";
-/** Equal: two places cover exactly the same area (RCC-8 EQ), like two files for the same parcel */
+/** Equal: Two places cover the exact same area (RCC-8 EQ). */
 inline constexpr char kEqual[] = "relation/x-vnd.sen-labs.relation.spatial.equal";
 }	// namespace mime
 

@@ -16,16 +16,16 @@ namespace onto {
 namespace sourcecode {
 
 namespace attr {
-/** The path of the include as written in the source. */
+/** Include path as written in the source file. */
 inline constexpr char kIncludePath[] = "SEN:REL:includePath";
-/** A global (system) include (angle brackets), not a local one. */
+/** Whether this is a global/system include (angle brackets) rather than a local one. */
 inline constexpr char kIncludeGlobal[] = "SEN:REL:includeGlobal";
 }	// namespace attr
 
 namespace mime {
-/** Source Include: include dependency to another sourcecode */
+/** Source Include: An include or import dependency on another source file. */
 inline constexpr char kSourceInclude[] = "relation/x-vnd.sen-labs.relation.sourcecode.include";
-/** Source Code: Source code in any programming language. */
+/** Source Code: Source code file in any programming language. */
 inline constexpr char kSourceCodeFile[] = "text/x-source-code";
 }	// namespace mime
 

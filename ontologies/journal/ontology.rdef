@@ -6,4 +6,4 @@ resource(0, "BEOS:TYPE") #'MIMS' "application/x-vnd.sen-labs.ontology";
 resource(1, "SEN:onto:schema_url") "https://github.com/sen-laboratories/sen-oni/tree/main/schema/sen-journal.yaml";
 resource(2, "SEN:onto:version") "0.1.0";
 resource(3, "SEN:onto:author") "Gregor B. Rosenauer <gregor.rosenauer@gmail.com>";
-resource(4, "SEN:onto:description") "This ontology defines journal entries, dated notes in Markdown for looking back, logging and planning.";
+resource(4, "SEN:onto:description") "Defines dated Markdown journal entries for reflecting, logging, planning, and capturing ideas.";

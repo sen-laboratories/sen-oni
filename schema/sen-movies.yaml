@@ -3,7 +3,7 @@
 id: https://sen-labs.org/ns/oni/movies
 name: sen_movies
 title: SEN Movies
-description: This ontology defines entities and relations for working with movies (film analysis, writing).
+description: Defines entities and relations for movies, film analysis, and writing.
 version: 0.1.0
 license: MIT
 prefixes:
@@ -26,27 +26,27 @@ annotations:
 
 slots:
   scene:
-    description: The scene in the movie.
+    description: Scene within the movie.
     title: Scene
     annotations: {attribute: "SEN:REL:scene"}
   chapter_start:
-    description: The first chapter of the place.
+    description: Starting chapter.
     title: Chapter Start
     range: integer
     annotations: {attribute: "SEN:REL:chapterStart", width: 30}
   chapter_end:
-    description: The last chapter of the place.
+    description: Ending chapter.
     title: Chapter End
     range: integer
     annotations: {attribute: "SEN:REL:chapterEnd", width: 30}
   time_start:
-    description: Start of the place in the movie, in seconds.
+    description: Start timestamp in the movie, in seconds.
     title: Time Code Start
     slot_uri: schema:startOffset
     range: integer
     annotations: {attribute: "schema:startOffset", width: 30}
   time_end:
-    description: End of the place in the movie, in seconds.
+    description: End timestamp in the movie, in seconds.
     title: Time Code End
     slot_uri: schema:endOffset
     range: integer
@@ -55,75 +55,75 @@ slots:
   # ---- what a movie has (schema.org Movie; the people who made it are people with a Contribution to it; director and actor are only the names, for when the
   # settings say that entities are not made as files)
   title:
-    description: The title of the movie.
+    description: Title of the movie.
     title: Title
     slot_uri: dc:title
     annotations: {attribute: "dc:title"}
   original_title:
-    description: The title in the original language, if it is another one.
+    description: Original-language title, if different.
     title: Original Title
     slot_uri: schema:alternateName
     annotations: {attribute: "schema:alternateName", viewable: false}
   release_date:
-    description: The date of the first release.
+    description: First release date.
     title: Released
     slot_uri: schema:datePublished
     range: date
     annotations: {attribute: "schema:datePublished", width: 30}
   duration:
-    description: The length of the movie, as an ISO 8601 duration (PT2H28M).
+    description: Runtime as an ISO 8601 duration (e.g., PT2H28M).
     title: Duration
     slot_uri: schema:duration
     annotations: {attribute: "schema:duration", width: 30}
   director:
-    description: The names of the directors when they are not entities of their own.
+    description: Director names when not linked as separate Person entities.
     title: Directors
     slot_uri: schema:director
     annotations: {attribute: "schema:director", is_list: true, viewable: false}
   actor:
-    description: The names of the main actors, when the people are not entities of their own.
+    description: Main cast names when not linked as separate Person entities.
     title: Actors
     slot_uri: schema:actor
     annotations: {attribute: "schema:actor", is_list: true, viewable: false}
   description:
-    description: What the movie is about.
+    description: Brief synopsis of the movie.
     title: Description
     slot_uri: dc:description
     annotations: {attribute: "dc:description", width: 200}
   genre:
-    description: The genres of the movie.
+    description: Movie genres.
     title: Genres
     slot_uri: schema:genre
     annotations: {attribute: "schema:genre", is_list: true}
   in_language:
-    description: The languages of the movie (the original one first), as language codes.
+    description: Languages of the movie (original first), as language codes.
     title: Languages
     slot_uri: schema:inLanguage
     annotations: {attribute: "schema:inLanguage", is_list: true, viewable: false}
   country_of_origin:
-    description: The countries where the movie was made.
+    description: Countries of production.
     title: Countries
     slot_uri: schema:countryOfOrigin
     annotations: {attribute: "schema:countryOfOrigin", is_list: true, viewable: false}
   image:
-    description: The page of the poster (the thumbnail is the poster itself).
+    description: URL of the poster page (the file's thumbnail holds the poster image).
     title: Poster
     slot_uri: schema:image
     annotations: {attribute: "schema:image", viewable: false}
   poster_license:
-    description: The license of the poster, or where it is from.
+    description: License or source of the poster image.
     title: Poster License
     slot_uri: schema:license
     annotations: {attribute: "schema:license", viewable: false}
   same_as:
-    description: Where else the movie is known (Wikidata, IMDb, TMDB, Letterboxd), as a list of IRIs.
+    description: External links for this movie (Wikidata, IMDb, TMDB, Letterboxd).
     title: Same As
     slot_uri: schema:sameAs
     annotations: {attribute: "schema:sameAs", is_list: true, viewable: false, width: 150}
 
 classes:
   Movie:
-    description: a movie
+    description: A movie.
     title: Movie
     is_a: Entity
     class_uri: schema:Movie
@@ -131,13 +131,13 @@ classes:
     slot_usage: {plural: {ifabsent: "string(Movies)"}}
     annotations: {mime: entity/x-vnd.sen-labs.entity.movie, icon: x-vnd.sen-labs.entity.movie}
   MovieMedium:
-    description: a physical movie medium (VHS,DVD,Bluray)
-    title: Movie medium
+    description: Physical movie media (VHS, DVD, Blu-ray).
+    title: Movie Medium
     is_a: Entity
     slot_usage: {plural: {ifabsent: "string(Movie media)"}}
     annotations: {mime: entity/x-vnd.sen-labs.entity.movie.medium}
   MovieReference:
-    description: Reference to a Movie
+    description: Reference to a timestamp, chapter, or scene in a movie.
     title: Movie Reference
     is_a: Relation
     slots: [scene, chapter_start, chapter_end, time_start, time_end]

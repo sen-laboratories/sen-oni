@@ -16,50 +16,50 @@ namespace onto {
 namespace movies {
 
 namespace attr {
-/** The scene in the movie. */
+/** Scene within the movie. */
 inline constexpr char kScene[] = "SEN:REL:scene";
-/** The first chapter of the place. */
+/** Starting chapter. */
 inline constexpr char kChapterStart[] = "SEN:REL:chapterStart";
-/** The last chapter of the place. */
+/** Ending chapter. */
 inline constexpr char kChapterEnd[] = "SEN:REL:chapterEnd";
-/** Start of the place in the movie, in seconds. */
+/** Start timestamp in the movie, in seconds. */
 inline constexpr char kTimeStart[] = "schema:startOffset";
-/** End of the place in the movie, in seconds. */
+/** End timestamp in the movie, in seconds. */
 inline constexpr char kTimeEnd[] = "schema:endOffset";
-/** The title of the movie. */
+/** Title of the movie. */
 inline constexpr char kTitle[] = "dc:title";
-/** The title in the original language, if it is another one. */
+/** Original-language title, if different. */
 inline constexpr char kOriginalTitle[] = "schema:alternateName";
-/** The date of the first release. */
+/** First release date. */
 inline constexpr char kReleaseDate[] = "schema:datePublished";
-/** The length of the movie, as an ISO 8601 duration (PT2H28M). */
+/** Runtime as an ISO 8601 duration (e.g., PT2H28M). */
 inline constexpr char kDuration[] = "schema:duration";
-/** The names of the directors when they are not entities of their own. */
+/** Director names when not linked as separate Person entities. */
 inline constexpr char kDirector[] = "schema:director";
-/** The names of the main actors, when the people are not entities of their own. */
+/** Main cast names when not linked as separate Person entities. */
 inline constexpr char kActor[] = "schema:actor";
-/** What the movie is about. */
+/** Brief synopsis of the movie. */
 inline constexpr char kDescription[] = "dc:description";
-/** The genres of the movie. */
+/** Movie genres. */
 inline constexpr char kGenre[] = "schema:genre";
-/** The languages of the movie (the original one first), as language codes. */
+/** Languages of the movie (original first), as language codes. */
 inline constexpr char kInLanguage[] = "schema:inLanguage";
-/** The countries where the movie was made. */
+/** Countries of production. */
 inline constexpr char kCountryOfOrigin[] = "schema:countryOfOrigin";
-/** The page of the poster (the thumbnail is the poster itself). */
+/** URL of the poster page (the file's thumbnail holds the poster image). */
 inline constexpr char kImage[] = "schema:image";
-/** The license of the poster, or where it is from. */
+/** License or source of the poster image. */
 inline constexpr char kPosterLicense[] = "schema:license";
-/** Where else the movie is known (Wikidata, IMDb, TMDB, Letterboxd), as a list of IRIs. */
+/** External links for this movie (Wikidata, IMDb, TMDB, Letterboxd). */
 inline constexpr char kSameAs[] = "schema:sameAs";
 }	// namespace attr
 
 namespace mime {
-/** Movie: a movie */
+/** Movie: A movie. */
 inline constexpr char kMovie[] = "entity/x-vnd.sen-labs.entity.movie";
-/** Movie medium: a physical movie medium (VHS,DVD,Bluray) */
+/** Movie Medium: Physical movie media (VHS, DVD, Blu-ray). */
 inline constexpr char kMovieMedium[] = "entity/x-vnd.sen-labs.entity.movie.medium";
-/** Movie Reference: Reference to a Movie */
+/** Movie Reference: Reference to a timestamp, chapter, or scene in a movie. */
 inline constexpr char kMovieReference[] = "relation/x-vnd.sen-labs.relation.movie.reference";
 }	// namespace mime
 

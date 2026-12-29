@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "relation/x-vnd.sen-labs.relation.retracts";
-resource(1, "META:L:DESC") #'MLDC' "a notice withdraws a work (CiTO retracts).";
+resource(1, "META:L:DESC") #'MLDC' "A notice retracting a published work (CiTO retracts).";
 resource(2, "META:S:DESC") #'MSDC' "Retraction";
 resource(3, "META:PREF_APP") #'MSIG' "application/x-vnd.sen-plugin.sen-labs.reference-navigator";
 resource(4, "META:ATTR_INFO") message(233) {
@@ -18,7 +18,7 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:width" = 101,
 	"attr:alignment" = 0,
 	"attr:display_as" = "date",
-	"SEN:description" = "Day of the notice.",
+	"SEN:description" = "Date of the notice.",
 	"type" = "relation/x-vnd.sen-labs.relation.retracts"
 };
 resource(5, "SEN:REL:CONFIG") message(233) {

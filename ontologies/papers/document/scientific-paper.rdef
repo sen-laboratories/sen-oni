@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "document/scientific-paper";
-resource(1, "META:L:DESC") #'MLDC' "A scientific paper (article, preprint, chapter) that has a DOI.";
+resource(1, "META:L:DESC") #'MLDC' "A scientific paper (article, preprint, or chapter) with a DOI.";
 resource(2, "META:S:DESC") #'MSDC' "Scientific Paper";
 resource(3, "META:ATTR_INFO") message(233) {
 	"attr:name" = "dc:identifier",
@@ -171,21 +171,21 @@ resource(3, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
-	"SEN:description" = "The DOI of the paper, bare and lower case (10.1038/nature14539).",
-	"SEN:description" = "The title of the work.",
-	"SEN:description" = "The names of the authors, separated by commas.",
-	"SEN:description" = "Day of publication.",
-	"SEN:description" = "The journal, conference or repository that the paper was published in.",
-	"SEN:description" = "How often the paper is cited.",
-	"SEN:description" = "How many pages the document has.",
-	"SEN:description" = "How freely the paper can be read (gold, green, hybrid, bronze, diamond or closed).",
-	"SEN:description" = "Keywords, separated by commas.",
-	"SEN:description" = "Who published the work.",
-	"SEN:description" = "The language of the work, as a code (en, de).",
-	"SEN:description" = "The kind of work (article, preprint, book-chapter, ...).",
-	"SEN:description" = "The page about the paper (abstract and other data), that of its DOI where it has one.",
-	"SEN:description" = "Direct link to a PDF of a free copy, the best one that there is.",
-	"SEN:description" = "What a later notice says of the work.",
+	"SEN:description" = "Bare lowercase DOI of the paper (e.g., 10.1038/nature14539).",
+	"SEN:description" = "Title of the work.",
+	"SEN:description" = "Comma-separated author names.",
+	"SEN:description" = "Publication date.",
+	"SEN:description" = "Journal, conference, or repository where the paper was published.",
+	"SEN:description" = "Number of times this paper has been cited.",
+	"SEN:description" = "Number of pages in the document.",
+	"SEN:description" = "Open-access status (gold, green, hybrid, bronze, diamond, or closed).",
+	"SEN:description" = "Comma-separated keywords.",
+	"SEN:description" = "Publisher of the work.",
+	"SEN:description" = "Language of the work, as a language code (e.g., en, de).",
+	"SEN:description" = "Kind of work (article, preprint, book-chapter, etc.).",
+	"SEN:description" = "Landing page for the paper (usually its DOI page).",
+	"SEN:description" = "Direct link to the best available free PDF copy.",
+	"SEN:description" = "Current status from a subsequent notice (e.g., retracted, corrected).",
 	"type" = "document/scientific-paper"
 };
 resource(4, "SEN:ATTR:VALUES") message(233) {
@@ -198,10 +198,10 @@ resource(4, "SEN:ATTR:VALUES") message(233) {
 		"meaning" = "",
 		"meaning" = "",
 		"meaning" = "",
-		"description" = "the work was withdrawn",
-		"description" = "the publisher or a watchdog doubts the work",
-		"description" = "a newer version or edition replaces the work",
-		"description" = "a correction or erratum was published",
+		"description" = "The work has been withdrawn.",
+		"description" = "The publisher or a watchdog has raised concerns about the work.",
+		"description" = "Replaced by a newer version or edition.",
+		"description" = "A correction or erratum has been published.",
 		"allow_custom" = false,
 		"allow_multiple" = false
 	}

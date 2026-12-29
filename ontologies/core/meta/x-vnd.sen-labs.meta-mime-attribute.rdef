@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "meta/x-vnd.sen-labs.meta-mime-attribute";
-resource(1, "META:L:DESC") #'MLDC' "an attribute of a MIME type (its attribute info), contained in the type.";
+resource(1, "META:L:DESC") #'MLDC' "An attribute definition belonging to a MIME type.";
 resource(2, "META:S:DESC") #'MSDC' "Attribute";
 resource(3, "META:PREF_APP") #'MSIG' "application/x-vnd.sen-plugin.sen-labs.reference-navigator";
 resource(4, "META:ATTR_INFO") message(233) {
@@ -73,11 +73,11 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
-	"SEN:description" = "The name of the attribute (dc:title).",
-	"SEN:description" = "Type of the value of the attribute (string, int32, bool, time, ...).",
-	"SEN:description" = "The attribute is displayed by default, e.g. as a column in views.",
-	"SEN:description" = "The value of the attribute can be edited in views.",
-	"SEN:description" = "The attribute is indexed on every volume, so it can be queried.",
-	"SEN:description" = "Default width of the column of the attribute.",
+	"SEN:description" = "Internal attribute name (e.g., dc:title).",
+	"SEN:description" = "Data type of the attribute value (string, int32, bool, time, etc.).",
+	"SEN:description" = "Show this attribute by default (for example, as a column in Akita).",
+	"SEN:description" = "Allow editing this attribute's value directly in views.",
+	"SEN:description" = "Index this attribute across volumes so it can be queried.",
+	"SEN:description" = "Default column width for this attribute.",
 	"type" = "meta/x-vnd.sen-labs.meta-mime-attribute"
 };

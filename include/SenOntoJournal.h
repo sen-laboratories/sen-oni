@@ -16,15 +16,15 @@ namespace onto {
 namespace journal {
 
 namespace attr {
-/** The title of the entry. */
+/** Title of the journal entry. */
 inline constexpr char kTitle[] = "dc:title";
-/** The day that the entry is about, which may be in the past or the future. */
+/** Date the entry is about (past, present, or future). */
 inline constexpr char kDate[] = "dc:date";
-/** Whether the entry looks back, logs the day, plans or keeps a spark. */
+/** Purpose of the entry: reflection, log, plan, or spark. */
 inline constexpr char kEntryKind[] = "SEN:entryKind";
-/** Tags, separated by commas; each becomes a label of the entry. */
+/** Comma-separated tags; each can become a Label for the entry. */
 inline constexpr char kSubject[] = "dc:subject";
-/** The template that the entry was made from. */
+/** Template used to create this entry. */
 inline constexpr char kTemplateUsed[] = "prov:used";
 }	// namespace attr
 
@@ -34,7 +34,7 @@ struct Value {
 	const char* text;
 	const char* wikidata;
 };
-/** How a journal entry looks at its day. */
+/** How a journal entry frames its day. */
 inline constexpr Value kEntryKind[] = {
 	{"log", ""},
 	{"reflection", ""},
@@ -45,7 +45,7 @@ inline constexpr unsigned kEntryKindCount = sizeof(kEntryKind) / sizeof(kEntryKi
 }	// namespace values
 
 namespace mime {
-/** Journal Entry: a dated note, for looking back, logging the day or planning */
+/** Journal Entry: A dated Markdown note for reflecting, logging, planning, or capturing ideas. */
 inline constexpr char kJournalEntry[] = "entity/x-vnd.sen-labs.entity.journal-entry";
 }	// namespace mime
 

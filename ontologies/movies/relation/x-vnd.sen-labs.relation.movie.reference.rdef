@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "relation/x-vnd.sen-labs.relation.movie.reference";
-resource(1, "META:L:DESC") #'MLDC' "Reference to a Movie";
+resource(1, "META:L:DESC") #'MLDC' "Reference to a timestamp, chapter, or scene in a movie.";
 resource(2, "META:S:DESC") #'MSDC' "Movie Reference";
 resource(3, "META:ATTR_INFO") message(233) {
 	"attr:name" = "SEN:REL:scene",
@@ -61,11 +61,11 @@ resource(3, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
-	"SEN:description" = "The scene in the movie.",
-	"SEN:description" = "The first chapter of the place.",
-	"SEN:description" = "The last chapter of the place.",
-	"SEN:description" = "Start of the place in the movie, in seconds.",
-	"SEN:description" = "End of the place in the movie, in seconds.",
+	"SEN:description" = "Scene within the movie.",
+	"SEN:description" = "Starting chapter.",
+	"SEN:description" = "Ending chapter.",
+	"SEN:description" = "Start timestamp in the movie, in seconds.",
+	"SEN:description" = "End timestamp in the movie, in seconds.",
 	"type" = "relation/x-vnd.sen-labs.relation.movie.reference"
 };
 resource(4, "SEN:REL:CONFIG") message(233) {

@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "relation/x-vnd.sen-labs.relation.event.location";
-resource(1, "META:L:DESC") #'MLDC' "the place where the event takes place, as the calendar file says (its location text, with the coordinates if it has them); seen from the place, it hosts the event";
+resource(1, "META:L:DESC") #'MLDC' "Place where an event takes place (inversely, hosts the event).";
 resource(2, "META:S:DESC") #'MSDC' "Takes place at";
 resource(3, "META:PREF_APP") #'MSIG' "application/x-vnd.sen-plugin.sen-labs.calendar-extractor";
 resource(4, "META:ATTR_INFO") message(233) {
@@ -18,7 +18,7 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:width" = 115,
 	"attr:alignment" = 0,
 	"attr:display_as" = "",
-	"SEN:description" = "What kind of relation it is, in a word or two.",
+	"SEN:description" = "Short word or phrase specifying the kind of relation.",
 	"type" = "relation/x-vnd.sen-labs.relation.event.location"
 };
 resource(5, "SEN:REL:CONFIG") message(233) {

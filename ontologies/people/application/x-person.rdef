@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "application/x-person";
-resource(1, "META:L:DESC") #'MLDC' "a contact of the People application of Haiku";
+resource(1, "META:L:DESC") #'MLDC' "A contact from Haiku's People app.";
 resource(2, "META:S:DESC") #'MSDC' "Contact";
 resource(3, "META:ATTR_INFO") message(233) {
 	"attr:name" = "META:name",
@@ -28,7 +28,7 @@ resource(3, "META:ATTR_INFO") message(233) {
 	"attr:public_name" = "State",
 	"attr:public_name" = "Zip",
 	"attr:public_name" = "Country",
-	"attr:public_name" = "E-mail",
+	"attr:public_name" = "Email",
 	"attr:public_name" = "Home phone",
 	"attr:public_name" = "Mobile phone",
 	"attr:public_name" = "Work phone",
@@ -171,20 +171,20 @@ resource(3, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
-	"SEN:description" = "The name of the contact.",
-	"SEN:description" = "Where the contact works.",
+	"SEN:description" = "Contact's name.",
+	"SEN:description" = "Contact's company or workplace.",
 	"SEN:description" = "Street and house number.",
-	"SEN:description" = "The city of the address.",
-	"SEN:description" = "The state or region of the address.",
-	"SEN:description" = "The postal code of the address.",
-	"SEN:description" = "The country of the address.",
-	"SEN:description" = "The e-mail address.",
-	"SEN:description" = "The phone number at home.",
-	"SEN:description" = "The mobile phone number.",
-	"SEN:description" = "The phone number at work.",
-	"SEN:description" = "The fax number.",
-	"SEN:description" = "The web page of the contact.",
-	"SEN:description" = "The groups that the contact belongs to.",
-	"SEN:description" = "A short name people use (\"Bob\" for Robert); a handle is an Account.",
+	"SEN:description" = "City.",
+	"SEN:description" = "State or region.",
+	"SEN:description" = "Postal or ZIP code.",
+	"SEN:description" = "Country.",
+	"SEN:description" = "Email address.",
+	"SEN:description" = "Home phone number.",
+	"SEN:description" = "Mobile phone number.",
+	"SEN:description" = "Work phone number.",
+	"SEN:description" = "Fax number.",
+	"SEN:description" = "Contact's website.",
+	"SEN:description" = "Groups the contact belongs to.",
+	"SEN:description" = "Informal nickname (e.g., \"Bob\" for Robert). For online handles, use an Account.",
 	"type" = "application/x-person"
 };

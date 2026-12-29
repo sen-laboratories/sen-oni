@@ -4,7 +4,7 @@
 
 resource(0, "BEOS:TYPE") #'MIMS' "application/x-vnd.Be-meta-mime";
 resource(1, "META:TYPE") "classification";
-resource(2, "META:L:DESC") #'MLDC' "Used for labelling and grouping entities in SEN.";
+resource(2, "META:L:DESC") #'MLDC' "Used to label, group, and organize entities in SEN.";
 resource(3, "META:S:DESC") #'MSDC' "Classification";
 resource(4, "META:PREF_APP") #'MSIG' "application/x-vnd.sen-labs.shoji";
 resource(5, "META:ATTR_INFO") message(233) {
@@ -30,8 +30,8 @@ resource(5, "META:ATTR_INFO") message(233) {
 	"attr:alignment" = 0,
 	"attr:display_as" = "",
 	"attr:display_as" = "",
-	"SEN:description" = "New objects are put into this classification automatically (sticky).",
-	"SEN:description" = "Who may get at the thing and what may be done with it (public, restricted, private); without it the thing is public.",
+	"SEN:description" = "When enabled, new objects are automatically added to this classification.",
+	"SEN:description" = "Privacy level for views and exports (public, restricted, private). Defaults to public.",
 	"type" = "classification"
 };
 resource(6, "SEN:ATTR:VALUES") message(233) {
@@ -45,9 +45,9 @@ resource(6, "SEN:ATTR:VALUES") message(233) {
 		"value" = "public",
 		"value" = "restricted",
 		"value" = "private",
-		"description" = "Normal. Shown in the graph and the flythrough, offered in suggestions and links, and looked up online for more information.",
-		"description" = "Kept in your own graph, and left out of exports unless you ask for them.",
-		"description" = "Hidden from the flythrough. The graph shows it, and exports include it, only when you ask.",
+		"description" = "Default visibility. Shown in Graph and Flow, included in exports, and eligible for online lookups.",
+		"description" = "Shown in your own graph, but excluded from exports unless you opt in.",
+		"description" = "Hidden from Flow; shown in Graph and included in exports only when you explicitly opt in.",
 		"allow_custom" = false,
 		"allow_multiple" = false
 	}

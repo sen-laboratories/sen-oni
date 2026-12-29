@@ -1,12 +1,13 @@
 name			sen_oni
 version			@VERSION@
 architecture	@ARCH@
-summary			"Installs the ontologies of SEN (their MIME types)"
-description		"The ontology installer of SEN: the command sen_oni puts the ontologies that
-packages bring (sen_ontology_*) into the MIME database - the types of entities,
-relations and classifications with their attributes and indices - and removes
-them again when their package is gone. The SEN server runs it when it starts
-and when packages change; sen_oni --update does the same by hand."
+summary			"Ontology installer for SEN MIME types"
+description		"Installs SEN ontology packages (sen_ontology_*) into Haiku's MIME database —
+registering entity, classification, and relation types along with their
+attributes and volume indices — and cleans them up when packages are removed.
+
+Runs automatically when the SEN server starts or packages change; run
+\"sen_oni --update\" to trigger an update manually."
 packager		"Gregor B. Rosenauer <semantic.extensions@gmail.com>"
 vendor			"SEN Labs e.U."
 copyrights		{

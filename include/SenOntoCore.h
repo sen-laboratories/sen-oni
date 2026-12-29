@@ -16,121 +16,121 @@ namespace onto {
 namespace core {
 
 namespace attr {
-/** Unique identifier of the object, a TSID. */
+/** Unique identifier for this object (TSID). */
 inline constexpr char kSenId[] = "SEN:ID";
-/** IDs of the targets of the normal relations of the object (chunked, see SEN:TO:<n>). */
+/** Target IDs of this object's regular relations (chunked across SEN:TO:<n>). */
 inline constexpr char kSenTo[] = "SEN:TO";
-/** IDs of the targets of the meta relations (classification and context) of the object. */
+/** Target IDs of this object's meta relations (classifications and contexts). */
 inline constexpr char kSenMeta[] = "SEN:META";
-/** The semantic type of the file (document/scientific-paper), set by identify plugins. */
+/** Semantic file type (e.g., document/scientific-paper), set by identify plugins. */
 inline constexpr char kSemanticType[] = "META:TYPE";
-/** The entity is fictional. */
+/** Marks this entity as fictional. */
 inline constexpr char kFictional[] = "SEN:fictional";
-/** Who may get at the thing and what may be done with it (public, restricted, private); without it the thing is public. */
+/** Privacy level for views and exports (public, restricted, private). Defaults to public. */
 inline constexpr char kAccessRights[] = "dcterms:accessRights";
-/** New objects are put into this classification automatically (sticky). */
+/** When enabled, new objects are automatically added to this classification. */
 inline constexpr char kSticky[] = "SEN:sticky";
-/** ID of the source of the relation. */
+/** ID of the relation's source object. */
 inline constexpr char kRelSource[] = "SEN:REL:ID";
-/** ID of the target of the relation. */
+/** ID of the relation's target object. */
 inline constexpr char kRelTarget[] = "SEN:REL:TO";
-/** entry_ref of the source, for sources without a SEN:ID. */
+/** Filesystem reference (entry_ref) of the source, for files without a SEN:ID. */
 inline constexpr char kRelSourceRef[] = "SEN:REL:SRC";
-/** entry_ref of the target. */
+/** Filesystem reference (entry_ref) of the target. */
 inline constexpr char kRelTargetRef[] = "SEN:REL:TRG";
-/** Identifies one of several relations of the same type between two files. */
+/** Distinguishes multiple relations of the same type between two files. */
 inline constexpr char kRelId[] = "SEN:REL:relationId";
-/** The target of the relation does not exist (any more). */
+/** Indicates that the relation's target file no longer exists. */
 inline constexpr char kRelMissing[] = "SEN:REL:missing";
-/** The type of the relation where it differs from the one of its folder. */
+/** Specific relation type when it differs from its folder's type. */
 inline constexpr char kRelType[] = "SEN:relationType";
-/** The relation cannot be changed or removed by users. */
+/** Prevents users from editing or deleting this relation. */
 inline constexpr char kRelReadonly[] = "SEN:REL:readonly";
-/** Label of the relation. */
+/** Display label for the relation. */
 inline constexpr char kRelLabel[] = "SEN:REL:Label";
-/** What kind of relation it is, in a word or two. */
+/** Short word or phrase specifying the kind of relation. */
 inline constexpr char kRelKind[] = "SEN:REL:Kind";
-/** What the text is - an abstract, a summary, a synopsis, a table of contents or a README. */
+/** Kind of descriptive text (abstract, summary, synopsis, table of contents, or README). */
 inline constexpr char kRelDescriptionKind[] = "SEN:REL:Kind";
-/** The language of the text, as a language tag (en, de). */
+/** Language of the text, as a language tag (e.g., en, de). */
 inline constexpr char kRelLanguage[] = "dc:language";
-/** A note about the relation, in your own words. */
+/** Personal note about this relation. */
 inline constexpr char kRelDesc[] = "SEN:REL:Desc";
-/** The role in the relation, such as editor or professor. */
+/** Role in the relation (e.g., editor, professor). */
 inline constexpr char kRelRole[] = "SEN:REL:Role";
-/** How sure the maker of the relation is that it is right, from 0 to 1. */
+/** Creator's confidence score for this relation, from 0 to 1. */
 inline constexpr char kRelConfidence[] = "SEN:REL:Confidence";
-/** The program that made the relation (its signature). */
+/** Signature of the app or plugin that created this relation. */
 inline constexpr char kRelProvenance[] = "pav:importedBy";
-/** The web address of the source that the relation was taken from. */
+/** Source URL from which this relation was obtained. */
 inline constexpr char kRelOrigin[] = "pav:importedFrom";
-/** When the program that made the relation wrote it last. */
+/** When the app or plugin last updated this relation. */
 inline constexpr char kRelRefreshed[] = "pav:lastRefreshedOn";
-/** The character that an actor plays (a Contribution with the role Actor). */
+/** Character played by an actor (for a Contribution with role Actor). */
 inline constexpr char kRelCharacter[] = "schema:characterName";
-/** The place among the others with the same role (the billing order of the cast), counted from 1. */
+/** Order among contributors with the same role (e.g., cast billing order, starting at 1). */
 inline constexpr char kRelPosition[] = "schema:position";
-/** The name of the attribute (dc:title). */
+/** Internal attribute name (e.g., dc:title). */
 inline constexpr char kAttrName[] = "SEN:attr:name";
-/** Type of the value of the attribute (string, int32, bool, time, ...). */
+/** Data type of the attribute value (string, int32, bool, time, etc.). */
 inline constexpr char kAttrType[] = "SEN:attr:type";
-/** The attribute is displayed by default, e.g. as a column in views. */
+/** Show this attribute by default (for example, as a column in Akita). */
 inline constexpr char kAttrViewable[] = "SEN:attr:viewable";
-/** The value of the attribute can be edited in views. */
+/** Allow editing this attribute's value directly in views. */
 inline constexpr char kAttrEditable[] = "SEN:attr:editable";
-/** The attribute is indexed on every volume, so it can be queried. */
+/** Index this attribute across volumes so it can be queried. */
 inline constexpr char kAttrSearchable[] = "SEN:attr:searchable";
-/** Default width of the column of the attribute. */
+/** Default column width for this attribute. */
 inline constexpr char kAttrWidth[] = "SEN:attr:width";
-/** First page of the place (the number of the physical page; roman page numbers are mapped). */
+/** Starting page number (physical page; Roman numerals are mapped). */
 inline constexpr char kPageStart[] = "schema:pageStart";
-/** Last page of the place. */
+/** Ending page number. */
 inline constexpr char kPageEnd[] = "schema:pageEnd";
-/** The section of the document, such as 3.2. */
+/** Document section identifier (e.g., 3.2). */
 inline constexpr char kSection[] = "SEN:REL:section";
-/** The paragraph of the document. */
+/** Paragraph within the document. */
 inline constexpr char kParagraph[] = "SEN:REL:paragraph";
-/** The named place in the document (an anchor or link target). */
+/** Named anchor or link target within the document. */
 inline constexpr char kAnchor[] = "SEN:REL:anchor";
-/** The heading of the place in the document. */
+/** Heading of the referenced section. */
 inline constexpr char kHeading[] = "SEN:REL:heading";
-/** Offset of the first character of the selection (oa:TextPositionSelector). */
+/** Character offset where the selection starts (oa:TextPositionSelector). */
 inline constexpr char kTextStart[] = "oa:start";
-/** Offset after the last character of the selection. */
+/** Character offset immediately after the selection ends. */
 inline constexpr char kTextEnd[] = "oa:end";
-/** The first line of the place in the text. */
+/** Starting line number in the text. */
 inline constexpr char kLineStart[] = "SEN:REL:lineStart";
-/** The last line of the place in the text. */
+/** Ending line number in the text. */
 inline constexpr char kLineEnd[] = "SEN:REL:lineEnd";
-/** Line of the place (the attribute that Haiku's editors understand). */
+/** Line number in the file (recognized by Haiku editors). */
 inline constexpr char kLine[] = "be:line";
-/** The column in the line. */
+/** Column number on the line. */
 inline constexpr char kColumn[] = "be:column";
-/** The version of the plugin (that of its application resource). */
+/** Plugin version (from its application resources). */
 inline constexpr char kPluginVersion[] = "SEN:plugin:version";
-/** What the plugin does (extract, enrich, identify, navigate, search). */
+/** Capabilities supported by this plugin (extract, enrich, identify, navigate, search). */
 inline constexpr char kPluginFeatures[] = "SEN:plugin:features";
-/** Whether the plugin extracts relations from files. */
+/** Whether this plugin extracts relations from files. */
 inline constexpr char kPluginExtract[] = "SEN:plugin:extract";
-/** Whether the plugin adds data to files. */
+/** Whether this plugin enriches files with metadata. */
 inline constexpr char kPluginEnrich[] = "SEN:plugin:enrich";
-/** Whether the plugin tells what a file is. */
+/** Whether this plugin identifies semantic file types. */
 inline constexpr char kPluginIdentify[] = "SEN:plugin:identify";
-/** Whether the plugin finds and opens related places. */
+/** Whether this plugin resolves and opens related targets. */
 inline constexpr char kPluginNavigate[] = "SEN:plugin:navigate";
-/** Whether the plugin searches. */
+/** Whether this plugin supports search. */
 inline constexpr char kPluginSearch[] = "SEN:plugin:search";
-/** Whether the plugin has settings for the settings window. */
+/** Whether this plugin provides a settings panel in SEN Settings. */
 inline constexpr char kPluginHasSettings[] = "SEN:plugin:hasSettings";
-/** Where the schema of the ontology is published. */
+/** URL where this ontology's schema is published. */
 inline constexpr char kOntoSchemaUrl[] = "SEN:onto:schema_url";
-/** Who wrote the ontology. */
+/** Author of the ontology. */
 inline constexpr char kOntoAuthor[] = "SEN:onto:author";
-/** The version of the ontology. */
+/** Version of the ontology. */
 inline constexpr char kOntoVersion[] = "SEN:onto:version";
-/** What the ontology describes. */
+/** Summary of what this ontology covers. */
 inline constexpr char kOntoDescription[] = "SEN:onto:description";
-/** Whether the ontology is considered stable. */
+/** Whether this ontology is considered stable. */
 inline constexpr char kOntoStable[] = "SEN:onto:stable";
 }	// namespace attr
 
@@ -173,19 +173,19 @@ struct Value {
 	const char* text;
 	const char* wikidata;
 };
-/** The kinds of a composition that are read their own way (the property Kind of the relation Composition). A kind that is not here (a heading, an event) is only what the part is: the relation reads contains and contained in. */
+/** Special kinds of Composition relations with their own phrasing. Other parts (like headings or events) simply read as "contains" and "contained in". */
 inline constexpr Value kCompositionKind[] = {
 	{"lists", ""},
 };
 inline constexpr unsigned kCompositionKindCount = sizeof(kCompositionKind) / sizeof(kCompositionKind[0]);
-/** Who may get at a thing and what may be done with it, as terms of the access rights vocabulary of the EU (the property dcterms:accessRights). It is a privacy setting, not security: Haiku is a single user system, so the level only affects what views show and what is exported. Online lookups, suggestions and links do not act on it yet. */
+/** Controls visibility and exportability using EU access-rights terms (dcterms:accessRights). Because Haiku is a single-user system, this is a privacy preference for views and exports rather than access security; online lookups and suggestions do not filter by it yet. */
 inline constexpr Value kAccessRight[] = {
 	{"Public", ""},
 	{"Restricted", ""},
 	{"Private", ""},
 };
 inline constexpr unsigned kAccessRightCount = sizeof(kAccessRight) / sizeof(kAccessRight[0]);
-/** What a text is of what it describes (the property Kind of the relation Description). */
+/** What kind of descriptive text this is (the Kind property of a Description relation). */
 inline constexpr Value kDescriptionKind[] = {
 	{"abstract", ""},
 	{"summary", ""},
@@ -194,7 +194,7 @@ inline constexpr Value kDescriptionKind[] = {
 	{"readme", ""},
 };
 inline constexpr unsigned kDescriptionKindCount = sizeof(kDescriptionKind) / sizeof(kDescriptionKind[0]);
-/** The kinds of a dependency (the property Kind of the relation). They are those of the relations between Haiku packages (.PackageInfo: provides, requires, supplements, conflicts, freshens, replaces), and uses, which they do not have. */
+/** Kinds of Dependency relations, matching Haiku package relations (.PackageInfo: provides, requires, supplements, conflicts, freshens, replaces) plus "uses". */
 inline constexpr Value kDependencyKind[] = {
 	{"provides", ""},
 	{"requires", ""},
@@ -208,49 +208,49 @@ inline constexpr unsigned kDependencyKindCount = sizeof(kDependencyKind) / sizeo
 }	// namespace values
 
 namespace mime {
-/** Abstract Entity: A semantic entity representing anything. */
+/** Abstract Entity: Base semantic entity representing anything. */
 inline constexpr char kEntity[] = "entity";
-/** Classification: Used for labelling and grouping entities in SEN. */
+/** Classification: Used to label, group, and organize entities in SEN. */
 inline constexpr char kClassification[] = "classification";
-/** SEN Relation: a semantic relationship between files and entities in SEN. */
+/** SEN Relation: A semantic relationship between files or entities in SEN. */
 inline constexpr char kRelation[] = "relation";
-/** SEN Meta: Describes what other types consist of, e.g. the attributes of a MIME type. */
+/** SEN Meta: Metadata describing other types, such as a MIME type's attributes. */
 inline constexpr char kMeta[] = "meta";
-/** Object: a general object or Thing in SEN */
+/** Object: A general object or thing in SEN. */
 inline constexpr char kObject[] = "entity/x-vnd.sen-labs.entity.object";
-/** Document Outline: a structural component in a document, e.g. bookmark or label. */
+/** Document Outline: A structural element inside a document (such as a heading or bookmark). */
 inline constexpr char kDocumentOutlineItem[] = "entity/x-vnd.sen-labs.entity.document.outline-item";
-/** Attribute: an attribute of a MIME type (its attribute info), contained in the type. */
+/** Attribute: An attribute definition belonging to a MIME type. */
 inline constexpr char kMimeAttribute[] = "meta/x-vnd.sen-labs.meta-mime-attribute";
-/** Label: a more generic label or tag used for simple classification */
+/** Label: A lightweight label or tag for simple organization. */
 inline constexpr char kLabel[] = "classification/x-vnd.sen-labs.entity.label";
-/** Topic: a subject or theme associated with an entity */
+/** Topic: A subject or theme associated with an entity. */
 inline constexpr char kTopic[] = "classification/x-vnd.sen-labs.entity.topic";
-/** Concept: an abstract idea */
+/** Concept: An abstract idea or concept. */
 inline constexpr char kConcept[] = "classification/x-vnd.sen-labs.entity.concept";
-/** Collection: a group of entities */
+/** Collection: A curated group of entities. */
 inline constexpr char kCollection[] = "classification/x-vnd.sen-labs.entity.collection";
-/** Context: top-level container for grouping things */
+/** Context: Top-level container for grouping related work and items. */
 inline constexpr char kContext[] = "classification/x-vnd.sen-labs.entity.context";
-/** Association: special relation used for classification. */
+/** Association: Special relation linking items to a classification or context. */
 inline constexpr char kAssociation[] = "relation/x-vnd.sen-labs.relation.association";
-/** Contribution: what a person or an organization did for a work (a movie, a book, a piece of music): the role says what (Director, Writer, Producer, Actor, Cinematographer, Composer, Editor, Staff, ...), the character the part of an actor, the position the place in the credits. */
+/** Contribution: A person's or organization's contribution to a work (movie, book, music): role (Director, Writer, Actor, etc.), character name, and billing order. */
 inline constexpr char kContribution[] = "relation/x-vnd.sen-labs.relation.contribution";
-/** Generic Reference: generic reference to another entity. */
+/** Generic Reference: Generic reference to another entity. */
 inline constexpr char kReference[] = "relation/x-vnd.sen-labs.relation.reference";
-/** Description: a text (an abstract, a summary, a synopsis, a README) describes a thing; the kind says what the text is of it, the language that of the text. */
+/** Description: Links a descriptive text (abstract, summary, synopsis, README) to the item it describes, with kind and language. */
 inline constexpr char kDescription[] = "relation/x-vnd.sen-labs.relation.description";
-/** Composition: relates a whole to its parts (a document and its sections, a calendar and its events). The relation has a nominal name; what a particular relation says is its label (contains, contained in). */
+/** Composition: Links a whole to its parts (such as a document and its sections, or a calendar and its events), reading as "contains" and "contained in". */
 inline constexpr char kContains[] = "relation/x-vnd.sen-labs.relation.contains";
-/** Document Reference: structural reference to a document outline element. */
+/** Document Reference: Structural reference to a location or outline item in a document. */
 inline constexpr char kDocumentReference[] = "relation/x-vnd.sen-labs.relation.docref";
-/** Dependency: a dependency between two things, like those between Haiku packages. The property Kind says what it is: provides, requires, uses, supplements, conflicts, freshens or replaces (see DependencyKind). The label is the one of the kind ("provides"), and the opposite direction says it the other way ("provided by"). */
+/** Dependency: A dependency between two items (modeled after Haiku packages): provides, requires, uses, supplements, conflicts, freshens, or replaces. */
 inline constexpr char kDependency[] = "relation/x-vnd.sen-labs.relation.dependency";
-/** Textual Reference: reference to a plaintext document. */
+/** Textual Reference: Reference to a location or selection in a plain-text file. */
 inline constexpr char kTextReference[] = "relation/x-vnd.sen-labs.relation.textref";
-/** SEN Plugin: a SEN plugin for handling various semantic tasks on entities or relations. */
+/** SEN Plugin: A SEN plugin for semantic extraction, enrichment, identification, navigation, or search. */
 inline constexpr char kPlugin[] = "application/x-vnd.sen-labs.plugin";
-/** Ontology: defines a set of file types for Entities and Relations in SEN. */
+/** Ontology: Defines a collection of entity, classification, and relation types for SEN. */
 inline constexpr char kOntology[] = "application/x-vnd.sen-labs.ontology";
 }	// namespace mime
 

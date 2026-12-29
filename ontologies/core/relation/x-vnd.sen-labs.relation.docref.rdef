@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "relation/x-vnd.sen-labs.relation.docref";
-resource(1, "META:L:DESC") #'MLDC' "structural reference to a document outline element.";
+resource(1, "META:L:DESC") #'MLDC' "Structural reference to a location or outline item in a document.";
 resource(2, "META:S:DESC") #'MSDC' "Document Reference";
 resource(3, "META:PREF_APP") #'MSIG' "application/x-vnd.sen-plugin.sen-labs.document-reference-navigator";
 resource(4, "META:ATTR_INFO") message(233) {
@@ -62,11 +62,11 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
-	"SEN:description" = "First page of the place (the number of the physical page; roman page numbers are mapped).",
-	"SEN:description" = "The section of the document, such as 3.2.",
-	"SEN:description" = "The paragraph of the document.",
-	"SEN:description" = "The named place in the document (an anchor or link target).",
-	"SEN:description" = "The heading of the place in the document.",
+	"SEN:description" = "Starting page number (physical page; Roman numerals are mapped).",
+	"SEN:description" = "Document section identifier (e.g., 3.2).",
+	"SEN:description" = "Paragraph within the document.",
+	"SEN:description" = "Named anchor or link target within the document.",
+	"SEN:description" = "Heading of the referenced section.",
 	"type" = "relation/x-vnd.sen-labs.relation.docref"
 };
 resource(5, "SEN:REL:CONFIG") message(233) {

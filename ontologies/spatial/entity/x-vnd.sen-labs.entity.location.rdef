@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "entity/x-vnd.sen-labs.entity.location";
-resource(1, "META:L:DESC") #'MLDC' "a location: where something is on Earth (a point, a bounding box, a polygon, a postal address), without more identity than that: the position of a photo, a waypoint, a meeting point";
+resource(1, "META:L:DESC") #'MLDC' "A geographic position on Earth (point, bounding box, polygon, or address) without a named identity — e.g., where a photo was taken.";
 resource(2, "META:S:DESC") #'MSDC' "Location";
 resource(3, "SEN:PLURAL") "Locations";
 resource(4, "META:ATTR_INFO") message(233) {
@@ -34,7 +34,7 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:public_name" = "Description",
 	"attr:public_name" = "Place Type",
 	"attr:public_name" = "Place Type IRI",
-	"attr:public_name" = "Web Site",
+	"attr:public_name" = "Website",
 	"attr:public_name" = "Same As",
 	"attr:public_name" = "Picture Credit",
 	"attr:public_name" = "Picture License",
@@ -249,28 +249,28 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
-	"SEN:description" = "The name of the place or location.",
-	"SEN:description" = "The other names of the place (in other languages, older names), as a list.",
-	"SEN:description" = "What there is to say about the place.",
-	"SEN:description" = "What kind of place it is, in a word (city, place of worship).",
-	"SEN:description" = "The kind of place as an IRI (an OpenStreetMap tag or a Wikidata class).",
-	"SEN:description" = "The web site of the place.",
-	"SEN:description" = "Where else the place is known (Wikidata, OpenStreetMap, GeoNames...).",
-	"SEN:description" = "Who made the picture, as its license asks to say.",
-	"SEN:description" = "The license of the picture.",
-	"SEN:description" = "The latitude in degrees (WGS 84), north is positive.",
-	"SEN:description" = "The longitude in degrees (WGS 84), east is positive.",
-	"SEN:description" = "The height above sea level in metres.",
-	"SEN:description" = "The south edge of the bounding box, in degrees of latitude.",
-	"SEN:description" = "The north edge of the bounding box in degrees of latitude.",
-	"SEN:description" = "The west edge of the bounding box in degrees of longitude.",
-	"SEN:description" = "The east edge of the bounding box in degrees of longitude.",
-	"SEN:description" = "The simplified boundary of the place as Well-Known Text.",
-	"SEN:description" = "The postal address in one line.",
-	"SEN:description" = "The postal code of the address.",
-	"SEN:description" = "The city, town or village.",
-	"SEN:description" = "The state or province.",
-	"SEN:description" = "The country, as its two-letter code (ISO 3166-1).",
+	"SEN:description" = "Name of the place or location.",
+	"SEN:description" = "Alternative, historical, or foreign-language names.",
+	"SEN:description" = "Short description of the place.",
+	"SEN:description" = "Short label for the kind of place (e.g., city, café, place of worship).",
+	"SEN:description" = "IRI identifying the kind of place (OpenStreetMap tag or Wikidata class).",
+	"SEN:description" = "Official website of the place.",
+	"SEN:description" = "External links for this place (Wikidata, OpenStreetMap, GeoNames, etc.).",
+	"SEN:description" = "Attribution credit required by the image's license.",
+	"SEN:description" = "License of the image.",
+	"SEN:description" = "Latitude in decimal degrees (WGS 84; positive north).",
+	"SEN:description" = "Longitude in decimal degrees (WGS 84; positive east).",
+	"SEN:description" = "Elevation above sea level in meters.",
+	"SEN:description" = "Southern edge of the bounding box (latitude).",
+	"SEN:description" = "Northern edge of the bounding box (latitude).",
+	"SEN:description" = "Western edge of the bounding box (longitude).",
+	"SEN:description" = "Eastern edge of the bounding box (longitude).",
+	"SEN:description" = "Simplified boundary geometry in Well-Known Text (WKT) format.",
+	"SEN:description" = "Single-line postal address.",
+	"SEN:description" = "Postal or ZIP code.",
+	"SEN:description" = "City, town, or village.",
+	"SEN:description" = "State, province, or region.",
+	"SEN:description" = "Two-letter country code (ISO 3166-1).",
 	"type" = "entity/x-vnd.sen-labs.entity.location"
 };
 resource(5, "META:ICON") #'VICN' array {

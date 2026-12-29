@@ -8,7 +8,7 @@
 id: https://sen-labs.org/ns/oni/papers
 name: sen_papers
 title: SEN Papers
-description: This ontology defines the type of scientific papers and the attributes that describe them.
+description: Defines types, attributes, and relations for scientific papers, references, and citations.
 version: 0.1.0
 license: MIT
 prefixes:
@@ -35,96 +35,96 @@ annotations:
 
 slots:
   identifier:
-    description: The DOI of the paper, bare and lower case (10.1038/nature14539).
+    description: Bare lowercase DOI of the paper (e.g., 10.1038/nature14539).
     title: DOI
     slot_uri: dc:identifier
     annotations: {attribute: "dc:identifier", searchable: true, width: 110}
   title:
-    description: The title of the work.
+    description: Title of the work.
     title: Title
     slot_uri: dc:title
     annotations: {attribute: "dc:title", width: 200}
   creator:
-    description: The names of the authors, separated by commas.
+    description: Comma-separated author names.
     title: Authors
     slot_uri: dc:creator
     annotations: {attribute: "dc:creator", is_list: true, width: 140}
   subject:
-    description: Keywords, separated by commas.
+    description: Comma-separated keywords.
     title: Keywords
     slot_uri: dc:subject
     annotations: {attribute: "dc:subject", is_list: true, viewable: false}
   publisher:
-    description: Who published the work.
+    description: Publisher of the work.
     title: Publisher
     slot_uri: dc:publisher
     annotations: {attribute: "dc:publisher", is_list: true, viewable: false}
   language:
-    description: The language of the work, as a code (en, de).
+    description: Language of the work, as a language code (e.g., en, de).
     title: Language
     slot_uri: dc:language
     annotations: {attribute: "dc:language", is_list: true, viewable: false, width: 40}
   date:
-    description: Day of publication.
+    description: Publication date.
     title: Date
     slot_uri: dc:date
     range: date
     annotations: {attribute: "dc:date", width: 100}
   kind:
-    description: The kind of work (article, preprint, book-chapter, ...).
+    description: Kind of work (article, preprint, book-chapter, etc.).
     title: Kind of Work
     slot_uri: dc:type
     annotations: {attribute: "dc:type", viewable: false, width: 70}
   venue:
-    description: The journal, conference or repository that the paper was published in.
+    description: Journal, conference, or repository where the paper was published.
     title: Published In
     slot_uri: dcterms:isPartOf
     annotations: {attribute: "dcterms:isPartOf", width: 140}
   url:
-    description: The page about the paper (abstract and other data), that of its DOI where it has one.
+    description: Landing page for the paper (usually its DOI page).
     title: Source
     slot_uri: schema:url
     annotations: {attribute: "schema:url", viewable: false, width: 160}
   content_url:
-    description: Direct link to a PDF of a free copy, the best one that there is.
+    description: Direct link to the best available free PDF copy.
     title: Full text
     slot_uri: schema:contentUrl
     annotations: {attribute: "schema:contentUrl", viewable: false, width: 160}
   oa_status:
-    description: How freely the paper can be read (gold, green, hybrid, bronze, diamond or closed).
+    description: Open-access status (gold, green, hybrid, bronze, diamond, or closed).
     title: Open Access
     annotations: {attribute: "SEN:oaStatus", editable: false, width: 60}
   citation_count:
-    description: How often the paper is cited.
+    description: Number of times this paper has been cited.
     title: Citations
     range: integer
     annotations: {attribute: "SEN:citationCount", editable: false, width: 50, alignment: 1}
   number_of_pages:
-    description: How many pages the document has.
+    description: Number of pages in the document.
     title: Pages
     slot_uri: schema:numberOfPages
     range: integer
     annotations: {attribute: "schema:numberOfPages", editable: false, viewable: false, width: 30}
   rel_year:
-    description: The year of the work that a citation points to.
+    description: Publication year of the cited work.
     title: Year
     range: integer
     annotations: {attribute: "SEN:REL:year", width: 40}
   arxiv_id:
-    description: The arXiv id of the paper, without the version (2106.01234; hep-th/9901001 for old ones).
+    description: arXiv identifier without version suffix (e.g., 2106.01234 or hep-th/9901001).
     title: arXiv
     annotations: {attribute: "SEN:arxivId", searchable: true, width: 90}
   openalex_id:
-    description: The OpenAlex id of the work (W2741809807).
+    description: OpenAlex work ID (e.g., W2741809807).
     title: OpenAlex
     annotations: {attribute: "SEN:openAlexId", searchable: true, viewable: false, width: 90}
   bibliographic_citation:
-    description: The work as a reference list cites it, as text.
+    description: Formatted bibliographic citation as plain text.
     title: Citation
     slot_uri: dcterms:bibliographicCitation
     annotations: {attribute: "dcterms:bibliographicCitation", viewable: false, width: 200}
   rel_intent:
-    description: Why the work is cited (CiTO), e.g. uses method in, obtains background from.
+    description: Reason the work is cited (CiTO), e.g., uses method in or obtains background from.
     comments:
       - >-
         The characterization of the citation in the Citation Typing Ontology (cito:hasCitationCharacterization): stored as the CiTO term (cito:usesMethodIn), shown as words. Semantic
@@ -133,31 +133,31 @@ slots:
     range: CitationIntent
     annotations: {attribute: "SEN:REL:Intent", is_list: true, width: 140}
   rel_influential:
-    description: Semantic Scholar counts the citation as influential for the citing work.
+    description: Marked by Semantic Scholar as an influential citation.
     title: Influential
     range: boolean
     annotations: {attribute: "SEN:REL:influential", width: 40}
   rel_marker:
-    description: How the text marks the citation ([12], Vaswani2017).
+    description: In-text citation marker (e.g., [12] or Vaswani2017).
     title: Marker
     annotations: {attribute: "SEN:REL:marker", width: 60}
   rel_version_stage:
-    description: Which version of the work the file is (preprint, accepted manuscript, version of record).
+    description: Publication stage of the file (preprint, accepted manuscript, version of record).
     title: Version
     range: VersionStage
     annotations: {attribute: "SEN:REL:versionStage", width: 110, allow_custom: false}
 
   rel_notice_type:
-    description: What the publisher calls the notice (correction, erratum, addendum).
+    description: Publisher's label for the notice (e.g., correction, erratum, addendum).
     title: Kind of Notice
     annotations: {attribute: "SEN:REL:noticeType", width: 130}
   rel_notice_date:
-    description: Day of the notice.
+    description: Date of the notice.
     title: Notice Date
     range: date
     annotations: {attribute: "SEN:REL:noticeDate", width: 100}
   status:
-    description: What a later notice says of the work.
+    description: Current status from a subsequent notice (e.g., retracted, corrected).
     title: Status
     slot_uri: bibo:status
     range: WorkStatus
@@ -165,7 +165,7 @@ slots:
 
 classes:
   Document:
-    description: Documents that SEN knows more about than their file format tells.
+    description: Documents enriched with semantic metadata beyond their file format.
     title: Document
     abstract: true
     slots: [access_rights]
@@ -173,7 +173,7 @@ classes:
 
   # (neither a paper nor a Reference has the abstract as attribute: it is a text of its own, linked by the relation Description of the core)
   ScientificPaper:
-    description: A scientific paper (article, preprint, chapter) that has a DOI.
+    description: A scientific paper (article, preprint, or chapter) with a DOI.
     comments:
       - >-
         A scientific paper (an article, a preprint, a chapter) that has a DOI. It is the semantic type of the file (META:TYPE), the file keeps its own type
@@ -185,7 +185,7 @@ classes:
     annotations: {mime: document/scientific-paper, icon: document.scientific-paper}
 
   Abstract:
-    description: The abstract of a work, as a text of its own.
+    description: Standalone text file holding the abstract of a work.
     comments:
       - >-
         The summary that stands for a work, in one language. It is the semantic type of the text file (META:TYPE, the file stays Markdown or text); the relation Description of the core
@@ -197,7 +197,7 @@ classes:
     annotations: {mime: document/abstract}
 
   Bibliography:
-    description: A list of works with what is known of each, as a file of its own (a BibTeX file).
+    description: A bibliography file listing works and their metadata (such as a BibTeX file).
     comments:
       - >-
         It is the semantic type of the file (META:TYPE, the file keeps its own type: text/x-bibtex). The Habibi plugin of SENSEI gives the works that it lists as its contents
@@ -210,7 +210,7 @@ classes:
   # Haiku has no type for BibTeX files: this one, so that they are typed and Habibi is asked for them. The extension is not enough: a text file is sniffed as text/plain, so the
   # rule looks for the start of an entry.
   BibTexFile:
-    description: a bibliography in the BibTeX format
+    description: A bibliography in BibTeX format.
     title: BibTeX Bibliography
     annotations:
       mime: text/x-bibtex
@@ -221,7 +221,7 @@ classes:
       icon: document.bibliography
 
   Reference:
-    description: A scholarly work (an article, a preprint, a chapter, a book) as a whole, apart from the files it is published as.
+    description: A scholarly work (article, preprint, chapter, book) as an abstract entity, independent of individual files.
     comments:
       - >-
         The work of FRBR (fabio:Work): one Reference can be published as several files (the preprint and the final PDF, an EPUB, a page on the web), linked by Publication. Citations go
@@ -235,7 +235,7 @@ classes:
     annotations: {mime: entity/x-vnd.sen-labs.entity.reference, icon: x-vnd.sen-labs.entity.reference}
 
   Citation:
-    description: a work cites another one (CiTO cites); the citation can say where in the cited work (page, section) and why.
+    description: One work cites another (CiTO cites), optionally noting page, section, and citation intent.
     comments:
       - >-
         Stored at the citing Reference (lazily: the reference list of the PDF is read the first time the relation is asked for, or when the paper is enriched); a cited work that is not a
@@ -258,7 +258,7 @@ classes:
       exclude_target_types: document/abstract
 
   Publication:
-    description: a file is a publication of a work (schema:exampleOfWork), in one version (preprint, accepted manuscript, version of record).
+    description: Links a file to the scholarly work it publishes (schema:exampleOfWork), with version stage.
     title: Publication
     is_a: Relation
     class_uri: schema:exampleOfWork
@@ -278,8 +278,7 @@ classes:
 
   SourceInstitution:
     description: >-
-      the institution that a paper comes from: where its authors worked on it, as the paper names it (schema:sourceOrganization, "the organization on whose behalf the creator was working";
-      bibliometrics says the institutional affiliation of a paper). The paper says it and holds it; the institution does not list its papers (thousands of them): they are found by query
+      Institution where the authors conducted the work (schema:sourceOrganization). Stored on the paper; an institution's papers are found via query.
     title: Source Institution
     is_a: Relation
     class_uri: schema:sourceOrganization
@@ -295,7 +294,7 @@ classes:
       target_types: entity/x-vnd.sen-labs.entity.institution
 
   Retraction:
-    description: a notice withdraws a work (CiTO retracts).
+    description: A notice retracting a published work (CiTO retracts).
     comments:
       - >-
         From the Reference of the notice to the Reference of the work that it retracts, as Crossref has it (also the findings of Retraction Watch). Paperboy makes it when it enriches
@@ -314,7 +313,7 @@ classes:
       target_types: entity/x-vnd.sen-labs.entity.reference
 
   Revision:
-    description: a notice corrects or adds to a work (CiTO updates).
+    description: A notice correcting or updating a published work (CiTO updates).
     comments:
       - >-
         A correction, erratum, addendum or expression of concern: from the Reference of the notice to the Reference of the work. What the publisher calls it is in the relation.
@@ -332,7 +331,7 @@ classes:
       target_types: entity/x-vnd.sen-labs.entity.reference
 
   Supersession:
-    description: a work replaces an earlier one (a new version or edition of it).
+    description: A newer work or edition replacing an earlier one.
     comments:
       - >-
         Between two works that are published under their own identifiers. The preprint and the final PDF of one work are not this: they are two publications of one Reference.
@@ -351,99 +350,99 @@ classes:
 
 enums:
   WorkStatus:
-    description: The state of a published work, when a later notice changed it. A work without it is as it was published.
+    description: Status of a published work when altered by a later notice. Empty means unchanged since publication.
     permissible_values:
       retracted:
         title: retracted
-        description: the work was withdrawn
+        description: The work has been withdrawn.
       concern:
         title: expression of concern
-        description: the publisher or a watchdog doubts the work
+        description: The publisher or a watchdog has raised concerns about the work.
       superseded:
         title: superseded
-        description: a newer version or edition replaces the work
+        description: Replaced by a newer version or edition.
       corrected:
         title: corrected
-        description: a correction or erratum was published
+        description: A correction or erratum has been published.
   CitationIntent:
-    description: Why a work cites another one, as terms of the Citation Typing Ontology (CiTO); the term is stored, its words are shown.
+    description: Reason one work cites another, using Citation Typing Ontology (CiTO) terms.
     permissible_values:
       cites:
         title: cites
-        description: the work is cited, nothing more is said
+        description: Cited without a more specific intent.
         annotations: {value: "cito:cites"}
       citesAsEvidence:
         title: cites as evidence
-        description: the cited work gives evidence for what the citing work says
+        description: Cited as evidence supporting a claim.
         annotations: {value: "cito:citesAsEvidence"}
       citesForInformation:
         title: cites for information
-        description: the cited work is named for information
+        description: Cited for general information.
         annotations: {value: "cito:citesForInformation"}
       citesAsDataSource:
         title: cites as data source
-        description: the cited work is the source of data
+        description: Cited as a data source.
         annotations: {value: "cito:citesAsDataSource"}
       obtainsBackgroundFrom:
         title: obtains background from
-        description: the cited work gives background (the intent background of Semantic Scholar)
+        description: "Cited for background context (Semantic Scholar: background)."
         annotations: {value: "cito:obtainsBackgroundFrom"}
       usesMethodIn:
         title: uses method in
-        description: the citing work uses a method of the cited work (the intent methodology of Semantic Scholar)
+        description: "Uses a method from the cited work (Semantic Scholar: methodology)."
         annotations: {value: "cito:usesMethodIn"}
       usesDataFrom:
         title: uses data from
-        description: the citing work uses data of the cited work
+        description: Uses data from the cited work.
         annotations: {value: "cito:usesDataFrom"}
       usesConclusionsFrom:
         title: uses conclusions from
-        description: the citing work builds on results of the cited work (the intent result of Semantic Scholar)
+        description: "Builds on results or conclusions of the cited work (Semantic Scholar: result)."
         annotations: {value: "cito:usesConclusionsFrom"}
       supports:
         title: supports
-        description: the citing work supports the cited one
+        description: Supports the cited work.
         annotations: {value: "cito:supports"}
       extends:
         title: extends
-        description: the citing work extends the cited one
+        description: Extends the cited work.
         annotations: {value: "cito:extends"}
       updates:
         title: updates
-        description: the citing work updates the cited one
+        description: Updates the cited work.
         annotations: {value: "cito:updates"}
       agreesWith:
         title: agrees with
-        description: the citing work agrees with the cited one
+        description: Agrees with the cited work.
         annotations: {value: "cito:agreesWith"}
       disagreesWith:
         title: disagrees with
-        description: the citing work disagrees with the cited one
+        description: Disagrees with the cited work.
         annotations: {value: "cito:disagreesWith"}
       critiques:
         title: critiques
-        description: the citing work criticises the cited one
+        description: Criticizes the cited work.
         annotations: {value: "cito:critiques"}
       discusses:
         title: discusses
-        description: the citing work discusses the cited one
+        description: Discusses the cited work.
         annotations: {value: "cito:discusses"}
       reviews:
         title: reviews
-        description: the citing work reviews the cited one
+        description: Reviews the cited work.
         annotations: {value: "cito:reviews"}
   VersionStage:
-    description: Which version of a work a file is (the stages of OpenAlex and of the publishers).
+    description: Publication stage of a file (following OpenAlex and publisher conventions).
     permissible_values:
       preprint:
         title: preprint
-        description: a version before peer review (arXiv)
+        description: Version shared prior to peer review (e.g., arXiv).
       accepted_manuscript:
         title: accepted manuscript
-        description: the version accepted after peer review, before the publisher's layout
+        description: Peer-reviewed manuscript accepted for publication, before publisher typesetting.
       version_of_record:
         title: version of record
-        description: the version that the publisher published
+        description: Final published version.
       erratum:
         title: erratum
-        description: a correction of the published version
+        description: A published correction to the work.

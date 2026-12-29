@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "entity/x-vnd.sen-labs.entity.theater-event";
-resource(1, "META:L:DESC") #'MLDC' "one performance of a play or a stage production, on a day, at a venue. It has the time attributes of an event (start, end, location) but is no Event of the temporal ontology, which this one does not need; the play or production that it performs is linked with a relation";
+resource(1, "META:L:DESC") #'MLDC' "A single performance of a play or stage production on a specific date and venue, linked to the underlying work.";
 resource(2, "META:S:DESC") #'MSDC' "Theater Event";
 resource(3, "SEN:PLURAL") "Theater events";
 resource(4, "META:ATTR_INFO") message(233) {
@@ -73,12 +73,12 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
-	"SEN:description" = "The title of the work.",
-	"SEN:description" = "What the work is about.",
-	"SEN:description" = "When the performance starts.",
-	"SEN:description" = "When the performance ends.",
-	"SEN:description" = "Where the performance takes place (the venue), as text. A place of the spatial ontology is linked as a relation.",
-	"SEN:description" = "Where else the work is known (Wikidata, IMDb, TMDB, OpenLibrary), as a list of IRIs. The Wikidata item is what the plugin Hashi starts from.",
+	"SEN:description" = "Title of the work.",
+	"SEN:description" = "Brief description of the work.",
+	"SEN:description" = "Start time of the performance.",
+	"SEN:description" = "End time of the performance.",
+	"SEN:description" = "Performance venue as text. Link a spatial Place entity via a relation for full location data.",
+	"SEN:description" = "External links for this work (Wikidata, IMDb, TMDB, OpenLibrary). Hashi uses the Wikidata link as its starting point.",
 	"type" = "entity/x-vnd.sen-labs.entity.theater-event"
 };
 resource(5, "META:ICON") #'VICN' array {

@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "entity/x-vnd.sen-labs.entity.play";
-resource(1, "META:L:DESC") #'MLDC' "a play, the written dramatic work (a staging of it is a Theatrical Production)";
+resource(1, "META:L:DESC") #'MLDC' "A written dramatic work (for a specific staging, use Theatrical Production).";
 resource(2, "META:S:DESC") #'MSDC' "Play";
 resource(3, "SEN:PLURAL") "Plays";
 resource(4, "META:ATTR_INFO") message(233) {
@@ -84,13 +84,13 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "date",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
-	"SEN:description" = "The names of the authors of the play, when the people are not entities of their own.",
-	"SEN:description" = "The title of the work.",
-	"SEN:description" = "What the work is about.",
-	"SEN:description" = "The genres of the work.",
-	"SEN:description" = "The date of the first publication or performance.",
-	"SEN:description" = "The languages of the work (the original one first), as language codes.",
-	"SEN:description" = "Where else the work is known (Wikidata, IMDb, TMDB, OpenLibrary), as a list of IRIs. The Wikidata item is what the plugin Hashi starts from.",
+	"SEN:description" = "Author names when not linked as separate Person entities.",
+	"SEN:description" = "Title of the work.",
+	"SEN:description" = "Brief description of the work.",
+	"SEN:description" = "Genres of the work.",
+	"SEN:description" = "Date of first publication or performance.",
+	"SEN:description" = "Languages of the work (original first), as language codes.",
+	"SEN:description" = "External links for this work (Wikidata, IMDb, TMDB, OpenLibrary). Hashi uses the Wikidata link as its starting point.",
 	"type" = "entity/x-vnd.sen-labs.entity.play"
 };
 resource(5, "META:ICON") #'VICN' array {

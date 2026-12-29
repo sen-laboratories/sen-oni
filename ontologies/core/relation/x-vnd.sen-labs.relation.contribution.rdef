@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "relation/x-vnd.sen-labs.relation.contribution";
-resource(1, "META:L:DESC") #'MLDC' "what a person or an organization did for a work (a movie, a book, a piece of music): the role says what (Director, Writer, Producer, Actor, Cinematographer, Composer, Editor, Staff, ...), the character the part of an actor, the position the place in the credits.";
+resource(1, "META:L:DESC") #'MLDC' "A person's or organization's contribution to a work (movie, book, music): role (Director, Writer, Actor, etc.), character name, and billing order.";
 resource(2, "META:S:DESC") #'MSDC' "Contribution";
 resource(3, "META:ATTR_INFO") message(233) {
 	"attr:name" = "schema:characterName",
@@ -28,8 +28,8 @@ resource(3, "META:ATTR_INFO") message(233) {
 	"attr:alignment" = 0,
 	"attr:display_as" = "",
 	"attr:display_as" = "",
-	"SEN:description" = "The character that an actor plays (a Contribution with the role Actor).",
-	"SEN:description" = "The place among the others with the same role (the billing order of the cast), counted from 1.",
+	"SEN:description" = "Character played by an actor (for a Contribution with role Actor).",
+	"SEN:description" = "Order among contributors with the same role (e.g., cast billing order, starting at 1).",
 	"type" = "relation/x-vnd.sen-labs.relation.contribution"
 };
 resource(4, "SEN:REL:CONFIG") message(233) {

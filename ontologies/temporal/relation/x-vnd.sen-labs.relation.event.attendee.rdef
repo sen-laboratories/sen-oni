@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "relation/x-vnd.sen-labs.relation.event.attendee";
-resource(1, "META:L:DESC") #'MLDC' "a person who is invited to the event or organizes it, as the calendar file says; the role is the Role of the relation (organizer, required, optional, chair, resource) and the answer to the invitation its Response (accepted, declined, tentative, needs action, delegated). Seen from the person, the person attends the event";
+resource(1, "META:L:DESC") #'MLDC' "Person invited to or organizing an event, with role (organizer, required, optional, chair, resource) and response status.";
 resource(2, "META:S:DESC") #'MSDC' "Attendee";
 resource(3, "META:PREF_APP") #'MSIG' "application/x-vnd.sen-plugin.sen-labs.calendar-extractor";
 resource(4, "META:ATTR_INFO") message(233) {
@@ -29,8 +29,8 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:alignment" = 0,
 	"attr:display_as" = "",
 	"attr:display_as" = "",
-	"SEN:description" = "The role in the relation, such as editor or professor.",
-	"SEN:description" = "The answer to the invitation (accepted, declined, tentative...).",
+	"SEN:description" = "Role in the relation (e.g., editor, professor).",
+	"SEN:description" = "Response to the invitation (accepted, declined, tentative, etc.).",
 	"type" = "relation/x-vnd.sen-labs.relation.event.attendee"
 };
 resource(5, "SEN:ATTR:VALUES") message(233) {

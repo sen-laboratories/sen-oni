@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "relation/x-vnd.sen-labs.relation.example-of-work";
-resource(1, "META:L:DESC") #'MLDC' "a file is a publication of a work (schema:exampleOfWork), in one version (preprint, accepted manuscript, version of record).";
+resource(1, "META:L:DESC") #'MLDC' "Links a file to the scholarly work it publishes (schema:exampleOfWork), with version stage.";
 resource(2, "META:S:DESC") #'MSDC' "Publication";
 resource(3, "META:PREF_APP") #'MSIG' "application/x-vnd.sen-plugin.sen-labs.reference-navigator";
 resource(4, "META:ATTR_INFO") message(233) {
@@ -18,7 +18,7 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:width" = 110,
 	"attr:alignment" = 0,
 	"attr:display_as" = "",
-	"SEN:description" = "Which version of the work the file is (preprint, accepted manuscript, version of record).",
+	"SEN:description" = "Publication stage of the file (preprint, accepted manuscript, version of record).",
 	"type" = "relation/x-vnd.sen-labs.relation.example-of-work"
 };
 resource(5, "SEN:ATTR:VALUES") message(233) {
@@ -31,10 +31,10 @@ resource(5, "SEN:ATTR:VALUES") message(233) {
 		"meaning" = "",
 		"meaning" = "",
 		"meaning" = "",
-		"description" = "a version before peer review (arXiv)",
-		"description" = "the version accepted after peer review, before the publisher's layout",
-		"description" = "the version that the publisher published",
-		"description" = "a correction of the published version",
+		"description" = "Version shared prior to peer review (e.g., arXiv).",
+		"description" = "Peer-reviewed manuscript accepted for publication, before publisher typesetting.",
+		"description" = "Final published version.",
+		"description" = "A published correction to the work.",
 		"allow_custom" = false,
 		"allow_multiple" = false
 	}

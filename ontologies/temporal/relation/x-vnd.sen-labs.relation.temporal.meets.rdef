@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "relation/x-vnd.sen-labs.relation.temporal.meets";
-resource(1, "META:L:DESC") #'MLDC' "the thing ends at the very moment that the other one begins (Allen's meets), like two days in a row; seen from the other one it is met by it";
+resource(1, "META:L:DESC") #'MLDC' "Ends right as the other begins, with no gap (Allen's meets/met by).";
 resource(2, "META:S:DESC") #'MSDC' "Meets";
 resource(3, "META:PREF_APP") #'MSIG' "application/x-vnd.sen-plugin.sen-labs.temporal-navigator";
 resource(4, "META:ATTR_INFO") message(233) {
@@ -29,8 +29,8 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:alignment" = 0,
 	"attr:display_as" = "",
 	"attr:display_as" = "",
-	"SEN:description" = "What kind of relation it is, in a word or two.",
-	"SEN:description" = "The Allen interval relation (before, meets, overlaps, during...).",
+	"SEN:description" = "Short word or phrase specifying the kind of relation.",
+	"SEN:description" = "Allen interval relation (before, meets, overlaps, during, etc.).",
 	"type" = "relation/x-vnd.sen-labs.relation.temporal.meets"
 };
 resource(5, "SEN:REL:CONFIG") message(233) {

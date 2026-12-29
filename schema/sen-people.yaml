@@ -18,7 +18,7 @@
 id: https://sen-labs.org/ns/oni/people
 name: sen_people
 title: SEN People
-description: This ontology defines people and organizations, and personal and professional relationships between them.
+description: Defines people, organizations, institutions, accounts, and personal or professional relationships.
 version: 0.1.0
 license: MIT
 prefixes:
@@ -44,80 +44,80 @@ annotations:
 slots:
   # (the property is called Full Name so that it is not taken for the name of the file, which a file manager shows as Name)
   name:
-    description: The name written in full, with a title or suffix (Dr. Ada Lovelace).
+    description: Full name, including any title or suffix (e.g., Dr. Ada Lovelace).
     title: Full Name
     slot_uri: foaf:name
     annotations: {attribute: "foaf:name", width: 150}
   # (First Name and Last Name are what people understand everywhere; the properties stay those of FOAF, givenName and familyName)
   given_name:
-    description: The first name of the person (Ada).
+    description: Given (first) name (e.g., Ada).
     title: First Name
     slot_uri: foaf:givenName
     annotations: {attribute: "foaf:givenName", width: 90}
   family_name:
-    description: The last name of the person (Lovelace), the family name.
+    description: Family (last) name (e.g., Lovelace).
     title: Last Name
     slot_uri: foaf:familyName
     annotations: {attribute: "foaf:familyName", width: 100}
   mbox:
-    description: The e-mail address.
-    title: E-mail
+    description: Email address.
+    title: Email
     slot_uri: foaf:mbox
     annotations: {attribute: "foaf:mbox", width: 150}
   phone:
-    description: The telephone number, with the country code if it is abroad (+43 1 234 5678).
+    description: Phone number, with country code if international (e.g., +43 1 234 5678).
     title: Phone
     slot_uri: foaf:phone
     annotations: {attribute: "foaf:phone", width: 100}
   homepage:
-    description: The address of the own web page (https://example.org).
+    description: Personal website URL (e.g., https://example.org).
     title: Homepage
     slot_uri: foaf:homepage
     annotations: {attribute: "foaf:homepage", viewable: false, width: 150}
   birth_date:
-    description: The day the person was born.
+    description: Date of birth.
     title: Birthday
     slot_uri: schema:birthDate
     range: date
     annotations: {attribute: "schema:birthDate", width: 90}
   job_title:
-    description: What the person does at work (Researcher, Designer).
+    description: Role or job title (e.g., Researcher, Designer).
     title: Job Title
     slot_uri: schema:jobTitle
     annotations: {attribute: "schema:jobTitle", width: 110}
   description:
-    description: What there is to say about it, in a few sentences.
+    description: Short bio or description.
     title: Description
     slot_uri: dc:description
     annotations: {attribute: "dc:description", width: 200}
   location:
-    description: Where the person lives or says to be (the place as the person writes it).
+    description: Where the person lives or is based, as written.
     title: Location
     slot_uri: schema:homeLocation
     annotations: {attribute: "schema:homeLocation", viewable: false, width: 110}
   works_for:
-    description: The company or organization that the person works for.
+    description: Company or organization the person works for.
     title: Company
     slot_uri: schema:worksFor
     annotations: {attribute: "schema:worksFor", viewable: false, width: 110}
   orcid:
-    description: The ORCID iD of a researcher (0000-0002-1825-0097).
+    description: Researcher's ORCID iD (e.g., 0000-0002-1825-0097).
     title: ORCID
     slot_uri: vivo:orcidId
     annotations: {attribute: "vivo:orcidId", viewable: false, width: 140}
   same_as:
-    description: Its pages elsewhere (ORCID, Wikidata, OpenAlex...), as addresses.
+    description: Links to this person elsewhere (ORCID, Wikidata, OpenAlex, etc.).
     title: Same As
     slot_uri: schema:sameAs
     annotations: {attribute: "schema:sameAs", is_list: true, viewable: false, width: 150}
   # ---- what an online account has (FOAF: OnlineAccount, accountName, accountServiceHomepage, accountProfilePage)
   account_name:
-    description: The name on the service (alice.bsky.social, alice@mastodon.social, a GitHub login).
+    description: Handle or username on the service (e.g., alice.bsky.social, alice@mastodon.social, GitHub login).
     title: Handle
     slot_uri: foaf:accountName
     annotations: {attribute: "foaf:accountName", searchable: true, width: 160}
   account_service:
-    description: The service of the account (Bluesky, GitHub, Matrix, X) or its home page.
+    description: Service name (Bluesky, GitHub, Matrix, X) or its homepage URL.
     comments:
       - >-
         The service that the account is on, chosen from the list (Bluesky, GitHub, Matrix, X) or written as the address of its home page (the server of the
@@ -127,13 +127,13 @@ slots:
     slot_uri: foaf:accountServiceHomepage
     annotations: {attribute: "foaf:accountServiceHomepage", width: 160, allow_custom: true}
   account_profile:
-    description: The page of the account, made from the handle and the service.
+    description: Profile URL, derived from the handle and service.
     title: Profile
     slot_uri: foaf:accountProfilePage
     annotations: {attribute: "foaf:accountProfilePage", width: 200}
   # ---- what an institution has (besides what every organization has)
   ror:
-    description: The ROR id of the institution, bare (04d836q62).
+    description: Bare ROR ID of the institution (e.g., 04d836q62).
     comments:
       - >-
         The ROR id of the institution (Research Organization Registry, ror.org), bare (04d836q62). It is indexed, so that the institution that a paper names
@@ -142,12 +142,12 @@ slots:
     slot_uri: dc:identifier
     annotations: {attribute: "dc:identifier", searchable: true, width: 90}
   alternate_name:
-    description: 'Other names of the institution: acronym, translations, older names.'
+    description: "Alternative names, acronyms, translations, or former names."
     title: Other Names
     slot_uri: schema:alternateName
     annotations: {attribute: "schema:alternateName", is_list: true, viewable: false, width: 150}
   institution_type:
-    description: What kind of institution it is (ROR, OpenAlex), as a list.
+    description: Institution categories from ROR and OpenAlex.
     comments:
       - >-
         What kind of institution it is, as the Research Organization Registry and OpenAlex say (the registry can name several: a university that funds
@@ -156,91 +156,91 @@ slots:
     range: InstitutionType
     annotations: {attribute: "SEN:institutionType", is_list: true, list_separator: ",", allow_custom: false, allow_multiple: true, width: 120}
   locality:
-    description: The city, town or village that the institution is in.
+    description: City, town, or village where the institution is located.
     title: City
     slot_uri: schema:addressLocality
     annotations: {attribute: "schema:addressLocality", width: 110}
   country:
-    description: The country, as its two-letter code (ISO 3166-1).
+    description: Two-letter country code (ISO 3166-1).
     title: Country
     slot_uri: schema:addressCountry
     annotations: {attribute: "schema:addressCountry", width: 60}
   subject:
-    description: The topics the institution works on most (OpenAlex), most frequent first.
+    description: Primary research topics (from OpenAlex), ordered by frequency.
     title: Topics
     slot_uri: dc:subject
     annotations: {attribute: "dc:subject", is_list: true, viewable: false, width: 200}
   works_count:
-    description: How many works OpenAlex has of the institution, when it was enriched.
+    description: Number of works indexed in OpenAlex at last enrichment.
     title: Works
     range: integer
     annotations: {attribute: "SEN:worksCount", editable: false, width: 60, alignment: 1}
   citation_count:
-    description: How often the works of the institution are cited, when it was enriched.
+    description: Total citations in OpenAlex at last enrichment.
     title: Citations
     range: integer
     annotations: {attribute: "SEN:citationCount", editable: false, width: 60, alignment: 1}
   image:
-    description: The page of the photo of the person (the thumbnail is the photo itself).
+    description: Source page for the person's photo (the file's thumbnail holds the image).
     title: Photo
     slot_uri: schema:image
     annotations: {attribute: "schema:image", viewable: false, width: 150}
   photo_license:
-    description: The license of the photo.
+    description: License of the photo.
     title: Photo License
     slot_uri: schema:license
     annotations: {attribute: "schema:license", viewable: false, width: 100}
   photo_credit:
-    description: Who made the photo, as its license asks to say.
+    description: Attribution credit required by the photo's license.
     title: Photo Credit
     slot_uri: schema:creditText
     annotations: {attribute: "schema:creditText", viewable: false, width: 150}
   logo:
-    description: The page of the logo of the institution (the thumbnail is the logo itself).
+    description: Source page for the institution's logo (the file's thumbnail holds the image).
     comments:
       - SEN Campus takes it from Wikidata (small logo, logo, seal or coat of arms) and Wikimedia Commons, found by the ROR id or the name.
     title: Logo
     slot_uri: schema:logo
     annotations: {attribute: "schema:logo", viewable: false, width: 150}
   logo_license:
-    description: The license of the logo.
+    description: License of the logo.
     title: Logo License
     slot_uri: schema:license
     annotations: {attribute: "schema:license", viewable: false, width: 100}
   logo_credit:
-    description: Who made the logo, as its license asks to say.
+    description: Attribution credit required by the logo's license.
     title: Logo Credit
     slot_uri: schema:creditText
     annotations: {attribute: "schema:creditText", viewable: false, width: 150}
   groups:
-    description: The groups that a person is in (Family, Friends, ...), as a list.
+    description: Groups this person belongs to (e.g., Family, Friends).
     title: Groups
     slot_uri: vcard:category
     annotations: {attribute: "vcard:category", is_list: true, width: 120}
   status:
-    description: The latest status message or microfeed note of the person.
+    description: Latest status update or microfeed post.
     title: Status
     slot_uri: foaf:status
     annotations: {attribute: "foaf:status", width: 150}
   status_date:
-    description: When the latest status message was posted.
+    description: Timestamp of the latest status update.
     title: Status Date
     slot_uri: schema:dateModified
     range: datetime
     annotations: {attribute: "SEN:statusDate", width: 90}
   feed:
     # (foaf:weblog is "a weblog of some thing")
-    description: The feed of the person's posts (RSS, Atom, ActivityPub outbox).
+    description: Feed URL for the person's posts (RSS, Atom, or ActivityPub outbox).
     title: Feed
     slot_uri: foaf:weblog
     annotations: {attribute: "foaf:weblog", viewable: false, width: 150}
   # ---- the attributes of the People application of Haiku (application/x-person), as Haiku defines them
   be_name:
-    description: The name of the contact.
+    description: Contact's name.
     title: Contact name
     annotations: {attribute: "META:name", width: 120}
   be_company:
-    description: Where the contact works.
+    description: Contact's company or workplace.
     title: Company
     annotations: {attribute: "META:company", width: 120}
   be_address:
@@ -248,78 +248,78 @@ slots:
     title: Address
     annotations: {attribute: "META:address", width: 120}
   be_city:
-    description: The city of the address.
+    description: City.
     title: City
     annotations: {attribute: "META:city", width: 90}
   be_state:
-    description: The state or region of the address.
+    description: State or region.
     title: State
     annotations: {attribute: "META:state", width: 50}
   be_zip:
-    description: The postal code of the address.
+    description: Postal or ZIP code.
     title: Zip
     annotations: {attribute: "META:zip", width: 50}
   be_country:
-    description: The country of the address.
+    description: Country.
     title: Country
     annotations: {attribute: "META:country", width: 120}
   be_email:
-    description: The e-mail address.
-    title: E-mail
+    description: Email address.
+    title: Email
     annotations: {attribute: "META:email", width: 120}
   be_hphone:
-    description: The phone number at home.
+    description: Home phone number.
     title: Home phone
     annotations: {attribute: "META:hphone", width: 90}
   be_mphone:
-    description: The mobile phone number.
+    description: Mobile phone number.
     title: Mobile phone
     annotations: {attribute: "META:mphone", width: 90}
   be_wphone:
-    description: The phone number at work.
+    description: Work phone number.
     title: Work phone
     annotations: {attribute: "META:wphone", width: 90}
   be_fax:
-    description: The fax number.
+    description: Fax number.
     title: Fax
     annotations: {attribute: "META:fax", width: 90}
   be_url:
-    description: The web page of the contact.
+    description: Contact's website.
     title: URL
     annotations: {attribute: "META:url", width: 120}
   be_group:
-    description: The groups that the contact belongs to.
+    description: Groups the contact belongs to.
     title: Group
     annotations: {attribute: "META:group", width: 120, is_list: true}
   nickname:
     # (the attribute of the People application of Haiku, which the Person and the Contact share)
-    description: 'A short name people use ("Bob" for Robert); a handle is an Account.'
+    description: "Informal nickname (e.g., \"Bob\" for Robert). For online handles, use an Account."
     title: Nickname
     slot_uri: foaf:nick
     annotations: {attribute: "META:nickname", width: 120}
   rel_since:
-    description: When the relationship began.
+    description: When the relationship started.
     title: Since
     range: date
     annotations: {attribute: "SEN:REL:since", width: 90}
   rel_note:
-    description: What there is to say about the relationship.
+    description: Notes about the relationship.
     title: Note
     annotations: {attribute: "SEN:REL:note", width: 160}
   rel_until:
-    description: When the relationship ended; empty while it goes on.
+    description: When the relationship ended (leave blank if ongoing).
     title: Until
     range: date
     annotations: {attribute: "SEN:REL:until", width: 90}
   rel_works_count:
-    description: How many works of the institution are about the topic (OpenAlex).
+    description: Number of works by this institution on this topic (OpenAlex).
     title: Works
     range: integer
     annotations: {attribute: "SEN:REL:worksCount", editable: false, width: 60, alignment: 1}
 
 classes:
   Person:
-    description: a person
+    description: A person.
     title: Person
     is_a: Entity
     class_uri: foaf:Person
@@ -332,7 +332,7 @@ classes:
   # is changed besides: its label. Haiku calls it "Person", as the type of SEN is called: it is a Contact (an entry of an address book), so that the two can
   # be told apart in every list (relabel).
   PeoplePerson:
-    description: a contact of the People application of Haiku
+    description: A contact from Haiku's People app.
     title: Contact
     class_uri: foaf:Person
     slots: [be_name, be_company, be_address, be_city, be_state, be_zip, be_country, be_email, be_hphone, be_mphone, be_wphone, be_fax, be_url, be_group, nickname]
@@ -340,7 +340,7 @@ classes:
 
   Account:
     description: >-
-      an account of a person on a service on the net (a social network, a code host, a forum): the name of the account (the handle) and the service. A person holds it (Account relation).
+      An online account (social network, code host, forum) defined by its handle and service, linked to a person via the Account relation.
     title: Account
     is_a: Entity
     class_uri: foaf:OnlineAccount
@@ -349,7 +349,7 @@ classes:
     annotations: {mime: entity/x-vnd.sen-labs.entity.account, icon: x-vnd.sen-labs.entity.account}
 
   Organization:
-    description: a company, club or other named group of people (a university is an Institution)
+    description: A company, club, or named group of people (for universities and research bodies, use Institution).
     title: Organization
     is_a: Entity
     class_uri: foaf:Organization
@@ -359,8 +359,7 @@ classes:
 
   Institution:
     description: >-
-      a university, research institute, laboratory, library, museum or any other institution of research, education and culture: an organization, kept apart for the research use (the
-      affiliation of an author, the publisher of a work, the home of a collection). It is what the Research Organization Registry (ROR) and OpenAlex call an institution.
+      A university, research institute, lab, library, museum, or other research, education, or cultural body (as defined by ROR and OpenAlex).
     title: Institution
     is_a: Organization
     class_uri: schema:ResearchOrganization
@@ -370,7 +369,7 @@ classes:
 
   # ---- what two people know of each other, from least to most close
   PersonalRelation:
-    description: what people are to one another, in no particular way ("knows"), the relation that all the other kinds of personal relations are special cases of
+    description: General personal relationship ("knows") — parent type for all specific interpersonal relations.
     title: Personal Relation
     is_a: Relation
     class_uri: foaf:knows
@@ -385,7 +384,7 @@ classes:
       source_types: entity/x-vnd.sen-labs.entity.person,application/x-person
 
   Acquaintance:
-    description: people who have met and know each other a little
+    description: People who have met and know each other casually.
     title: Acquaintance
     is_a: Relation
     class_uri: rel:acquaintanceOf
@@ -400,7 +399,7 @@ classes:
       source_types: entity/x-vnd.sen-labs.entity.person,application/x-person
 
   Friend:
-    description: people who like and trust each other
+    description: People who share a mutual friendship.
     title: Friend
     is_a: Relation
     class_uri: rel:friendOf
@@ -415,7 +414,7 @@ classes:
       source_types: entity/x-vnd.sen-labs.entity.person,application/x-person
 
   CloseFriend:
-    description: people who are very close, who share what matters to them
+    description: Close, trusted friends.
     title: Close Friend
     is_a: Relation
     class_uri: rel:closeFriendOf
@@ -430,7 +429,7 @@ classes:
       source_types: entity/x-vnd.sen-labs.entity.person,application/x-person
 
   Partner:
-    description: people who live their lives together (life partners, spouses)
+    description: Life partners or spouses.
     title: Partner
     is_a: Relation
     class_uri: rel:lifePartnerOf
@@ -446,7 +445,7 @@ classes:
 
   # ---- family
   Parent:
-    description: a person is the parent of another one
+    description: Parent-child relationship.
     title: Parent
     is_a: Relation
     class_uri: rel:parentOf
@@ -461,7 +460,7 @@ classes:
       source_types: entity/x-vnd.sen-labs.entity.person,application/x-person
 
   Sibling:
-    description: people who have a parent in common
+    description: People who share a parent.
     title: Sibling
     is_a: Relation
     class_uri: rel:siblingOf
@@ -476,7 +475,7 @@ classes:
       source_types: entity/x-vnd.sen-labs.entity.person,application/x-person
 
   Relative:
-    description: people who are related by blood or marriage, in another way than parent, child or sibling
+    description: Extended family related by blood or marriage.
     title: Relative
     is_a: Relation
     class_uri: rel:relatedTo
@@ -492,7 +491,7 @@ classes:
 
   # ---- professional
   Colleague:
-    description: people who work in the same organization, or in the same field, and none is the superior of the other
+    description: Peers working in the same organization or field.
     title: Colleague
     is_a: Relation
     class_uri: rel:colleagueOf
@@ -507,7 +506,7 @@ classes:
       source_types: entity/x-vnd.sen-labs.entity.person,application/x-person
 
   Superior:
-    description: a person is the superior (manager, supervisor, lead) of another one
+    description: A manager, supervisor, or lead of another person.
     title: Superior
     is_a: Relation
     class_uri: rel:employerOf
@@ -522,7 +521,7 @@ classes:
       source_types: entity/x-vnd.sen-labs.entity.person,application/x-person
 
   Mentor:
-    description: a person guides the professional or personal growth of another one
+    description: Someone who guides another person's personal or professional growth.
     title: Mentor
     is_a: Relation
     class_uri: rel:mentorOf
@@ -537,7 +536,7 @@ classes:
       source_types: entity/x-vnd.sen-labs.entity.person,application/x-person
 
   Collaborator:
-    description: people who work together on something, without one of them being the superior of the other
+    description: Peers collaborating on a shared project or effort.
     title: Collaborator
     is_a: Relation
     class_uri: rel:collaboratesWith
@@ -552,7 +551,7 @@ classes:
       source_types: entity/x-vnd.sen-labs.entity.person,application/x-person
 
   Client:
-    description: a person is the client (customer, patient, student) of another one
+    description: A client, customer, patient, or student of another person.
     title: Client
     is_a: Relation
     slots: [rel_since, rel_note]
@@ -566,7 +565,7 @@ classes:
       source_types: entity/x-vnd.sen-labs.entity.person,application/x-person
 
   Employment:
-    description: a person works for an organization
+    description: A person works for an organization.
     title: Employment
     is_a: Relation
     class_uri: schema:worksFor
@@ -584,7 +583,7 @@ classes:
       source_types: entity/x-vnd.sen-labs.entity.person,application/x-person
 
   HoldsAccount:
-    description: a person holds an account on a service on the net (FOAF holdsAccount); the account has the name (the handle) and the service
+    description: Links a person to an online account (FOAF holdsAccount).
     title: Account
     is_a: Relation
     class_uri: foaf:holdsAccount
@@ -602,7 +601,7 @@ classes:
       source_types: entity/x-vnd.sen-labs.entity.person,application/x-person
 
   Membership:
-    description: a person is a member of an organization or group
+    description: A person belongs to an organization or group.
     title: Membership
     is_a: Relation
     class_uri: schema:memberOf
@@ -622,8 +621,7 @@ classes:
   # ---- research: where a researcher works, how the institutions are built up, what they work on (the plugin that enriches an institution fills them from ROR and OpenAlex)
   Affiliation:
     description: >-
-      a person is affiliated with an institution for a time (the institution that a researcher names on a paper, a position, a visit): since when and until when (empty while it goes on),
-      and in which role (Postdoctoral Researcher, Professor, Visiting Scholar). Employment is the job, Membership the belonging; this is what a paper says
+      A researcher's affiliation with an institution (as named on papers, positions, or visits), including role and dates.
     title: Affiliation
     is_a: Relation
     class_uri: schema:affiliation
@@ -641,7 +639,7 @@ classes:
       source_types: entity/x-vnd.sen-labs.entity.person,application/x-person
 
   PartOfInstitution:
-    description: an institution is a part of a larger one (a faculty, a department, an institute or a laboratory of a university)
+    description: A subunit of a larger institution (such as a faculty, department, or lab within a university).
     title: Part Of
     is_a: Relation
     class_uri: schema:parentOrganization
@@ -656,7 +654,7 @@ classes:
       target_types: entity/x-vnd.sen-labs.entity.institution
 
   ResearchFocus:
-    description: a topic that an institution works on; the number of works says how much (the topics of an institution in OpenAlex, the most frequent first)
+    description: A research topic associated with an institution (ordered by work count from OpenAlex).
     title: Research Focus
     is_a: Relation
     class_uri: schema:knowsAbout
@@ -671,7 +669,7 @@ classes:
       target_types: classification/x-vnd.sen-labs.entity.topic
 
   StatusRelation:
-    description: recent status messages and microfeed posts of a person
+    description: Recent status updates and microfeed posts from a person.
     title: Status
     is_a: Relation
     class_uri: foaf:status
@@ -688,8 +686,7 @@ classes:
 enums:
   AccountService:
     description: >-
-      The services whose accounts SEN knows (the page of an account is made from its handle): shown by their names, stored as the addresses of their home pages, which
-      foaf:accountServiceHomepage asks for. Any other service is written as its address (the server of the Fediverse that an account is on).
+      Built-in account services (stored as homepage URLs per foaf:accountServiceHomepage). Other services (like Mastodon servers) can be entered by URL.
     permissible_values:
       Bluesky:
         annotations: {value: "https://bsky.app"}
@@ -701,23 +698,23 @@ enums:
       X:
         annotations: {value: "https://x.com"}
   InstitutionType:
-    description: The kinds of institutions of the Research Organization Registry (ROR), which OpenAlex uses, too.
+    description: Institution categories used by ROR and OpenAlex.
     permissible_values:
       Education:
-        description: a university or a school
+        description: A university, college, or school.
       Facility:
-        description: a research facility (an observatory, a laboratory, a research center)
+        description: A research facility (observatory, laboratory, research center).
       Government:
-        description: an agency or a department of a government
+        description: A government agency or department.
       Nonprofit:
-        description: a nonprofit organization (a foundation, a society)
+        description: A nonprofit organization, foundation, or society.
       Company:
-        description: a company
+        description: A commercial company.
       Healthcare:
-        description: a hospital or another institution of healthcare
+        description: A hospital or healthcare institution.
       Funder:
-        description: an organization that funds research
+        description: An organization that funds research.
       Archive:
-        description: an archive, a library or a museum
+        description: An archive, library, or museum.
       Other:
-        description: any other kind
+        description: Any other type of institution.

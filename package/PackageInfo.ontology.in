@@ -3,8 +3,8 @@ version			@VERSION@
 architecture	any
 summary			"@SUMMARY@"
 description		"@DESCRIPTION@
-The MIME types of the ontology are installed by sen_oni when the SEN server
-starts, or by sen_oni --update."
+MIME types for this ontology are installed automatically by sen_oni when the
+SEN server starts, or manually via \"sen_oni --update\"."
 packager		"Gregor B. Rosenauer <semantic.extensions@gmail.com>"
 vendor			"SEN Labs e.U."
 copyrights		{

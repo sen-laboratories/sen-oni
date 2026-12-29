@@ -4,7 +4,7 @@
 
 resource(0, "BEOS:TYPE") #'MIMS' "application/x-vnd.Be-meta-mime";
 resource(1, "META:TYPE") "relation";
-resource(2, "META:L:DESC") #'MLDC' "a semantic relationship between files and entities in SEN.";
+resource(2, "META:L:DESC") #'MLDC' "A semantic relationship between files or entities in SEN.";
 resource(3, "META:S:DESC") #'MSDC' "SEN Relation";
 resource(4, "META:ATTR_INFO") message(233) {
 	"attr:name" = "SEN:REL:ID",
@@ -194,23 +194,23 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
-	"SEN:description" = "ID of the source of the relation.",
-	"SEN:description" = "ID of the target of the relation.",
-	"SEN:description" = "entry_ref of the source, for sources without a SEN:ID.",
-	"SEN:description" = "entry_ref of the target.",
-	"SEN:description" = "Identifies one of several relations of the same type between two files.",
-	"SEN:description" = "Label of the relation.",
-	"SEN:description" = "What kind of relation it is, in a word or two.",
-	"SEN:description" = "A note about the relation, in your own words.",
-	"SEN:description" = "The role in the relation, such as editor or professor.",
-	"SEN:description" = "How sure the maker of the relation is that it is right, from 0 to 1.",
-	"SEN:description" = "The program that made the relation (its signature).",
-	"SEN:description" = "The web address of the source that the relation was taken from.",
-	"SEN:description" = "When the program that made the relation wrote it last.",
-	"SEN:description" = "The type of the relation where it differs from the one of its folder.",
-	"SEN:description" = "The relation cannot be changed or removed by users.",
-	"SEN:description" = "The target of the relation does not exist (any more).",
-	"SEN:description" = "Who may get at the thing and what may be done with it (public, restricted, private); without it the thing is public.",
+	"SEN:description" = "ID of the relation's source object.",
+	"SEN:description" = "ID of the relation's target object.",
+	"SEN:description" = "Filesystem reference (entry_ref) of the source, for files without a SEN:ID.",
+	"SEN:description" = "Filesystem reference (entry_ref) of the target.",
+	"SEN:description" = "Distinguishes multiple relations of the same type between two files.",
+	"SEN:description" = "Display label for the relation.",
+	"SEN:description" = "Short word or phrase specifying the kind of relation.",
+	"SEN:description" = "Personal note about this relation.",
+	"SEN:description" = "Role in the relation (e.g., editor, professor).",
+	"SEN:description" = "Creator's confidence score for this relation, from 0 to 1.",
+	"SEN:description" = "Signature of the app or plugin that created this relation.",
+	"SEN:description" = "Source URL from which this relation was obtained.",
+	"SEN:description" = "When the app or plugin last updated this relation.",
+	"SEN:description" = "Specific relation type when it differs from its folder's type.",
+	"SEN:description" = "Prevents users from editing or deleting this relation.",
+	"SEN:description" = "Indicates that the relation's target file no longer exists.",
+	"SEN:description" = "Privacy level for views and exports (public, restricted, private). Defaults to public.",
 	"type" = "relation"
 };
 resource(5, "SEN:ATTR:VALUES") message(233) {
@@ -224,9 +224,9 @@ resource(5, "SEN:ATTR:VALUES") message(233) {
 		"value" = "public",
 		"value" = "restricted",
 		"value" = "private",
-		"description" = "Normal. Shown in the graph and the flythrough, offered in suggestions and links, and looked up online for more information.",
-		"description" = "Kept in your own graph, and left out of exports unless you ask for them.",
-		"description" = "Hidden from the flythrough. The graph shows it, and exports include it, only when you ask.",
+		"description" = "Default visibility. Shown in Graph and Flow, included in exports, and eligible for online lookups.",
+		"description" = "Shown in your own graph, but excluded from exports unless you opt in.",
+		"description" = "Hidden from Flow; shown in Graph and included in exports only when you explicitly opt in.",
 		"allow_custom" = false,
 		"allow_multiple" = false
 	}

@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "entity/x-vnd.sen-labs.entity.movie";
-resource(1, "META:L:DESC") #'MLDC' "a movie";
+resource(1, "META:L:DESC") #'MLDC' "A movie.";
 resource(2, "META:S:DESC") #'MSDC' "Movie";
 resource(3, "SEN:PLURAL") "Movies";
 resource(4, "META:ATTR_INFO") message(233) {
@@ -150,19 +150,19 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
-	"SEN:description" = "The title of the movie.",
-	"SEN:description" = "The title in the original language, if it is another one.",
-	"SEN:description" = "The date of the first release.",
-	"SEN:description" = "The length of the movie, as an ISO 8601 duration (PT2H28M).",
-	"SEN:description" = "The names of the directors when they are not entities of their own.",
-	"SEN:description" = "The names of the main actors, when the people are not entities of their own.",
-	"SEN:description" = "What the movie is about.",
-	"SEN:description" = "The genres of the movie.",
-	"SEN:description" = "The languages of the movie (the original one first), as language codes.",
-	"SEN:description" = "The countries where the movie was made.",
-	"SEN:description" = "The page of the poster (the thumbnail is the poster itself).",
-	"SEN:description" = "The license of the poster, or where it is from.",
-	"SEN:description" = "Where else the movie is known (Wikidata, IMDb, TMDB, Letterboxd), as a list of IRIs.",
+	"SEN:description" = "Title of the movie.",
+	"SEN:description" = "Original-language title, if different.",
+	"SEN:description" = "First release date.",
+	"SEN:description" = "Runtime as an ISO 8601 duration (e.g., PT2H28M).",
+	"SEN:description" = "Director names when not linked as separate Person entities.",
+	"SEN:description" = "Main cast names when not linked as separate Person entities.",
+	"SEN:description" = "Brief synopsis of the movie.",
+	"SEN:description" = "Movie genres.",
+	"SEN:description" = "Languages of the movie (original first), as language codes.",
+	"SEN:description" = "Countries of production.",
+	"SEN:description" = "URL of the poster page (the file's thumbnail holds the poster image).",
+	"SEN:description" = "License or source of the poster image.",
+	"SEN:description" = "External links for this movie (Wikidata, IMDb, TMDB, Letterboxd).",
 	"type" = "entity/x-vnd.sen-labs.entity.movie"
 };
 resource(5, "META:ICON") #'VICN' array {

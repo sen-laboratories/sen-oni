@@ -3,6 +3,6 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "entity/x-vnd.sen-labs.entity.object";
-resource(1, "META:L:DESC") #'MLDC' "a general object or Thing in SEN";
+resource(1, "META:L:DESC") #'MLDC' "A general object or thing in SEN.";
 resource(2, "META:S:DESC") #'MSDC' "Object";
 resource(3, "SEN:PLURAL") "Objects";

@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "entity/x-vnd.sen-labs.entity.account";
-resource(1, "META:L:DESC") #'MLDC' "an account of a person on a service on the net (a social network, a code host, a forum): the name of the account (the handle) and the service. A person holds it (Account relation).";
+resource(1, "META:L:DESC") #'MLDC' "An online account (social network, code host, forum) defined by its handle and service, linked to a person via the Account relation.";
 resource(2, "META:S:DESC") #'MSDC' "Account";
 resource(3, "SEN:PLURAL") "Accounts";
 resource(4, "META:ATTR_INFO") message(233) {
@@ -51,10 +51,10 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
-	"SEN:description" = "The name on the service (alice.bsky.social, alice@mastodon.social, a GitHub login).",
-	"SEN:description" = "The service of the account (Bluesky, GitHub, Matrix, X) or its home page.",
-	"SEN:description" = "The page of the account, made from the handle and the service.",
-	"SEN:description" = "What there is to say about it, in a few sentences.",
+	"SEN:description" = "Handle or username on the service (e.g., alice.bsky.social, alice@mastodon.social, GitHub login).",
+	"SEN:description" = "Service name (Bluesky, GitHub, Matrix, X) or its homepage URL.",
+	"SEN:description" = "Profile URL, derived from the handle and service.",
+	"SEN:description" = "Short bio or description.",
 	"type" = "entity/x-vnd.sen-labs.entity.account"
 };
 resource(5, "SEN:ATTR:VALUES") message(233) {

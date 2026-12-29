@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "text/x-bibtex";
-resource(1, "META:L:DESC") #'MLDC' "a bibliography in the BibTeX format";
+resource(1, "META:L:DESC") #'MLDC' "A bibliography in BibTeX format.";
 resource(2, "META:S:DESC") #'MSDC' "BibTeX Bibliography";
 resource(3, "META:EXTENS") message {
 	"extensions" = "bib"

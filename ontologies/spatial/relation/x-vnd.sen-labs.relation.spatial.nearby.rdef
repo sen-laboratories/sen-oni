@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "relation/x-vnd.sen-labs.relation.spatial.nearby";
-resource(1, "META:L:DESC") #'MLDC' "the named things that are near a place or around a location: what OpenStreetMap knows there (shops, cafés, sights, stops; not the roads and the borders), the notable ones and the nearest first. Each has its distance from the place (in metres) and what it is as the label. It is not stored: it is asked of the Overpass API when it is opened, and a place is made in the Library for each thing that is not there yet.";
+resource(1, "META:L:DESC") #'MLDC' "Notable points of interest near a place (shops, cafés, sights, transit stops) fetched on demand from OpenStreetMap's Overpass API, with distance in meters.";
 resource(2, "META:S:DESC") #'MSDC' "Nearby";
 resource(3, "META:PREF_APP") #'MSIG' "application/x-vnd.sen-plugin.sen-labs.spatial-navigator";
 resource(4, "META:ATTR_INFO") message(233) {
@@ -18,7 +18,7 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:width" = 108,
 	"attr:alignment" = 0,
 	"attr:display_as" = "",
-	"SEN:description" = "The distance to the place the relation is opened at, in metres.",
+	"SEN:description" = "Distance from the reference place, in meters.",
 	"type" = "relation/x-vnd.sen-labs.relation.spatial.nearby"
 };
 resource(5, "SEN:REL:CONFIG") message(233) {

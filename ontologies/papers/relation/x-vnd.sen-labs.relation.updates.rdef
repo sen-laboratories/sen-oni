@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "relation/x-vnd.sen-labs.relation.updates";
-resource(1, "META:L:DESC") #'MLDC' "a notice corrects or adds to a work (CiTO updates).";
+resource(1, "META:L:DESC") #'MLDC' "A notice correcting or updating a published work (CiTO updates).";
 resource(2, "META:S:DESC") #'MSDC' "Revision";
 resource(3, "META:PREF_APP") #'MSIG' "application/x-vnd.sen-plugin.sen-labs.reference-navigator";
 resource(4, "META:ATTR_INFO") message(233) {
@@ -29,8 +29,8 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:alignment" = 0,
 	"attr:display_as" = "",
 	"attr:display_as" = "date",
-	"SEN:description" = "What the publisher calls the notice (correction, erratum, addendum).",
-	"SEN:description" = "Day of the notice.",
+	"SEN:description" = "Publisher's label for the notice (e.g., correction, erratum, addendum).",
+	"SEN:description" = "Date of the notice.",
 	"type" = "relation/x-vnd.sen-labs.relation.updates"
 };
 resource(5, "SEN:REL:CONFIG") message(233) {

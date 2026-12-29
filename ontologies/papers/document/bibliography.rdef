@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "document/bibliography";
-resource(1, "META:L:DESC") #'MLDC' "A list of works with what is known of each, as a file of its own (a BibTeX file).";
+resource(1, "META:L:DESC") #'MLDC' "A bibliography file listing works and their metadata (such as a BibTeX file).";
 resource(2, "META:S:DESC") #'MSDC' "Bibliography";
 resource(3, "META:ICON") #'VICN' array {
 	$"6E6369661A01173E4C24020006023824B5394B22B94B223824B54918E84B283C"

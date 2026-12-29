@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "relation/x-vnd.sen-labs.relation.spatial.overlap";
-resource(1, "META:L:DESC") #'MLDC' "two places have a part in common and each has a part of its own (RCC-8 PO), like an island in two districts";
+resource(1, "META:L:DESC") #'MLDC' "Two places partially overlap while each retains area outside the other (RCC-8 PO).";
 resource(2, "META:S:DESC") #'MSDC' "Overlap";
 resource(3, "META:PREF_APP") #'MSIG' "application/x-vnd.sen-plugin.sen-labs.spatial-navigator";
 resource(4, "META:ATTR_INFO") message(233) {
@@ -29,8 +29,8 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:alignment" = 0,
 	"attr:display_as" = "",
 	"attr:display_as" = "",
-	"SEN:description" = "What kind of relation it is, in a word or two.",
-	"SEN:description" = "The RCC-8 code of the relation (NTPP, TPP, EC, PO, EQ, DC...).",
+	"SEN:description" = "Short word or phrase specifying the kind of relation.",
+	"SEN:description" = "RCC-8 spatial relation code (NTPP, TPP, EC, PO, EQ, DC, etc.).",
 	"type" = "relation/x-vnd.sen-labs.relation.spatial.overlap"
 };
 resource(5, "SEN:REL:CONFIG") message(233) {

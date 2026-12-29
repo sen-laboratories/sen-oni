@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "entity/x-vnd.sen-labs.entity.person";
-resource(1, "META:L:DESC") #'MLDC' "a person";
+resource(1, "META:L:DESC") #'MLDC' "A person.";
 resource(2, "META:S:DESC") #'MSDC' "Person";
 resource(3, "SEN:PLURAL") "People";
 resource(4, "META:ATTR_INFO") message(233) {
@@ -32,7 +32,7 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:public_name" = "First Name",
 	"attr:public_name" = "Last Name",
 	"attr:public_name" = "Nickname",
-	"attr:public_name" = "E-mail",
+	"attr:public_name" = "Email",
 	"attr:public_name" = "Phone",
 	"attr:public_name" = "Homepage",
 	"attr:public_name" = "Birthday",
@@ -238,27 +238,27 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
-	"SEN:description" = "The name written in full, with a title or suffix (Dr. Ada Lovelace).",
-	"SEN:description" = "The first name of the person (Ada).",
-	"SEN:description" = "The last name of the person (Lovelace), the family name.",
-	"SEN:description" = "A short name people use (\"Bob\" for Robert); a handle is an Account.",
-	"SEN:description" = "The e-mail address.",
-	"SEN:description" = "The telephone number, with the country code if it is abroad (+43 1 234 5678).",
-	"SEN:description" = "The address of the own web page (https://example.org).",
-	"SEN:description" = "The day the person was born.",
-	"SEN:description" = "What the person does at work (Researcher, Designer).",
-	"SEN:description" = "The company or organization that the person works for.",
-	"SEN:description" = "Where the person lives or says to be (the place as the person writes it).",
-	"SEN:description" = "The groups that a person is in (Family, Friends, ...), as a list.",
-	"SEN:description" = "What there is to say about it, in a few sentences.",
-	"SEN:description" = "The ORCID iD of a researcher (0000-0002-1825-0097).",
-	"SEN:description" = "Its pages elsewhere (ORCID, Wikidata, OpenAlex...), as addresses.",
-	"SEN:description" = "The page of the photo of the person (the thumbnail is the photo itself).",
-	"SEN:description" = "The license of the photo.",
-	"SEN:description" = "Who made the photo, as its license asks to say.",
-	"SEN:description" = "The latest status message or microfeed note of the person.",
-	"SEN:description" = "When the latest status message was posted.",
-	"SEN:description" = "The feed of the person's posts (RSS, Atom, ActivityPub outbox).",
+	"SEN:description" = "Full name, including any title or suffix (e.g., Dr. Ada Lovelace).",
+	"SEN:description" = "Given (first) name (e.g., Ada).",
+	"SEN:description" = "Family (last) name (e.g., Lovelace).",
+	"SEN:description" = "Informal nickname (e.g., \"Bob\" for Robert). For online handles, use an Account.",
+	"SEN:description" = "Email address.",
+	"SEN:description" = "Phone number, with country code if international (e.g., +43 1 234 5678).",
+	"SEN:description" = "Personal website URL (e.g., https://example.org).",
+	"SEN:description" = "Date of birth.",
+	"SEN:description" = "Role or job title (e.g., Researcher, Designer).",
+	"SEN:description" = "Company or organization the person works for.",
+	"SEN:description" = "Where the person lives or is based, as written.",
+	"SEN:description" = "Groups this person belongs to (e.g., Family, Friends).",
+	"SEN:description" = "Short bio or description.",
+	"SEN:description" = "Researcher's ORCID iD (e.g., 0000-0002-1825-0097).",
+	"SEN:description" = "Links to this person elsewhere (ORCID, Wikidata, OpenAlex, etc.).",
+	"SEN:description" = "Source page for the person's photo (the file's thumbnail holds the image).",
+	"SEN:description" = "License of the photo.",
+	"SEN:description" = "Attribution credit required by the photo's license.",
+	"SEN:description" = "Latest status update or microfeed post.",
+	"SEN:description" = "Timestamp of the latest status update.",
+	"SEN:description" = "Feed URL for the person's posts (RSS, Atom, or ActivityPub outbox).",
 	"type" = "entity/x-vnd.sen-labs.entity.person"
 };
 resource(5, "META:ICON") #'VICN' array {

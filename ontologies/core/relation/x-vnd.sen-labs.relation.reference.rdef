@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "relation/x-vnd.sen-labs.relation.reference";
-resource(1, "META:L:DESC") #'MLDC' "generic reference to another entity.";
+resource(1, "META:L:DESC") #'MLDC' "Generic reference to another entity.";
 resource(2, "META:S:DESC") #'MSDC' "Generic Reference";
 resource(3, "META:PREF_APP") #'MSIG' "application/x-vnd.sen-plugin.sen-labs.reference-navigator";
 resource(4, "SEN:REL:CONFIG") message(233) {

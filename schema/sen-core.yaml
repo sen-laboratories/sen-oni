@@ -7,7 +7,7 @@
 id: https://sen-labs.org/ns/oni/core
 name: sen_core
 title: SEN Core
-description: SEN Core schema defining necessary types for the core functionality.
+description: Core schema defining foundational types, attributes, and relations for SEN.
 version: 0.1.0
 license: MIT
 
@@ -35,86 +35,83 @@ annotations:
 enums:
   CompositionKind:
     description: >-
-      The kinds of a composition that are read their own way (the property Kind of the relation Composition). A kind that is not here (a heading, an event) is only what the part is:
-      the relation reads contains and contained in.
+      Special kinds of Composition relations with their own phrasing. Other parts (like headings or events) simply read as "contains" and "contained in".
     permissible_values:
       lists:
         meaning: dcterms:references
-        description: "the whole names the part without holding it: a bibliography lists a work; seen from the work it is listed in the bibliography (dcterms:isReferencedBy)."
+        description: "The whole lists the part without containing it (for example, a bibliography lists a work, and the work is listed in the bibliography; dcterms:isReferencedBy)."
         annotations:
           inverse_label: listed in
   AccessRight:
     description: >-
-      Who may get at a thing and what may be done with it, as terms of the access rights vocabulary of the EU (the property dcterms:accessRights). It is a privacy setting, not
-      security: Haiku is a single user system, so the level only affects what views show and what is exported. Online lookups, suggestions and links do not act on it yet.
+      Controls visibility and exportability using EU access-rights terms (dcterms:accessRights). Because Haiku is a single-user system, this is a privacy preference for views and exports rather than access security; online lookups and suggestions do not filter by it yet.
     permissible_values:
       public:
         title: Public
         meaning: euvoc_ar:PUBLIC
-        description: "Normal. Shown in the graph and the flythrough, offered in suggestions and links, and looked up online for more information."
+        description: "Default visibility. Shown in Graph and Flow, included in exports, and eligible for online lookups."
         annotations: {value: public}
       restricted:
         title: Restricted
         meaning: euvoc_ar:RESTRICTED
-        description: "Kept in your own graph, and left out of exports unless you ask for them."
+        description: "Shown in your own graph, but excluded from exports unless you opt in."
         annotations: {value: restricted}
       private:
         title: Private
         meaning: euvoc_ar:NON_PUBLIC
-        description: "Hidden from the flythrough. The graph shows it, and exports include it, only when you ask."
+        description: "Hidden from Flow; shown in Graph and included in exports only when you explicitly opt in."
         annotations: {value: private}
   DescriptionKind:
-    description: What a text is of what it describes (the property Kind of the relation Description).
+    description: What kind of descriptive text this is (the Kind property of a Description relation).
     permissible_values:
       abstract:
         meaning: dcterms:abstract
-        description: the formal scholarly abstract of a paper or publication
+        description: A formal scholarly abstract of a paper or publication.
       summary:
-        description: a general summary or overview
+        description: A general summary or overview.
       table_of_contents:
         meaning: dcterms:tableOfContents
         title: table of contents
-        description: the contents, part by part
+        description: A part-by-part table of contents.
       synopsis:
-        description: a narrative synopsis or blurb (a book, a film)
+        description: A narrative synopsis or blurb (e.g., for a book or movie).
       readme:
-        description: the technical overview or documentation of a project
+        description: Technical overview or project documentation.
   DependencyKind:
     description: >-
-      The kinds of a dependency (the property Kind of the relation). They are those of the relations between Haiku packages
-      (.PackageInfo: provides, requires, supplements, conflicts, freshens, replaces), and uses, which they do not have.
+      Kinds of Dependency relations, matching Haiku package relations (.PackageInfo: provides, requires, supplements, conflicts, freshens, replaces) plus "uses".
     permissible_values:
       provides:
-        description: "the source offers the target (a capability, a type, a resource); seen from the target it is provided by the source."
+        description: "The source provides the target (a capability, type, or resource); inversely, the target is provided by the source."
       requires:
-        description: "the source needs the target to work; the target is required by the source (SPDX and Debian say depends on)."
+        description: "The source requires the target to function (SPDX/Debian: depends on)."
       uses:
-        description: "a loose dependency: the source makes use of the target without needing it (it works without, with less); the target is used by the source."
+        description: "A soft dependency: the source uses the target when available, but still works without it."
       supplements:
-        description: "the source extends the target, it is of use where the target is (Debian says enhances); the target is supplemented by it."
+        description: "The source extends or enhances the target (Debian: enhances)."
       conflicts:
-        description: "the source cannot be there together with the target (symmetric)."
+        description: "The source cannot coexist with the target (symmetric)."
       freshens:
-        description: "the source brings the target up to date, it is meant for what is there already."
+        description: "The source updates an existing target."
       replaces:
-        description: "the source takes the place of the target (Debian and RPM: obsoletes); the target is replaced by the source."
+        description: "The source replaces the target (Debian/RPM: obsoletes)."
 
 slots:
   # ---- identity of every linked object (the only attributes that must be indexed)
   sen_id:
-    description: Unique identifier of the object, a TSID.
+    description: Unique identifier for this object (TSID).
     title: SEN ID
     annotations: {attribute: "SEN:ID", viewable: false, editable: false, searchable: true}
   sen_to:
-    description: IDs of the targets of the normal relations of the object (chunked, see SEN:TO:<n>).
+    description: Target IDs of this object's regular relations (chunked across SEN:TO:<n>).
     title: SEN Target IDs
     annotations: {attribute: "SEN:TO", viewable: false, editable: false, searchable: true, chunks: 8}
   sen_meta:
-    description: IDs of the targets of the meta relations (classification and context) of the object.
+    description: Target IDs of this object's meta relations (classifications and contexts).
     title: SEN Meta IDs
     annotations: {attribute: "SEN:META", viewable: false, editable: false, searchable: true, chunks: 8}
   semantic_type:
-    description: The semantic type of the file (document/scientific-paper), set by identify plugins.
+    description: Semantic file type (e.g., document/scientific-paper), set by identify plugins.
     comments:
       - >-
         Semantic type of a file, e.g. document/scientific-paper, set by identify plugins (Haiku itself only knows the technical MIME type). Plugins carry the
@@ -122,13 +119,13 @@ slots:
     title: Semantic Type
     annotations: {attribute: "META:TYPE", editable: false, searchable: true}
   fictional:
-    description: The entity is fictional.
+    description: Marks this entity as fictional.
     title: Fictional
     range: boolean
     annotations: {attribute: "SEN:fictional"}
 
   access_rights:
-    description: Who may get at the thing and what may be done with it (public, restricted, private); without it the thing is public.
+    description: Privacy level for views and exports (public, restricted, private). Defaults to public.
     comments:
       - >-
         On the supertypes of everything that SEN makes or links: entities, classifications, relations, documents and meta types. A thing without the attribute is public. The values are terms of
@@ -140,7 +137,7 @@ slots:
     annotations: {attribute: "dcterms:accessRights", width: 80, allow_custom: false}
 
   sticky:
-    description: New objects are put into this classification automatically (sticky).
+    description: When enabled, new objects are automatically added to this classification.
     comments:
       - >-
         New objects (and the relations that are made for them) are put into this classification automatically: the label, topic, project... is sticky. Of the
@@ -151,42 +148,42 @@ slots:
 
   # ---- common attributes of relations (the files that materialize a relation)
   rel_source:
-    description: ID of the source of the relation.
+    description: ID of the relation's source object.
     title: Source ID
     annotations: {attribute: "SEN:REL:ID", viewable: false, editable: false, width: 16}
   rel_target:
-    description: ID of the target of the relation.
+    description: ID of the relation's target object.
     title: Target ID
     annotations: {attribute: "SEN:REL:TO", viewable: false, editable: false, width: 16}
   rel_source_ref:
-    description: entry_ref of the source, for sources without a SEN:ID.
+    description: Filesystem reference (entry_ref) of the source, for files without a SEN:ID.
     title: Source Ref
     annotations: {attribute: "SEN:REL:SRC", bfs_type: RREF, viewable: false, editable: false}
   rel_target_ref:
-    description: entry_ref of the target.
+    description: Filesystem reference (entry_ref) of the target.
     title: Target Ref
     annotations: {attribute: "SEN:REL:TRG", bfs_type: RREF, viewable: false, editable: false}
   rel_id:
-    description: Identifies one of several relations of the same type between two files.
+    description: Distinguishes multiple relations of the same type between two files.
     comments:
       - >-
         Identifier of the relation, only present where several relations of one type exist between two files.
     title: Relation ID
     annotations: {attribute: "SEN:REL:relationId", viewable: false, editable: false}
   rel_missing:
-    description: The target of the relation does not exist (any more).
+    description: Indicates that the relation's target file no longer exists.
     title: Target missing
     range: boolean
     annotations: {attribute: "SEN:REL:missing", viewable: false, editable: false}
   rel_type:
-    description: The type of the relation where it differs from the one of its folder.
+    description: Specific relation type when it differs from its folder's type.
     comments:
       - >-
         The type of the relation where it is not the one of the folder (e.g. the type of what a type contains).
     title: Relation Type
     annotations: {attribute: "SEN:relationType", viewable: false, editable: false}
   rel_readonly:
-    description: The relation cannot be changed or removed by users.
+    description: Prevents users from editing or deleting this relation.
     comments:
       - >-
         The relation cannot be changed or removed by users (e.g. the relations of an ontology to its types).
@@ -194,33 +191,33 @@ slots:
     range: boolean
     annotations: {attribute: "SEN:REL:readonly", editable: false, width: 30}
   rel_label:
-    description: Label of the relation.
+    description: Display label for the relation.
     title: Label
     annotations: {attribute: "SEN:REL:Label", width: 140}
   rel_kind:
-    description: What kind of relation it is, in a word or two.
+    description: Short word or phrase specifying the kind of relation.
     title: Relation Kind
     annotations: {attribute: "SEN:REL:Kind", width: 100}
   rel_description_kind:
-    description: What the text is - an abstract, a summary, a synopsis, a table of contents or a README.
+    description: Kind of descriptive text (abstract, summary, synopsis, table of contents, or README).
     title: Kind
     range: DescriptionKind
     annotations: {attribute: "SEN:REL:Kind", width: 100}
   rel_language:
-    description: The language of the text, as a language tag (en, de).
+    description: Language of the text, as a language tag (e.g., en, de).
     title: Language
     slot_uri: dc:language
     annotations: {attribute: "dc:language", is_list: true, width: 40}
   rel_desc:
-    description: A note about the relation, in your own words.
+    description: Personal note about this relation.
     title: Description
     annotations: {attribute: "SEN:REL:Desc", width: 220}
   rel_role:
-    description: The role in the relation, such as editor or professor.
+    description: Role in the relation (e.g., editor, professor).
     title: Role
     annotations: {attribute: "SEN:REL:Role", width: 110}
   rel_confidence:
-    description: How sure the maker of the relation is that it is right, from 0 to 1.
+    description: Creator's confidence score for this relation, from 0 to 1.
     comments:
       - >-
         How sure the program that made the relation is that it is right, from 0 to 1 (an estimate that can be read as a percentage or a probability, not a
@@ -230,7 +227,7 @@ slots:
     range: float
     annotations: {attribute: "SEN:REL:Confidence", width: 70}
   rel_provenance:
-    description: 'The program that made the relation (its signature).'
+    description: "Signature of the app or plugin that created this relation."
     comments:
       - >-
         The signature of the application or plugin that made the relation (application/x-vnd.sen-plugin.sen-labs.movie-enricher); the server sets it from the
@@ -240,7 +237,7 @@ slots:
     slot_uri: pav:importedBy
     annotations: {attribute: "pav:importedBy", editable: false, width: 160}
   rel_origin:
-    description: 'The web address of the source that the relation was taken from.'
+    description: "Source URL from which this relation was obtained."
     comments:
       - >-
         Where what the relation says comes from, if that is a source outside of this computer (https://www.wikidata.org/wiki/Property:P131 for the places that
@@ -249,7 +246,7 @@ slots:
     slot_uri: pav:importedFrom
     annotations: {attribute: "pav:importedFrom", editable: false, width: 160}
   rel_refreshed:
-    description: 'When the program that made the relation wrote it last.'
+    description: "When the app or plugin last updated this relation."
     comments:
       - >-
         Set by the server whenever the relation is made or changed; it is not part of what makes two relations the same.
@@ -258,12 +255,12 @@ slots:
     range: datetime
     annotations: {attribute: "pav:lastRefreshedOn", editable: false, width: 120}
   rel_character:
-    description: The character that an actor plays (a Contribution with the role Actor).
+    description: Character played by an actor (for a Contribution with role Actor).
     title: Character
     slot_uri: schema:characterName
     annotations: {attribute: "schema:characterName", width: 110}
   rel_position:
-    description: The place among the others with the same role (the billing order of the cast), counted from 1.
+    description: Order among contributors with the same role (e.g., cast billing order, starting at 1).
     title: Position
     slot_uri: schema:position
     range: integer
@@ -271,7 +268,7 @@ slots:
 
   # ---- the attributes of a MIME type (the attribute info of the MIME database, as the contents of a type)
   attr_name:
-    description: The name of the attribute (dc:title).
+    description: Internal attribute name (e.g., dc:title).
     comments:
       - >-
         Name of the attribute, e.g. dc:title (the property is called Attribute Name so that it is not taken for the name of the file, which a file manager
@@ -279,21 +276,21 @@ slots:
     title: Attribute Name
     annotations: {attribute: "SEN:attr:name", editable: false, width: 120}
   attr_type:
-    description: Type of the value of the attribute (string, int32, bool, time, ...).
+    description: Data type of the attribute value (string, int32, bool, time, etc.).
     title: Type
     annotations: {attribute: "SEN:attr:type", editable: false, width: 60}
   attr_viewable:
-    description: The attribute is displayed by default, e.g. as a column in views.
+    description: Show this attribute by default (for example, as a column in Akita).
     title: Displayable?
     range: boolean
     annotations: {attribute: "SEN:attr:viewable", editable: false, width: 30}
   attr_editable:
-    description: The value of the attribute can be edited in views.
+    description: Allow editing this attribute's value directly in views.
     title: Editable?
     range: boolean
     annotations: {attribute: "SEN:attr:editable", editable: false, width: 30}
   attr_searchable:
-    description: The attribute is indexed on every volume, so it can be queried.
+    description: Index this attribute across volumes so it can be queried.
     comments:
       - >-
         The attribute is indexed (on every volume) so that it can be queried. A SEN extension of the attribute info.
@@ -301,69 +298,69 @@ slots:
     range: boolean
     annotations: {attribute: "SEN:attr:searchable", editable: false, width: 30}
   attr_width:
-    description: Default width of the column of the attribute.
+    description: Default column width for this attribute.
     title: Width
     range: integer
     annotations: {attribute: "SEN:attr:width", editable: false, width: 30}
 
   # ---- places in documents and texts (used by several relation types; Web Annotation selectors translate to these)
   page_start:
-    description: First page of the place (the number of the physical page; roman page numbers are mapped).
+    description: Starting page number (physical page; Roman numerals are mapped).
     title: Page
     slot_uri: schema:pageStart
     range: integer
     annotations: {attribute: "schema:pageStart", width: 30}
   page_end:
-    description: Last page of the place.
+    description: Ending page number.
     title: End Page
     slot_uri: schema:pageEnd
     range: integer
     annotations: {attribute: "schema:pageEnd", width: 30}
   section:
-    description: The section of the document, such as 3.2.
+    description: Document section identifier (e.g., 3.2).
     title: Section
     annotations: {attribute: "SEN:REL:section"}
   paragraph:
-    description: The paragraph of the document.
+    description: Paragraph within the document.
     title: Paragraph
     annotations: {attribute: "SEN:REL:paragraph"}
   anchor:
-    description: The named place in the document (an anchor or link target).
+    description: Named anchor or link target within the document.
     title: Anchor
     annotations: {attribute: "SEN:REL:anchor"}
   heading:
-    description: The heading of the place in the document.
+    description: Heading of the referenced section.
     title: Heading
     annotations: {attribute: "SEN:REL:heading"}
   text_start:
-    description: Offset of the first character of the selection (oa:TextPositionSelector).
+    description: Character offset where the selection starts (oa:TextPositionSelector).
     title: Selection Start
     slot_uri: oa:start
     range: integer
     annotations: {attribute: "oa:start", width: 30}
   text_end:
-    description: Offset after the last character of the selection.
+    description: Character offset immediately after the selection ends.
     title: Selection End
     slot_uri: oa:end
     range: integer
     annotations: {attribute: "oa:end", width: 30}
   line_start:
-    description: The first line of the place in the text.
+    description: Starting line number in the text.
     title: Line From
     range: integer
     annotations: {attribute: "SEN:REL:lineStart", width: 30}
   line_end:
-    description: The last line of the place in the text.
+    description: Ending line number in the text.
     title: Line To
     range: integer
     annotations: {attribute: "SEN:REL:lineEnd", width: 30}
   line:
-    description: Line of the place (the attribute that Haiku's editors understand).
+    description: Line number in the file (recognized by Haiku editors).
     title: Line
     range: integer
     annotations: {attribute: "be:line", width: 30}
   column:
-    description: The column in the line.
+    description: Column number on the line.
     title: Column
     range: integer
     annotations: {attribute: "be:column", width: 30}
@@ -371,43 +368,43 @@ slots:
   # ---- plugins: the feature flags are int32 attributes. They are not indexed: a query needs only one indexed attribute,
   # so plugins are found by META:TYPE (indexed, always first in the predicate) and the flag is compared on those files.
   plugin_version:
-    description: The version of the plugin (that of its application resource).
+    description: Plugin version (from its application resources).
     title: Version
     annotations: {attribute: "SEN:plugin:version", editable: false, width: 60}
   plugin_features:
-    description: What the plugin does (extract, enrich, identify, navigate, search).
+    description: Capabilities supported by this plugin (extract, enrich, identify, navigate, search).
     comments:
       - >-
         What the plugin does (extract, enrich, identify, navigate, search), as one list that people read; the flags are the attributes of the features.
     title: Features
     annotations: {attribute: "SEN:plugin:features", editable: false, width: 160}
   plugin_extract:
-    description: Whether the plugin extracts relations from files.
+    description: Whether this plugin extracts relations from files.
     title: extract
     range: integer
     annotations: {attribute: "SEN:plugin:extract", editable: false, width: 30, viewable: false}
   plugin_enrich:
-    description: Whether the plugin adds data to files.
+    description: Whether this plugin enriches files with metadata.
     title: enrich
     range: integer
     annotations: {attribute: "SEN:plugin:enrich", editable: false, width: 30, viewable: false}
   plugin_identify:
-    description: Whether the plugin tells what a file is.
+    description: Whether this plugin identifies semantic file types.
     title: identify
     range: integer
     annotations: {attribute: "SEN:plugin:identify", editable: false, width: 30, viewable: false}
   plugin_navigate:
-    description: Whether the plugin finds and opens related places.
+    description: Whether this plugin resolves and opens related targets.
     title: navigate
     range: integer
     annotations: {attribute: "SEN:plugin:navigate", editable: false, width: 30, viewable: false}
   plugin_search:
-    description: Whether the plugin searches.
+    description: Whether this plugin supports search.
     title: search
     range: integer
     annotations: {attribute: "SEN:plugin:search", editable: false, width: 30, viewable: false}
   plugin_has_settings:
-    description: Whether the plugin has settings for the settings window.
+    description: Whether this plugin provides a settings panel in SEN Settings.
     comments:
       - >-
         Whether the plugin has settings that the settings window can show. A plugin without the attribute (an older one) is asked; one that says false is not
@@ -418,30 +415,30 @@ slots:
 
   # ---- ontologies
   onto_schema_url:
-    description: Where the schema of the ontology is published.
+    description: URL where this ontology's schema is published.
     title: Schema URL
     annotations: {attribute: "SEN:onto:schema_url", editable: false, width: 380}
   onto_author:
-    description: Who wrote the ontology.
+    description: Author of the ontology.
     title: Author
     annotations: {attribute: "SEN:onto:author", editable: false, width: 250}
   onto_version:
-    description: The version of the ontology.
+    description: Version of the ontology.
     title: Version
     annotations: {attribute: "SEN:onto:version", editable: false, width: 60}
   onto_description:
-    description: What the ontology describes.
+    description: Summary of what this ontology covers.
     title: Description
     annotations: {attribute: "SEN:onto:description", editable: false, width: 450}
   onto_stable:
-    description: Whether the ontology is considered stable.
+    description: Whether this ontology is considered stable.
     title: Stable?
     range: boolean
     annotations: {attribute: "SEN:onto:stable", editable: false}
 
   # ---- a property of a type, not an attribute of its files (annotation type_property: the generator writes it to the type, not to the attribute info)
   plural:
-    description: The plural of the name of the type (People for Person).
+    description: Plural form of the type name (e.g., People for Person).
     comments:
       - >-
         The plural of the name of the type (People for Person). It names the folder of the type in the Library of a context and is the text to translate for
@@ -453,7 +450,7 @@ slots:
 classes:
   # ---- supertypes
   Entity:
-    description: A semantic entity representing anything.
+    description: Base semantic entity representing anything.
     title: Abstract Entity
     abstract: true
     slots: [sen_id, sen_to, sen_meta, semantic_type, fictional, plural, access_rights]
@@ -464,7 +461,7 @@ classes:
       icon: entity
 
   Classification:
-    description: Used for labelling and grouping entities in SEN.
+    description: Used to label, group, and organize entities in SEN.
     title: Classification
     abstract: true
     slots: [sticky, access_rights]
@@ -475,7 +472,7 @@ classes:
       icon: classification
 
   Relation:
-    description: a semantic relationship between files and entities in SEN.
+    description: A semantic relationship between files or entities in SEN.
     title: SEN Relation
     abstract: true
     slots: [rel_source, rel_target, rel_source_ref, rel_target_ref, rel_id, rel_label, rel_kind, rel_desc, rel_role, rel_confidence, rel_provenance, rel_origin, rel_refreshed, rel_type, rel_readonly, rel_missing, access_rights]
@@ -486,7 +483,7 @@ classes:
       bidir: true
 
   Meta:
-    description: Describes what other types consist of, e.g. the attributes of a MIME type.
+    description: Metadata describing other types, such as a MIME type's attributes.
     title: SEN Meta
     abstract: true
     slots: [access_rights]
@@ -496,14 +493,14 @@ classes:
 
   # ---- entities
   Object:
-    description: a general object or Thing in SEN
+    description: A general object or thing in SEN.
     title: Object
     is_a: Entity
     slot_usage: {plural: {ifabsent: "string(Objects)"}}
     annotations: {mime: entity/x-vnd.sen-labs.entity.object}
 
   DocumentOutlineItem:
-    description: a structural component in a document, e.g. bookmark or label.
+    description: A structural element inside a document (such as a heading or bookmark).
     title: Document Outline
     is_a: Entity
     slot_usage: {plural: {ifabsent: "string(Document Outlines)"}}
@@ -511,7 +508,7 @@ classes:
 
   # ---- meta
   MimeAttribute:
-    description: an attribute of a MIME type (its attribute info), contained in the type.
+    description: An attribute definition belonging to a MIME type.
     title: Attribute
     is_a: Meta
     slots: [attr_name, attr_type, attr_viewable, attr_editable, attr_searchable, attr_width]
@@ -519,34 +516,34 @@ classes:
 
   # ---- classification
   Label:
-    description: a more generic label or tag used for simple classification
+    description: A lightweight label or tag for simple organization.
     title: Label
     is_a: Classification
     annotations: {mime: classification/x-vnd.sen-labs.entity.label, icon: x-vnd.sen-labs.entity.label}
   Topic:
-    description: a subject or theme associated with an entity
+    description: A subject or theme associated with an entity.
     title: Topic
     is_a: Classification
     annotations: {mime: classification/x-vnd.sen-labs.entity.topic, icon: x-vnd.sen-labs.entity.topic}
   Concept:
-    description: an abstract idea
+    description: An abstract idea or concept.
     title: Concept
     is_a: Classification
     annotations: {mime: classification/x-vnd.sen-labs.entity.concept, icon: x-vnd.sen-labs.entity.concept}
   Collection:
-    description: a group of entities
+    description: A curated group of entities.
     title: Collection
     is_a: Classification
     annotations: {mime: classification/x-vnd.sen-labs.entity.collection, icon: x-vnd.sen-labs.entity.collection}
   Context:
-    description: top-level container for grouping things
+    description: Top-level container for grouping related work and items.
     title: Context
     is_a: Classification
     annotations: {mime: classification/x-vnd.sen-labs.entity.context, icon: x-vnd.sen-labs.entity.context}
 
   # ---- relations
   Association:
-    description: special relation used for classification.
+    description: Special relation linking items to a classification or context.
     title: Association
     is_a: Relation
     annotations:
@@ -559,8 +556,7 @@ classes:
 
   Contribution:
     description: >-
-      what a person or an organization did for a work (a movie, a book, a piece of music): the role says what (Director, Writer, Producer, Actor, Cinematographer,
-      Composer, Editor, Staff, ...), the character the part of an actor, the position the place in the credits.
+      A person's or organization's contribution to a work (movie, book, music): role (Director, Writer, Actor, etc.), character name, and billing order.
     title: Contribution
     is_a: Relation
     slots: [rel_character, rel_position]
@@ -572,7 +568,7 @@ classes:
       source_types: entity/x-vnd.sen-labs.entity.person,entity/x-vnd.sen-labs.entity.organization,entity/x-vnd.sen-labs.entity.institution,application/x-person
 
   Reference:
-    description: generic reference to another entity.
+    description: Generic reference to another entity.
     title: Generic Reference
     is_a: Relation
     annotations:
@@ -582,7 +578,7 @@ classes:
       inverse_label: referenced by
 
   Description:
-    description: a text (an abstract, a summary, a synopsis, a README) describes a thing; the kind says what the text is of it, the language that of the text.
+    description: Links a descriptive text (abstract, summary, synopsis, README) to the item it describes, with kind and language.
     comments:
       - >-
         The text is a file of its own (Markdown), so that a thing can have several: one per kind and language. The source is the text, the target what it describes (a Reference, a
@@ -601,7 +597,7 @@ classes:
       source_types: text/markdown,text/plain,text/html
 
   Contains:
-    description: relates a whole to its parts (a document and its sections, a calendar and its events). The relation has a nominal name; what a particular relation says is its label (contains, contained in).
+    description: Links a whole to its parts (such as a document and its sections, or a calendar and its events), reading as "contains" and "contained in".
     title: Composition
     is_a: Relation
     annotations:
@@ -619,7 +615,7 @@ classes:
       kind_labels: CompositionKind
 
   DocumentReference:
-    description: structural reference to a document outline element.
+    description: Structural reference to a location or outline item in a document.
     title: Document Reference
     is_a: Relation
     slots: [page_start, section, paragraph, anchor, heading]
@@ -635,9 +631,7 @@ classes:
 
   Dependency:
     description: >-
-      a dependency between two things, like those between Haiku packages. The property Kind says what it is: provides, requires,
-      uses, supplements, conflicts, freshens or replaces (see DependencyKind). The label is the one of the kind ("provides"), and the
-      opposite direction says it the other way ("provided by").
+      A dependency between two items (modeled after Haiku packages): provides, requires, uses, supplements, conflicts, freshens, or replaces.
     title: Dependency
     is_a: Relation
     annotations:
@@ -647,7 +641,7 @@ classes:
       inverse_label: dependency of
 
   TextReference:
-    description: reference to a plaintext document.
+    description: Reference to a location or selection in a plain-text file.
     title: Textual Reference
     is_a: Relation
     slots: [text_start, text_end, line_start, line_end, line, column]
@@ -658,14 +652,14 @@ classes:
 
   # ---- applications
   Plugin:
-    description: a SEN plugin for handling various semantic tasks on entities or relations.
+    description: A SEN plugin for semantic extraction, enrichment, identification, navigation, or search.
     title: SEN Plugin
     slots: [plugin_version, plugin_features, plugin_extract, plugin_enrich, plugin_identify, plugin_navigate, plugin_search, plugin_has_settings]
     annotations:
       mime: application/x-vnd.sen-labs.plugin
       icon: x-vnd.sen-labs.plugin
   Ontology:
-    description: defines a set of file types for Entities and Relations in SEN.
+    description: Defines a collection of entity, classification, and relation types for SEN.
     title: Ontology
     slots: [onto_version, onto_description, onto_author, onto_schema_url, onto_stable]    # the order of the columns of the folder of the ontologies
     annotations:

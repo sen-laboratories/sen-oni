@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "relation/x-vnd.sen-labs.relation.institution.research-focus";
-resource(1, "META:L:DESC") #'MLDC' "a topic that an institution works on; the number of works says how much (the topics of an institution in OpenAlex, the most frequent first)";
+resource(1, "META:L:DESC") #'MLDC' "A research topic associated with an institution (ordered by work count from OpenAlex).";
 resource(2, "META:S:DESC") #'MSDC' "Research Focus";
 resource(3, "META:ATTR_INFO") message(233) {
 	"attr:name" = "SEN:REL:worksCount",
@@ -17,7 +17,7 @@ resource(3, "META:ATTR_INFO") message(233) {
 	"attr:width" = 60,
 	"attr:alignment" = 1,
 	"attr:display_as" = "",
-	"SEN:description" = "How many works of the institution are about the topic (OpenAlex).",
+	"SEN:description" = "Number of works by this institution on this topic (OpenAlex).",
 	"type" = "relation/x-vnd.sen-labs.relation.institution.research-focus"
 };
 resource(4, "SEN:REL:CONFIG") message(233) {

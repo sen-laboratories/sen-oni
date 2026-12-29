@@ -9,7 +9,7 @@
 id: https://sen-labs.org/ns/oni/journal
 name: sen_journal
 title: SEN Journal
-description: This ontology defines journal entries, dated notes in Markdown for looking back, logging and planning.
+description: Defines dated Markdown journal entries for reflecting, logging, planning, and capturing ideas.
 version: 0.1.0
 license: MIT
 prefixes:
@@ -31,35 +31,35 @@ annotations:
 
 slots:
   title:
-    description: The title of the entry.
+    description: Title of the journal entry.
     title: Title
     slot_uri: dc:title
     annotations: {attribute: "dc:title", width: 150}
   date:
-    description: The day that the entry is about, which may be in the past or the future.
+    description: Date the entry is about (past, present, or future).
     title: Date
     slot_uri: dc:date
     range: date
     annotations: {attribute: "dc:date", width: 100}
   entry_kind:
-    description: Whether the entry looks back, logs the day, plans or keeps a spark.
+    description: "Purpose of the entry: reflection, log, plan, or spark."
     title: Kind
     range: EntryKind
     annotations: {attribute: "SEN:entryKind", width: 80, allow_custom: false}
   subject:
-    description: Tags, separated by commas; each becomes a label of the entry.
+    description: Comma-separated tags; each can become a Label for the entry.
     title: Tags
     slot_uri: dc:subject
     annotations: {attribute: "dc:subject", is_list: true, width: 120}
   template_used:
-    description: The template that the entry was made from.
+    description: Template used to create this entry.
     title: Template
     slot_uri: prov:used
     annotations: {attribute: "prov:used", viewable: false, editable: false}
 
 classes:
   JournalEntry:
-    description: a dated note, for looking back, logging the day or planning
+    description: A dated Markdown note for reflecting, logging, planning, or capturing ideas.
     comments:
       - >-
         A Markdown file (text/markdown) with this semantic type (META:TYPE). It is made by the Add Journal Entry item of the SEN menu from a template, and edited in Shoji or any
@@ -73,13 +73,13 @@ classes:
 
 enums:
   EntryKind:
-    description: How a journal entry looks at its day.
+    description: How a journal entry frames its day.
     permissible_values:
       log:
-        description: What happens, written down as it does.
+        description: Events and notes recorded as they happen.
       reflection:
-        description: Looking back.
+        description: Looking back and reflecting.
       plan:
-        description: What is to come.
+        description: Goals and plans for what's ahead.
       spark:
         description: A creative thought, hypothesis, or emerging connection.

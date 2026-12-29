@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "relation/x-vnd.sen-labs.relation.event.series";
-resource(1, "META:L:DESC") #'MLDC' "the instance of a repeating event just before or after this one, worked out from its recurrence rule (with the exceptions and moved instances of the file). The instances are places in the same calendar file, as the pages of a document are; each has its title, start and end";
+resource(1, "META:L:DESC") #'MLDC' "Adjacent occurrences of a repeating event, computed from its recurrence rule and exceptions.";
 resource(2, "META:S:DESC") #'MSDC' "Event Series";
 resource(3, "META:PREF_APP") #'MSIG' "application/x-vnd.sen-plugin.sen-labs.calendar-extractor";
 resource(4, "META:ATTR_INFO") message(233) {
@@ -51,10 +51,10 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
-	"SEN:description" = "The name of the event.",
-	"SEN:description" = "When the event starts.",
-	"SEN:description" = "When the event ends.",
-	"SEN:description" = "The instance of a series the relation is about (RECURRENCE-ID).",
+	"SEN:description" = "Title of the event.",
+	"SEN:description" = "Start date and time.",
+	"SEN:description" = "End date and time.",
+	"SEN:description" = "Specific occurrence in a recurring series (RECURRENCE-ID).",
 	"type" = "relation/x-vnd.sen-labs.relation.event.series"
 };
 resource(5, "SEN:REL:CONFIG") message(233) {

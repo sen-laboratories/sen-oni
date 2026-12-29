@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "entity/x-vnd.sen-labs.entity.institution";
-resource(1, "META:L:DESC") #'MLDC' "a university, research institute, laboratory, library, museum or any other institution of research, education and culture: an organization, kept apart for the research use (the affiliation of an author, the publisher of a work, the home of a collection). It is what the Research Organization Registry (ROR) and OpenAlex call an institution.";
+resource(1, "META:L:DESC") #'MLDC' "A university, research institute, lab, library, museum, or other research, education, or cultural body (as defined by ROR and OpenAlex).";
 resource(2, "META:S:DESC") #'MSDC' "Institution";
 resource(3, "SEN:PLURAL") "Institutions";
 resource(4, "META:ATTR_INFO") message(233) {
@@ -29,7 +29,7 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:public_name" = "ROR",
 	"attr:public_name" = "Institution Type",
 	"attr:public_name" = "Homepage",
-	"attr:public_name" = "E-mail",
+	"attr:public_name" = "Email",
 	"attr:public_name" = "Phone",
 	"attr:public_name" = "City",
 	"attr:public_name" = "Country",
@@ -194,23 +194,23 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
-	"SEN:description" = "The name written in full, with a title or suffix (Dr. Ada Lovelace).",
-	"SEN:description" = "Other names of the institution: acronym, translations, older names.",
-	"SEN:description" = "The ROR id of the institution, bare (04d836q62).",
-	"SEN:description" = "What kind of institution it is (ROR, OpenAlex), as a list.",
-	"SEN:description" = "The address of the own web page (https://example.org).",
-	"SEN:description" = "The e-mail address.",
-	"SEN:description" = "The telephone number, with the country code if it is abroad (+43 1 234 5678).",
-	"SEN:description" = "The city, town or village that the institution is in.",
-	"SEN:description" = "The country, as its two-letter code (ISO 3166-1).",
-	"SEN:description" = "What there is to say about it, in a few sentences.",
-	"SEN:description" = "The topics the institution works on most (OpenAlex), most frequent first.",
-	"SEN:description" = "How many works OpenAlex has of the institution, when it was enriched.",
-	"SEN:description" = "How often the works of the institution are cited, when it was enriched.",
-	"SEN:description" = "Its pages elsewhere (ORCID, Wikidata, OpenAlex...), as addresses.",
-	"SEN:description" = "The page of the logo of the institution (the thumbnail is the logo itself).",
-	"SEN:description" = "The license of the logo.",
-	"SEN:description" = "Who made the logo, as its license asks to say.",
+	"SEN:description" = "Full name, including any title or suffix (e.g., Dr. Ada Lovelace).",
+	"SEN:description" = "Alternative names, acronyms, translations, or former names.",
+	"SEN:description" = "Bare ROR ID of the institution (e.g., 04d836q62).",
+	"SEN:description" = "Institution categories from ROR and OpenAlex.",
+	"SEN:description" = "Personal website URL (e.g., https://example.org).",
+	"SEN:description" = "Email address.",
+	"SEN:description" = "Phone number, with country code if international (e.g., +43 1 234 5678).",
+	"SEN:description" = "City, town, or village where the institution is located.",
+	"SEN:description" = "Two-letter country code (ISO 3166-1).",
+	"SEN:description" = "Short bio or description.",
+	"SEN:description" = "Primary research topics (from OpenAlex), ordered by frequency.",
+	"SEN:description" = "Number of works indexed in OpenAlex at last enrichment.",
+	"SEN:description" = "Total citations in OpenAlex at last enrichment.",
+	"SEN:description" = "Links to this person elsewhere (ORCID, Wikidata, OpenAlex, etc.).",
+	"SEN:description" = "Source page for the institution's logo (the file's thumbnail holds the image).",
+	"SEN:description" = "License of the logo.",
+	"SEN:description" = "Attribution credit required by the logo's license.",
 	"type" = "entity/x-vnd.sen-labs.entity.institution"
 };
 resource(5, "SEN:ATTR:VALUES") message(233) {
@@ -233,15 +233,15 @@ resource(5, "SEN:ATTR:VALUES") message(233) {
 		"meaning" = "",
 		"meaning" = "",
 		"meaning" = "",
-		"description" = "a university or a school",
-		"description" = "a research facility (an observatory, a laboratory, a research center)",
-		"description" = "an agency or a department of a government",
-		"description" = "a nonprofit organization (a foundation, a society)",
-		"description" = "a company",
-		"description" = "a hospital or another institution of healthcare",
-		"description" = "an organization that funds research",
-		"description" = "an archive, a library or a museum",
-		"description" = "any other kind",
+		"description" = "A university, college, or school.",
+		"description" = "A research facility (observatory, laboratory, research center).",
+		"description" = "A government agency or department.",
+		"description" = "A nonprofit organization, foundation, or society.",
+		"description" = "A commercial company.",
+		"description" = "A hospital or healthcare institution.",
+		"description" = "An organization that funds research.",
+		"description" = "An archive, library, or museum.",
+		"description" = "Any other type of institution.",
 		"allow_custom" = false,
 		"allow_multiple" = true
 	}

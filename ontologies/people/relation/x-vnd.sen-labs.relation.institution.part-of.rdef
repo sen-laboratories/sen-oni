@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "relation/x-vnd.sen-labs.relation.institution.part-of";
-resource(1, "META:L:DESC") #'MLDC' "an institution is a part of a larger one (a faculty, a department, an institute or a laboratory of a university)";
+resource(1, "META:L:DESC") #'MLDC' "A subunit of a larger institution (such as a faculty, department, or lab within a university).";
 resource(2, "META:S:DESC") #'MSDC' "Part Of";
 resource(3, "META:ATTR_INFO") message(233) {
 	"attr:name" = "SEN:REL:note",
@@ -17,7 +17,7 @@ resource(3, "META:ATTR_INFO") message(233) {
 	"attr:width" = 160,
 	"attr:alignment" = 0,
 	"attr:display_as" = "",
-	"SEN:description" = "What there is to say about the relationship.",
+	"SEN:description" = "Notes about the relationship.",
 	"type" = "relation/x-vnd.sen-labs.relation.institution.part-of"
 };
 resource(4, "SEN:REL:CONFIG") message(233) {

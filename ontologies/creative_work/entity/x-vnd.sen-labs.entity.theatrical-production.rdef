@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "entity/x-vnd.sen-labs.entity.theatrical-production";
-resource(1, "META:L:DESC") #'MLDC' "a staging of a play, with its director, company and season. It is based on the play (the relation Adaptation, of the kind stage adaptation), and a performance of it is an event.";
+resource(1, "META:L:DESC") #'MLDC' "A specific staging of a play with its director, company, and season. Linked to the play via an Adaptation relation.";
 resource(2, "META:S:DESC") #'MSDC' "Theatrical Production";
 resource(3, "SEN:PLURAL") "Theatrical productions";
 resource(4, "META:ATTR_INFO") message(233) {
@@ -95,14 +95,14 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "date",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
-	"SEN:description" = "The names of the directors when they are not entities of their own.",
-	"SEN:description" = "The company that staged the production.",
-	"SEN:description" = "The title of the work.",
-	"SEN:description" = "What the work is about.",
-	"SEN:description" = "The genres of the work.",
-	"SEN:description" = "The date of the first publication or performance.",
-	"SEN:description" = "The languages of the work (the original one first), as language codes.",
-	"SEN:description" = "Where else the work is known (Wikidata, IMDb, TMDB, OpenLibrary), as a list of IRIs. The Wikidata item is what the plugin Hashi starts from.",
+	"SEN:description" = "Director names when not linked as separate Person entities.",
+	"SEN:description" = "Theater company that staged the production.",
+	"SEN:description" = "Title of the work.",
+	"SEN:description" = "Brief description of the work.",
+	"SEN:description" = "Genres of the work.",
+	"SEN:description" = "Date of first publication or performance.",
+	"SEN:description" = "Languages of the work (original first), as language codes.",
+	"SEN:description" = "External links for this work (Wikidata, IMDb, TMDB, OpenLibrary). Hashi uses the Wikidata link as its starting point.",
 	"type" = "entity/x-vnd.sen-labs.entity.theatrical-production"
 };
 resource(5, "META:ICON") #'VICN' array {

@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "relation/x-vnd.sen-labs.relation.calendar.events";
-resource(1, "META:L:DESC") #'MLDC' "an event that the calendar holds. The events are places in the same file, as the pages of a document are (a self relation, which the calendar extractor reads from the file when it is asked); each has its title, start, end and identifier. The items are only places in the file: when one is kept or its relations are asked for, the plugin makes the event of it (a file of its own, found again by its identifier). Seen from the event it is part of the calendar";
+resource(1, "META:L:DESC") #'MLDC' "Events contained in a calendar file (resolved on demand as a self-relation). Opening or linking an event materializes it as its own Event file.";
 resource(2, "META:S:DESC") #'MSDC' "Events";
 resource(3, "META:PREF_APP") #'MSIG' "application/x-vnd.sen-plugin.sen-labs.calendar-extractor";
 resource(4, "META:ATTR_INFO") message(233) {
@@ -51,10 +51,10 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
-	"SEN:description" = "The name of the event.",
-	"SEN:description" = "When the event starts.",
-	"SEN:description" = "When the event ends.",
-	"SEN:description" = "The UID of the event in its calendar file, the same in every copy.",
+	"SEN:description" = "Title of the event.",
+	"SEN:description" = "Start date and time.",
+	"SEN:description" = "End date and time.",
+	"SEN:description" = "Unique event identifier (UID) from the calendar file.",
 	"type" = "relation/x-vnd.sen-labs.relation.calendar.events"
 };
 resource(5, "SEN:REL:CONFIG") message(233) {

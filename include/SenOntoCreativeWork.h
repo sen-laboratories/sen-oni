@@ -16,33 +16,33 @@ namespace onto {
 namespace creative_work {
 
 namespace attr {
-/** The title of the work. */
+/** Title of the work. */
 inline constexpr char kTitle[] = "dc:title";
-/** What the work is about. */
+/** Brief description of the work. */
 inline constexpr char kDescription[] = "dc:description";
-/** The genres of the work. */
+/** Genres of the work. */
 inline constexpr char kGenre[] = "schema:genre";
-/** The date of the first publication or performance. */
+/** Date of first publication or performance. */
 inline constexpr char kDatePublished[] = "schema:datePublished";
-/** The languages of the work (the original one first), as language codes. */
+/** Languages of the work (original first), as language codes. */
 inline constexpr char kInLanguage[] = "schema:inLanguage";
-/** Where else the work is known (Wikidata, IMDb, TMDB, OpenLibrary), as a list of IRIs. The Wikidata item is what the plugin Hashi starts from. */
+/** External links for this work (Wikidata, IMDb, TMDB, OpenLibrary). Hashi uses the Wikidata link as its starting point. */
 inline constexpr char kSameAs[] = "schema:sameAs";
-/** The names of the authors of the play, when the people are not entities of their own. */
+/** Author names when not linked as separate Person entities. */
 inline constexpr char kAuthor[] = "schema:author";
-/** The names of the directors when they are not entities of their own. */
+/** Director names when not linked as separate Person entities. */
 inline constexpr char kDirector[] = "schema:director";
-/** The company that staged the production. */
+/** Theater company that staged the production. */
 inline constexpr char kTheaterCompany[] = "schema:producer";
-/** The names of the composers when they are not entities of their own. */
+/** Composer names when not linked as separate Person entities. */
 inline constexpr char kComposer[] = "schema:composer";
-/** When the performance starts. */
+/** Start time of the performance. */
 inline constexpr char kStartDate[] = "schema:startDate";
-/** When the performance ends. */
+/** End time of the performance. */
 inline constexpr char kEndDate[] = "schema:endDate";
-/** Where the performance takes place (the venue), as text. A place of the spatial ontology is linked as a relation. */
+/** Performance venue as text. Link a spatial Place entity via a relation for full location data. */
 inline constexpr char kLocation[] = "schema:location";
-/** How the work was adapted - a film or stage adaptation, a novelization, a radio play, a libretto, a game, a remake, a translation. */
+/** Kind of adaptation (film or stage adaptation, novelization, radio play, libretto, game, remake, translation). */
 inline constexpr char kRelAdaptationKind[] = "SEN:REL:Kind";
 }	// namespace attr
 
@@ -69,7 +69,7 @@ struct Value {
 	const char* text;
 	const char* wikidata;
 };
-/** How a work was adapted (the property Kind of the relation Adaptation; optional, and a kind that is not here can be typed). The kind says what the adapting work is of the original, so a novel that a film is made into is a novelization. Where Wikidata has an item for the kind it is the meaning of the value. */
+/** How a work was adapted (optional; custom values allowed). Describes what the new work is relative to the original (e.g., a novel based on a film is a novelization). */
 inline constexpr Value kAdaptationKind[] = {
 	{"film adaptation", "Q1257444"},
 	{"television adaptation", ""},
@@ -86,19 +86,19 @@ inline constexpr unsigned kAdaptationKindCount = sizeof(kAdaptationKind) / sizeo
 }	// namespace values
 
 namespace mime {
-/** Play: a play, the written dramatic work (a staging of it is a Theatrical Production) */
+/** Play: A written dramatic work (for a specific staging, use Theatrical Production). */
 inline constexpr char kPlay[] = "entity/x-vnd.sen-labs.entity.play";
-/** Theatrical Production: a staging of a play, with its director, company and season. It is based on the play (the relation Adaptation, of the kind stage adaptation), and a performance of it is an event. */
+/** Theatrical Production: A specific staging of a play with its director, company, and season. Linked to the play via an Adaptation relation. */
 inline constexpr char kTheatricalProduction[] = "entity/x-vnd.sen-labs.entity.theatrical-production";
-/** Theater Event: one performance of a play or a stage production, on a day, at a venue. It has the time attributes of an event (start, end, location) but is no Event of the temporal ontology, which this one does not need; the play or production that it performs is linked with a relation */
+/** Theater Event: A single performance of a play or stage production on a specific date and venue, linked to the underlying work. */
 inline constexpr char kTheaterEvent[] = "entity/x-vnd.sen-labs.entity.theater-event";
-/** Music Composition: a piece of music as a work (a recording or a score of it is a file) */
+/** Music Composition: A musical work as a composition (recordings or scores are separate files). */
 inline constexpr char kMusicComposition[] = "entity/x-vnd.sen-labs.entity.music-composition";
-/** Radio Play: a radio drama or an audio play */
+/** Radio Play: A radio drama or audio play. */
 inline constexpr char kRadioPlay[] = "entity/x-vnd.sen-labs.entity.radio-play";
-/** Video Game: a video game */
+/** Video Game: A video game. */
 inline constexpr char kVideoGame[] = "entity/x-vnd.sen-labs.entity.video-game";
-/** Adaptation: a work is based on another one (schema:isBasedOn): a movie on a novel or a play, a novel on a play, a series on a comic, a stage production on a play. The source is the work that adapts, the target the one it is based on. */
+/** Adaptation: Indicates one work is based on another (schema:isBasedOn), such as a movie based on a novel. Source is the adaptation; target is the original. */
 inline constexpr char kAdaptation[] = "relation/x-vnd.sen-labs.relation.adaptation";
 }	// namespace mime
 

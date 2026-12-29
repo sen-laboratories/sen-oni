@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "relation/x-vnd.sen-labs.relation.citation";
-resource(1, "META:L:DESC") #'MLDC' "a work cites another one (CiTO cites); the citation can say where in the cited work (page, section) and why.";
+resource(1, "META:L:DESC") #'MLDC' "One work cites another (CiTO cites), optionally noting page, section, and citation intent.";
 resource(2, "META:S:DESC") #'MSDC' "Citation";
 resource(3, "META:PREF_APP") #'MSIG' "application/x-vnd.sen-plugin.sen-labs.paperboy";
 resource(4, "META:ATTR_INFO") message(233) {
@@ -84,13 +84,13 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:display_as" = "",
 	"attr:display_as" = "",
 	"attr:display_as" = "",
-	"SEN:description" = "The year of the work that a citation points to.",
-	"SEN:description" = "Why the work is cited (CiTO), e.g. uses method in, obtains background from.",
-	"SEN:description" = "Semantic Scholar counts the citation as influential for the citing work.",
-	"SEN:description" = "How the text marks the citation ([12], Vaswani2017).",
-	"SEN:description" = "First page of the place (the number of the physical page; roman page numbers are mapped).",
-	"SEN:description" = "Last page of the place.",
-	"SEN:description" = "The section of the document, such as 3.2.",
+	"SEN:description" = "Publication year of the cited work.",
+	"SEN:description" = "Reason the work is cited (CiTO), e.g., uses method in or obtains background from.",
+	"SEN:description" = "Marked by Semantic Scholar as an influential citation.",
+	"SEN:description" = "In-text citation marker (e.g., [12] or Vaswani2017).",
+	"SEN:description" = "Starting page number (physical page; Roman numerals are mapped).",
+	"SEN:description" = "Ending page number.",
+	"SEN:description" = "Document section identifier (e.g., 3.2).",
 	"type" = "relation/x-vnd.sen-labs.relation.citation"
 };
 resource(5, "SEN:ATTR:VALUES") message(233) {
@@ -143,22 +143,22 @@ resource(5, "SEN:ATTR:VALUES") message(233) {
 		"value" = "cito:critiques",
 		"value" = "cito:discusses",
 		"value" = "cito:reviews",
-		"description" = "the work is cited, nothing more is said",
-		"description" = "the cited work gives evidence for what the citing work says",
-		"description" = "the cited work is named for information",
-		"description" = "the cited work is the source of data",
-		"description" = "the cited work gives background (the intent background of Semantic Scholar)",
-		"description" = "the citing work uses a method of the cited work (the intent methodology of Semantic Scholar)",
-		"description" = "the citing work uses data of the cited work",
-		"description" = "the citing work builds on results of the cited work (the intent result of Semantic Scholar)",
-		"description" = "the citing work supports the cited one",
-		"description" = "the citing work extends the cited one",
-		"description" = "the citing work updates the cited one",
-		"description" = "the citing work agrees with the cited one",
-		"description" = "the citing work disagrees with the cited one",
-		"description" = "the citing work criticises the cited one",
-		"description" = "the citing work discusses the cited one",
-		"description" = "the citing work reviews the cited one",
+		"description" = "Cited without a more specific intent.",
+		"description" = "Cited as evidence supporting a claim.",
+		"description" = "Cited for general information.",
+		"description" = "Cited as a data source.",
+		"description" = "Cited for background context (Semantic Scholar: background).",
+		"description" = "Uses a method from the cited work (Semantic Scholar: methodology).",
+		"description" = "Uses data from the cited work.",
+		"description" = "Builds on results or conclusions of the cited work (Semantic Scholar: result).",
+		"description" = "Supports the cited work.",
+		"description" = "Extends the cited work.",
+		"description" = "Updates the cited work.",
+		"description" = "Agrees with the cited work.",
+		"description" = "Disagrees with the cited work.",
+		"description" = "Criticizes the cited work.",
+		"description" = "Discusses the cited work.",
+		"description" = "Reviews the cited work.",
 		"allow_custom" = true,
 		"allow_multiple" = false
 	}

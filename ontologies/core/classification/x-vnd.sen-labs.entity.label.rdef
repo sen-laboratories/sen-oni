@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "classification/x-vnd.sen-labs.entity.label";
-resource(1, "META:L:DESC") #'MLDC' "a more generic label or tag used for simple classification";
+resource(1, "META:L:DESC") #'MLDC' "A lightweight label or tag for simple organization.";
 resource(2, "META:S:DESC") #'MSDC' "Label";
 resource(3, "META:ICON") #'VICN' array {
 	$"6E6369660A010B242C29020006023C68D30000000000003C68D348BBCB485CDD"

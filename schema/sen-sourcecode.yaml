@@ -3,7 +3,7 @@
 id: https://sen-labs.org/ns/oni/sourcecode
 name: sen_sourcecode
 title: SEN Source Code
-description: This ontology defines entities and relations for software development.
+description: Defines entities and relations for source code and software development.
 version: 0.1.0
 license: MIT
 prefixes:
@@ -26,18 +26,18 @@ annotations:
 
 slots:
   include_path:
-    description: The path of the include as written in the source.
+    description: Include path as written in the source file.
     title: Include Path
     annotations: {attribute: "SEN:REL:includePath"}
   include_global:
-    description: A global (system) include (angle brackets), not a local one.
+    description: Whether this is a global/system include (angle brackets) rather than a local one.
     title: Global?
     range: boolean
     annotations: {attribute: "SEN:REL:includeGlobal", width: 30}
 
 classes:
   SourceInclude:
-    description: include dependency to another sourcecode
+    description: An include or import dependency on another source file.
     title: Source Include
     is_a: Relation
     slots: [include_path, include_global, line]
@@ -48,7 +48,7 @@ classes:
       contained: true     # MAY be represented as a contained relation
 
   SourceCodeFile:
-    description: Source code in any programming language.
+    description: Source code file in any programming language.
     comments:
       - >-
         Source code, the type that Haiku gives to the files of all programming languages. The list of extensions is the one of the system (as dumped from the

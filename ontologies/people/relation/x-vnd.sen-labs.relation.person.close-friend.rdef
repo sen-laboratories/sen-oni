@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "relation/x-vnd.sen-labs.relation.person.close-friend";
-resource(1, "META:L:DESC") #'MLDC' "people who are very close, who share what matters to them";
+resource(1, "META:L:DESC") #'MLDC' "Close, trusted friends.";
 resource(2, "META:S:DESC") #'MSDC' "Close Friend";
 resource(3, "META:PREF_APP") #'MSIG' "application/x-vnd.sen-plugin.sen-labs.personal-relation-navigator";
 resource(4, "META:ATTR_INFO") message(233) {
@@ -29,8 +29,8 @@ resource(4, "META:ATTR_INFO") message(233) {
 	"attr:alignment" = 0,
 	"attr:display_as" = "date",
 	"attr:display_as" = "",
-	"SEN:description" = "When the relationship began.",
-	"SEN:description" = "What there is to say about the relationship.",
+	"SEN:description" = "When the relationship started.",
+	"SEN:description" = "Notes about the relationship.",
 	"type" = "relation/x-vnd.sen-labs.relation.person.close-friend"
 };
 resource(5, "SEN:REL:CONFIG") message(233) {

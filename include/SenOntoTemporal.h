@@ -16,51 +16,51 @@ namespace onto {
 namespace temporal {
 
 namespace attr {
-/** The name of the event. */
+/** Title of the event. */
 inline constexpr char kTitle[] = "dc:title";
-/** What there is to say about the event. */
+/** Notes or description for the event. */
 inline constexpr char kDescription[] = "dc:description";
-/** What kind of event it is (birthday, meeting, phone call). */
+/** Kind of event (e.g., birthday, meeting, phone call). */
 inline constexpr char kEventType[] = "SEN:eventType";
-/** When the event starts. */
+/** Start date and time. */
 inline constexpr char kStartDate[] = "schema:startDate";
-/** When the event ends. */
+/** End date and time. */
 inline constexpr char kEndDate[] = "schema:endDate";
-/** An inexact start in EDTF (1994?, 1994-05~, 202X). */
+/** Approximate start date in EDTF format (e.g., 1994?, 1994-05~, 202X). */
 inline constexpr char kStartDateEdtf[] = "SEN:startDateEdtf";
-/** The end as it was said, when it is not exact (see Start (EDTF)). An exact end has none. */
+/** Approximate end date in EDTF format (left empty for exact end times). */
 inline constexpr char kEndDateEdtf[] = "SEN:endDateEdtf";
-/** The length of the event as an ISO 8601 duration (PT2H, P3D). */
+/** Event duration in ISO 8601 format (e.g., PT2H, P3D). */
 inline constexpr char kDuration[] = "schema:duration";
-/** The UID of the event in its calendar file, the same in every copy. */
+/** Unique event identifier (UID) from the calendar file. */
 inline constexpr char kUid[] = "dc:identifier";
-/** Where the event takes place, as the calendar file says it. */
+/** Event location as written in the calendar file. */
 inline constexpr char kLocation[] = "schema:location";
-/** Who organizes the event, as Name <address>. */
+/** Event organizer, formatted as Name <email>. */
 inline constexpr char kOrganizer[] = "schema:organizer";
-/** Whether the event is going ahead, as the calendar file says it (STATUS). */
+/** Event status from the calendar file (confirmed, tentative, cancelled). */
 inline constexpr char kEventStatus[] = "schema:eventStatus";
-/** Whether the event takes place at a place, online, or both. */
+/** Whether the event is in person, online, or both. */
 inline constexpr char kAttendanceMode[] = "schema:eventAttendanceMode";
-/** The web page of the event (URL of the calendar file). */
+/** Event web page URL. */
 inline constexpr char kUrl[] = "schema:url";
-/** The link to join the online meeting. */
+/** Link to join the online meeting. */
 inline constexpr char kMeetingUrl[] = "SEN:meetingUrl";
-/** The service of the online meeting (Zoom, Google Meet, Teams...). */
+/** Online meeting service (Zoom, Google Meet, Teams, etc.). */
 inline constexpr char kMeetingType[] = "SEN:meetingType";
-/** The recurrence rule (FREQ=WEEKLY;BYDAY=MO), kept in step with Repeats. */
+/** iCalendar recurrence rule (e.g., FREQ=WEEKLY;BYDAY=MO), kept in sync with Repeats. */
 inline constexpr char kRecurrence[] = "SEN:recurrence";
-/** How the event repeats, in words (every week on Monday, every 2 weeks). */
+/** Human-readable recurrence summary (e.g., every week on Monday). */
 inline constexpr char kRepeats[] = "schema:repeatFrequency";
-/** The people of the event as the calendar file lists them. */
+/** Attendees listed in the calendar file. */
 inline constexpr char kAttendees[] = "schema:attendee";
-/** The answer to the invitation (accepted, declined, tentative...). */
+/** Response to the invitation (accepted, declined, tentative, etc.). */
 inline constexpr char kResponse[] = "SEN:REL:Response";
-/** The instance of a series the relation is about (RECURRENCE-ID). */
+/** Specific occurrence in a recurring series (RECURRENCE-ID). */
 inline constexpr char kRecurrenceId[] = "SEN:REL:RecurrenceId";
-/** How many events a calendar holds. */
+/** Number of events in the calendar. */
 inline constexpr char kEventCount[] = "SEN:eventCount";
-/** The Allen interval relation (before, meets, overlaps, during...). */
+/** Allen interval relation (before, meets, overlaps, during, etc.). */
 inline constexpr char kAllen[] = "SEN:REL:Allen";
 }	// namespace attr
 
@@ -90,7 +90,7 @@ struct Value {
 	const char* text;
 	const char* wikidata;
 };
-/** The common kinds of events, mapped to Wikidata. They are offered to choose from; the type of an event is text, and any other value is allowed. */
+/** Common event types mapped to Wikidata. Offered as suggestions; any custom text is allowed. */
 inline constexpr Value kEventType[] = {
 	{"Anniversary", "Q238907"},
 	{"Ceremony", "Q2659904"},
@@ -119,7 +119,7 @@ inline constexpr Value kEventType[] = {
 	{"Observance", "Q16675435"},
 };
 inline constexpr unsigned kEventTypeCount = sizeof(kEventType) / sizeof(kEventType[0]);
-/** The common ways in which an event repeats, in the words that the calendar extractor makes of a recurrence rule. They are offered to choose from; how an event repeats is text, and any other description is allowed (every 2 weeks on Monday and Thursday, every year until 2030-12-31). */
+/** Common recurrence descriptions offered as suggestions; any custom phrasing is allowed (e.g., every 2 weeks on Monday and Thursday). */
 inline constexpr Value kRepeatStyle[] = {
 	{"every day", ""},
 	{"every weekday", ""},
@@ -128,21 +128,21 @@ inline constexpr Value kRepeatStyle[] = {
 	{"every year", ""},
 };
 inline constexpr unsigned kRepeatStyleCount = sizeof(kRepeatStyle) / sizeof(kRepeatStyle[0]);
-/** Whether an event is going ahead. */
+/** Whether an event is confirmed, tentative, or cancelled. */
 inline constexpr Value kEventStatus[] = {
 	{"Confirmed", ""},
 	{"Tentative", ""},
 	{"Cancelled", ""},
 };
 inline constexpr unsigned kEventStatusCount = sizeof(kEventStatus) / sizeof(kEventStatus[0]);
-/** How people take part in an event. */
+/** How attendees join the event (in person, online, or both). */
 inline constexpr Value kAttendanceMode[] = {
 	{"Offline", ""},
 	{"Online", ""},
 	{"Mixed", ""},
 };
 inline constexpr unsigned kAttendanceModeCount = sizeof(kAttendanceMode) / sizeof(kAttendanceMode[0]);
-/** The services of online meetings that are known by their links. Any other service can be written in. */
+/** Online meeting services recognized automatically from links. Any other service can be entered manually. */
 inline constexpr Value kMeetingType[] = {
 	{"Zoom", ""},
 	{"Google Meet", ""},
@@ -155,7 +155,7 @@ inline constexpr Value kMeetingType[] = {
 	{"Other", ""},
 };
 inline constexpr unsigned kMeetingTypeCount = sizeof(kMeetingType) / sizeof(kMeetingType[0]);
-/** The answer of a person to an invitation. */
+/** Attendee's response to an invitation. */
 inline constexpr Value kResponseStatus[] = {
 	{"Accepted", ""},
 	{"Declined", ""},
@@ -167,29 +167,29 @@ inline constexpr unsigned kResponseStatusCount = sizeof(kResponseStatus) / sizeo
 }	// namespace values
 
 namespace mime {
-/** Event: an event: anything that occurs in time (a meeting, a trip, a task, a shooting). Its time is a start and an end, or a start and a duration; each can be exact or fuzzy. Any file can have these properties, the event is the entity that is about nothing else */
+/** Event: Something that happens in time (meeting, trip, task), defined by start/end or start/duration — exact or approximate. */
 inline constexpr char kEvent[] = "entity/x-vnd.sen-labs.entity.event";
-/** Calendar: a calendar: the umbrella for the events that a calendar file holds (an export, a subscription, a shared calendar). Its time is the time that its events cover. A file with a single event is that event */
+/** Calendar: A calendar grouping multiple events (such as an export or shared calendar). Single-event files are treated directly as Events. */
 inline constexpr char kCalendar[] = "entity/x-vnd.sen-labs.entity.calendar";
-/** iCalendar: the type of calendar files (iCalendar, vCalendar) */
+/** iCalendar: Calendar file format (iCalendar, vCalendar). */
 inline constexpr char kCalendarFile[] = "text/calendar";
-/** Between: the thing ends before the other one begins, with a gap between them (Allen's before); seen from the other one it comes after. The relation is called Between, the directions before and after: one gap lies between the two */
+/** Between: Ends before the other begins, with a gap in between (Allen's before/after). */
 inline constexpr char kTemporalBetween[] = "relation/x-vnd.sen-labs.relation.temporal.between";
-/** Meets: the thing ends at the very moment that the other one begins (Allen's meets), like two days in a row; seen from the other one it is met by it */
+/** Meets: Ends right as the other begins, with no gap (Allen's meets/met by). */
 inline constexpr char kTemporalMeets[] = "relation/x-vnd.sen-labs.relation.temporal.meets";
-/** Overlaps: the thing begins before the other one and ends inside it (Allen's overlaps), the usual collision of two appointments; seen from the other one it is overlapped by it */
+/** Overlaps: Starts before and ends during the other — a classic schedule overlap (Allen's overlaps). */
 inline constexpr char kTemporalOverlaps[] = "relation/x-vnd.sen-labs.relation.temporal.overlaps";
-/** During: the thing lies inside the other one, beginning after it and ending before it (Allen's during); seen from the other one it contains the thing */
+/** During: Starts after and ends before the other (Allen's during/contains). */
 inline constexpr char kTemporalDuring[] = "relation/x-vnd.sen-labs.relation.temporal.during";
-/** Equals: the thing has the same beginning and the same end as the other one (Allen's equals) */
+/** Equals: Shares the exact same start and end time (Allen's equals). */
 inline constexpr char kTemporalEquals[] = "relation/x-vnd.sen-labs.relation.temporal.equals";
-/** Events: an event that the calendar holds. The events are places in the same file, as the pages of a document are (a self relation, which the calendar extractor reads from the file when it is asked); each has its title, start, end and identifier. The items are only places in the file: when one is kept or its relations are asked for, the plugin makes the event of it (a file of its own, found again by its identifier). Seen from the event it is part of the calendar */
+/** Events: Events contained in a calendar file (resolved on demand as a self-relation). Opening or linking an event materializes it as its own Event file. */
 inline constexpr char kCalendarEvents[] = "relation/x-vnd.sen-labs.relation.calendar.events";
-/** Attendee: a person who is invited to the event or organizes it, as the calendar file says; the role is the Role of the relation (organizer, required, optional, chair, resource) and the answer to the invitation its Response (accepted, declined, tentative, needs action, delegated). Seen from the person, the person attends the event */
+/** Attendee: Person invited to or organizing an event, with role (organizer, required, optional, chair, resource) and response status. */
 inline constexpr char kEventAttendee[] = "relation/x-vnd.sen-labs.relation.event.attendee";
-/** Takes place at: the place where the event takes place, as the calendar file says (its location text, with the coordinates if it has them); seen from the place, it hosts the event */
+/** Takes place at: Place where an event takes place (inversely, hosts the event). */
 inline constexpr char kEventLocation[] = "relation/x-vnd.sen-labs.relation.event.location";
-/** Event Series: the instance of a repeating event just before or after this one, worked out from its recurrence rule (with the exceptions and moved instances of the file). The instances are places in the same calendar file, as the pages of a document are; each has its title, start and end */
+/** Event Series: Adjacent occurrences of a repeating event, computed from its recurrence rule and exceptions. */
 inline constexpr char kEventSeries[] = "relation/x-vnd.sen-labs.relation.event.series";
 }	// namespace mime
 

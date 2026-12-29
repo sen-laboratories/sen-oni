@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2024-2026 SEN Labs e.U.
 
 resource(0, "META:TYPE") "classification/x-vnd.sen-labs.entity.concept";
-resource(1, "META:L:DESC") #'MLDC' "an abstract idea";
+resource(1, "META:L:DESC") #'MLDC' "An abstract idea or concept.";
 resource(2, "META:S:DESC") #'MSDC' "Concept";
 resource(3, "META:ICON") #'VICN' array {
 	$"6E6369660503010000020006023B9FE037664CBA16573E39B04A01E3449F7E00"
