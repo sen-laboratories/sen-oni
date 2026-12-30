@@ -114,9 +114,11 @@ classes:
     annotations:
       mime: relation/x-vnd.sen-labs.relation.authorship
       app: application/x-vnd.sen-plugin.sen-labs.authorship-navigator
-      icon: x-vnd.sen-labs.entity.person
+      icon: x-vnd.sen-labs.relation.authorship
       label: author of
       inverse_label: authored by
+      # (an author is related to a work and to its files: the works are listed, a file only when its work is not there)
+      folded_by: relation/x-vnd.sen-labs.relation.example-of-work
       source_types: entity/x-vnd.sen-labs.entity.person,application/x-person
       target_types: entity/x-vnd.sen-labs.entity.book,entity/x-vnd.sen-labs.entity.reference,document/,application/pdf,application/epub+zip
 
