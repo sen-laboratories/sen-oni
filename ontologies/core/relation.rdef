@@ -225,8 +225,8 @@ resource(5, "SEN:ATTR:VALUES") message(233) {
 		"value" = "restricted",
 		"value" = "private",
 		"description" = "Default visibility. Shown in Graph and Flow, included in exports, and eligible for online lookups.",
-		"description" = "Shown in your own graph, but excluded from exports unless you opt in.",
-		"description" = "Hidden from Flow; shown in Graph and included in exports only when you explicitly opt in.",
+		"description" = "Shown in your own views. Exported only when you ask for it, and looked up online only after a question.",
+		"description" = "Shown only in a private context or when you ask for it. Exported only when you ask for it, and looked up online only after a question.",
 		"allow_custom" = false,
 		"allow_multiple" = false
 	}

@@ -44,7 +44,7 @@ enums:
           inverse_label: listed in
   AccessRight:
     description: >-
-      Controls visibility and exportability using EU access-rights terms (dcterms:accessRights). Because Haiku is a single-user system, this is a privacy preference for views and exports rather than access security; online lookups and suggestions do not filter by it yet.
+      Controls visibility and exportability using EU access-rights terms (dcterms:accessRights). Because Haiku is a single-user system, this is a privacy preference rather than access security. It controls what views show, what exports contain, and whether something may be looked up online.
     permissible_values:
       public:
         title: Public
@@ -54,12 +54,12 @@ enums:
       restricted:
         title: Restricted
         meaning: euvoc_ar:RESTRICTED
-        description: "Shown in your own graph, but excluded from exports unless you opt in."
+        description: "Shown in your own views. Exported only when you ask for it, and looked up online only after a question."
         annotations: {value: restricted}
       private:
         title: Private
         meaning: euvoc_ar:NON_PUBLIC
-        description: "Hidden from Flow; shown in Graph and included in exports only when you explicitly opt in."
+        description: "Shown only in a private context or when you ask for it. Exported only when you ask for it, and looked up online only after a question."
         annotations: {value: private}
   DescriptionKind:
     description: What kind of descriptive text this is (the Kind property of a Description relation).
