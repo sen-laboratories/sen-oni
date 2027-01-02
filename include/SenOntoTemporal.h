@@ -185,6 +185,8 @@ inline constexpr char kTemporalDuring[] = "relation/x-vnd.sen-labs.relation.temp
 inline constexpr char kTemporalEquals[] = "relation/x-vnd.sen-labs.relation.temporal.equals";
 /** Events: Events contained in a calendar file (resolved on demand as a self-relation). Opening or linking an event materializes it as its own Event file. */
 inline constexpr char kCalendarEvents[] = "relation/x-vnd.sen-labs.relation.calendar.events";
+/** Active During: A context that switches on by itself while an event takes place (inversely, the event activates it). */
+inline constexpr char kTemporalActiveDuring[] = "relation/x-vnd.sen-labs.relation.temporal.active-during";
 /** Attendee: Person invited to or organizing an event, with role (organizer, required, optional, chair, resource) and response status. */
 inline constexpr char kEventAttendee[] = "relation/x-vnd.sen-labs.relation.event.attendee";
 /** Takes place at: Place where an event takes place (inversely, hosts the event). */

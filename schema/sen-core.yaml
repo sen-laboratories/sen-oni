@@ -146,6 +146,43 @@ slots:
     range: boolean
     annotations: {attribute: "SEN:sticky"}
 
+  # ---- what a context has: what it is for, and when it switches on by itself
+  context_description:
+    description: What the context is for.
+    title: Description
+    slot_uri: dc:description
+    annotations: {attribute: "dc:description", width: 200}
+  active_from:
+    description: From when the context is active.
+    title: Start
+    range: datetime
+    slot_uri: schema:startDate
+    annotations: {attribute: "schema:startDate", searchable: true, width: 120}
+  active_until:
+    description: Until when the context is active.
+    title: End
+    range: datetime
+    slot_uri: schema:endDate
+    annotations: {attribute: "schema:endDate", searchable: true, width: 120}
+  active_from_edtf:
+    description: Start as a day or an approximate date (EDTF).
+    title: Start (EDTF)
+    annotations: {attribute: "SEN:startDateEdtf", viewable: false, width: 110}
+  active_until_edtf:
+    description: End as a day or an approximate date (EDTF).
+    title: End (EDTF)
+    annotations: {attribute: "SEN:endDateEdtf", viewable: false, width: 110}
+  activate_nearby:
+    description: Switch to the context when this computer is near a place that the context is located near.
+    title: Activate when nearby
+    range: boolean
+    annotations: {attribute: "SEN:activateNearby", width: 60}
+  activate_on_time:
+    description: Switch to the context at its start, or while an event takes place that it is active during.
+    title: Activate on time
+    range: boolean
+    annotations: {attribute: "SEN:activateOnTime", width: 60}
+
   # ---- common attributes of relations (the files that materialize a relation)
   rel_source:
     description: ID of the relation's source object.
@@ -539,6 +576,7 @@ classes:
     description: Top-level container for grouping related work and items.
     title: Context
     is_a: Classification
+    slots: [context_description, active_from, active_from_edtf, active_until, active_until_edtf, activate_on_time, activate_nearby]
     annotations: {mime: classification/x-vnd.sen-labs.entity.context, icon: x-vnd.sen-labs.entity.context}
 
   # ---- relations

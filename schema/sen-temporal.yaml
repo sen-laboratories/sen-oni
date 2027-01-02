@@ -321,6 +321,21 @@ classes:
       source_types: entity/x-vnd.sen-labs.entity.calendar
       target_types: entity/x-vnd.sen-labs.entity.event
       materialise_as: entity/x-vnd.sen-labs.entity.event
+  # ---- a context that switches on while an event takes place: stored, a person says so (unlike the relations of the interval algebra above)
+  TemporalActiveDuring:
+    description: A context that switches on by itself while an event takes place (inversely, the event activates it).
+    title: Active During
+    is_a: Relation
+    class_uri: sen:activeDuring
+    annotations:
+      mime: relation/x-vnd.sen-labs.relation.temporal.active-during
+      icon: x-vnd.sen-labs.entity.event
+      group: Temporal
+      folder_icon: x-vnd.sen-labs.relation.temporal.folder
+      label: active during
+      inverse_label: activates
+      source_types: classification/x-vnd.sen-labs.entity.context
+      target_types: entity/x-vnd.sen-labs.entity.event
   # ---- what a calendar file says about an event, worked out from the file when asked
   EventAttendee:
     description: >-

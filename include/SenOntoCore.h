@@ -30,6 +30,20 @@ inline constexpr char kFictional[] = "SEN:fictional";
 inline constexpr char kAccessRights[] = "dcterms:accessRights";
 /** When enabled, new objects are automatically added to this classification. */
 inline constexpr char kSticky[] = "SEN:sticky";
+/** What the context is for. */
+inline constexpr char kContextDescription[] = "dc:description";
+/** From when the context is active. */
+inline constexpr char kActiveFrom[] = "schema:startDate";
+/** Until when the context is active. */
+inline constexpr char kActiveUntil[] = "schema:endDate";
+/** Start as a day or an approximate date (EDTF). */
+inline constexpr char kActiveFromEdtf[] = "SEN:startDateEdtf";
+/** End as a day or an approximate date (EDTF). */
+inline constexpr char kActiveUntilEdtf[] = "SEN:endDateEdtf";
+/** Switch to the context when this computer is near a place that the context is located near. */
+inline constexpr char kActivateNearby[] = "SEN:activateNearby";
+/** Switch to the context at its start, or while an event takes place that it is active during. */
+inline constexpr char kActivateOnTime[] = "SEN:activateOnTime";
 /** ID of the relation's source object. */
 inline constexpr char kRelSource[] = "SEN:REL:ID";
 /** ID of the relation's target object. */
@@ -162,6 +176,8 @@ inline constexpr Index kIndices[] = {
 	{"SEN:META:6", 'CSTR'},
 	{"SEN:META:7", 'CSTR'},
 	{attr::kSemanticType, 'CSTR'},
+	{attr::kActiveFrom, 'TIME'},
+	{attr::kActiveUntil, 'TIME'},
 };
 inline constexpr unsigned kIndexCount = sizeof(kIndices) / sizeof(kIndices[0]);
 
